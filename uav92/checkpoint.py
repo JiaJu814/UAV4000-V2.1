@@ -29,12 +29,14 @@ def save(path, env, agent, state, meta):
         }
     if hasattr(agent, "online"):
         d["agent"] = {"online": agent.online.state_dict(), "target": agent.target.state_dict(),
-                      "opt": agent.opt.state_dict(), "rng": agent.rng.bit_generator.state}
+                      "opt": agent.opt.state_dict(), "rng": agent.rng.bit_generator.state,
+                      "exploration": {k: getattr(agent, k) for k in
+                                      ("left", "random_mode", "direction", "stats", "persistence")}}
     else:
         d["agent"] = {"actor": agent.actor.state_dict(), "critic": agent.critic.state_dict(),
                       "opt": agent.opt.state_dict()}
     d["meta"] = dict(meta)
-    d["meta"]["version"] = 1
+    d["meta"]["version"] = 2
     d["torch_cpu_rng"] = torch.random.get_rng_state()
     if torch.device(agent.device).type == "cuda":
         d["torch_cuda_rng"] = torch.cuda.get_rng_state_all()
@@ -61,7 +63,9 @@ def _list2np(lst, dtype):
 
 def load(path, env, agent, meta):
     d = torch.load(path, map_location="cpu", weights_only=True)
-    if d["meta"] != dict(meta, version=1):
+    if d["meta"].get("version") != 2:
+        raise ValueError("Incompatible checkpoint: start a new 66D run")
+    if d["meta"] != dict(meta, version=2):
         raise ValueError("meta mismatch")
 
     env.pos = tuple(d["env"]["pos"])
@@ -92,6 +96,11 @@ def load(path, env, agent, meta):
         replay.rng.bit_generator.state = r["rng"]
 
     if hasattr(agent, "online"):
+        exploration = d["agent"]["exploration"]
+        if agent.persistence != exploration["persistence"]:
+            raise ValueError("Exploration block length mismatch")
+        for key in ("left", "random_mode", "direction", "stats"):
+            setattr(agent, key, exploration[key])
         agent.online.load_state_dict(d["agent"]["online"])
         agent.target.load_state_dict(d["agent"]["target"])
         agent.opt.load_state_dict(d["agent"]["opt"])

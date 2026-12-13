@@ -2,6 +2,7 @@ from .agents.replay import Replay
 
 def train_q(env, agent, cfg, seed, on_eval, state=None, progress=None):
     if state is None:
+        agent.reset_exploration()
         state = {'obs': env.reset()[0], 'step': 0, 'updates': 0, 'replay': Replay(cfg.buffer_size, seed)}
     while state['step'] < cfg.steps:
         a = agent.act(state['obs'], explore=True, step=state['step'])
@@ -9,6 +10,7 @@ def train_q(env, agent, cfg, seed, on_eval, state=None, progress=None):
         state['replay'].add(state['obs'], a, r, ns, t, u)
         state['step'] += 1
         if t or u:
+            agent.reset_exploration()
             state['obs'] = env.reset()[0]
         else:
             state['obs'] = ns

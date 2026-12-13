@@ -11,7 +11,7 @@ from .display import Progress, Tracks
 ALGORITHMS = ('DQN', 'DoubleDQN', 'DuelingDQN', 'PPO', 'Greedy')
 DRONES = ('DJI M4E', 'DJI M3E')
 from .config import RADII, environment_config
-DEFAULT_OUTPUT = Path(f'outputs/uav{environment_config()["coordinate_span_m"]:g}')
+DEFAULT_OUTPUT = Path(f'outputs/uav{environment_config()["coordinate_span_m"]:g}_66d')
 SEEDS_RL = (42, 43, 44)
 SEEDS_GREEDY = (0,)
 
@@ -67,6 +67,10 @@ def execute(job, output, device="cpu", resume=None, cfg=None, maps=None, *,
     identity = dict(drone=drone, radius=radius, algorithm=algorithm, seed=seed)
     meta = dict(identity, config=asdict(cfg), device=device,
                 environment=environment_config())
+    meta["observation"] = "nearest_first_sign66"
+    if algorithm != "Greedy":
+        meta["node_scale"] = 20 ** -0.5
+        meta["exploration"] = "categorical" if algorithm == "PPO" else "persistent_8"
     env = UAVEnv(drone, radius, seed)
     if algorithm == "Greedy":
         if resume:

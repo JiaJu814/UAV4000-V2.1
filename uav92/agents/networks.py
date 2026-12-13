@@ -1,9 +1,22 @@
 from torch import nn
 
 
+from ..config import N_TARGETS
+
+
+class StateTrunk(nn.Sequential):
+    """Replay and rollouts hold raw states. Each forward scales exactly once."""
+    def forward(self, states):
+        if states.shape[-1] != 66:
+            raise ValueError("Expected 66 features per UAV observation")
+        x = states.clone()
+        x[..., 4:64] *= N_TARGETS ** -0.5
+        return super().forward(x)
+
+
 def trunk():
-    return nn.Sequential(
-        nn.Linear(64, 256),
+    return StateTrunk(
+        nn.Linear(66, 256),
         nn.ReLU(),
         nn.Linear(256, 256),
         nn.ReLU(),
