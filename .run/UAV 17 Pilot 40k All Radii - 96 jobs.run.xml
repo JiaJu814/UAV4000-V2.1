@@ -1,0 +1,16 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="UAV 17 Pilot 40k All Radii - 96 jobs" type="PythonConfigurationType" factoryName="Python">
+    <option name="INTERPRETER_OPTIONS" value="-u -B" />
+    <envs>
+      <env name="PYTHONUTF8" value="1" />
+      <env name="MPLBACKEND" value="Agg" /><env name="OMP_NUM_THREADS" value="1" /><env name="MKL_NUM_THREADS" value="1" />
+    </envs>
+    <option name="SDK_HOME" value="" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="IS_MODULE_SDK" value="true" />
+    <option name="SCRIPT_NAME" value="$PROJECT_DIR$/pilot40k.py" />
+    <option name="PARAMETERS" value="--full --workers 10" />
+    <option name="MODULE_MODE" value="false" />
+    <method v="2" />
+  </configuration>
+</component>
