@@ -12,7 +12,7 @@ from collections import deque
 from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "outputs" / "pilot40k_r0_b1024_gpu_v2"
+OUT = ROOT / "outputs" / "pilot40k_all_b1024_gpu_v3"
 ALGS = ("DQN", "DoubleDQN", "DuelingDQN", "PPO")
 VALIDATION = tuple(range(3000, 3020))
 STEPS, INTERVAL = 40000, 10000
@@ -21,7 +21,7 @@ METRICS = ("collection_pct", "success_pct", "two_step_return_pct",
 
 
 def plan():
-    return [(d, r, a, s) for r in (0,)
+    return [(d, r, a, s) for r in (0, 50, 75, 100)
             for s in (42, 43, 44) for d in ("M4E", "M3E") for a in ALGS]
 
 
@@ -86,7 +86,7 @@ def assess(agent, drone, radius):
                 wall_pct=100 * total("wall") / total("steps"), maps=rows)
 
 
-def worker(job):
+def worker(job, keep_resume):
     from dataclasses import asdict
     import torch
     from uav92.config import environment_config
@@ -108,7 +108,7 @@ def worker(job):
         cfg = TrainConfig(steps=STEPS, eval_every=INTERVAL, batch_size=1024)
         cfg.validate()
         meta = dict(job=job, config=asdict(cfg), environment=environment_config(),
-                    validation=VALIDATION, protocol="pilot40k_r0_b1024_gpu_v2", device="cuda")
+                    validation=VALIDATION, protocol="pilot40k_all_b1024_gpu_v3", device="cuda")
         env = UAVEnv(drone, r, seed)
         agent = dict(zip(ALGS, (DQN, DoubleDQN, DuelingDQN, PPO)))[alg](cfg, seed, "cuda")
         checkpoint = path / "latest.pt"
@@ -128,13 +128,13 @@ def worker(job):
             elapsed = time.perf_counter() - clock
             step = current["step"]
             metrics = assess(agent, drone, r)
-            metrics.update(drone=d, radius=r, algorithm=alg, seed=seed, step=step,
+            metrics.update(drone=d, radius=r, algorithm=alg, seed=seed, step=step, epoch=step//INTERVAL, epoch_steps=INTERVAL,
                            updates=current["updates"], train_s=round(elapsed, 3),
                            steps_s=round(INTERVAL/elapsed, 2))
             # A checkpoint only commits after its matching report is durable on disk.
             write_json(path / f"eval_{step}.json", metrics)
             save(checkpoint, env, agent, current, meta)
-            print(f"{path.name} | Epoch {step//INTERVAL}/4 | {step} 步 | "
+            print(f"{path.name} | Epoch {step//INTERVAL}/{STEPS//INTERVAL} | 本轮 {INTERVAL} 步 | 累计 {step}/{STEPS} 步 | "
                   f"采集 {metrics['collection_pct']:.2f}% | 全采返航 {metrics['success_pct']:.1f}% | "
                   f"两步循环 {metrics['two_step_return_pct']:.2f}% | "
                   f"卡住回合 {metrics['stuck_episode_pct']:.1f}% | {metrics['steps_s']} 步/s",
@@ -147,8 +147,21 @@ def worker(job):
             raise RuntimeError("训练步数不完整")
         rows = [json.loads((path / f"eval_{s}.json").read_text(encoding="utf8"))
                 for s in range(INTERVAL, STEPS+1, INTERVAL)]
-        write_json(path / "session.json", dict(start_step=start))
-        write_json(path / "done.json", rows)
+        # Publish the inference weights before marking completion. An interrupted
+        # export can be retried from the intact final checkpoint.
+        weights = (dict(actor=agent.actor.state_dict(), critic=agent.critic.state_dict())
+                   if alg == "PPO" else dict(online=agent.online.state_dict()))
+        tmp = path / "final.pt.tmp"
+        torch.save(dict(meta=meta, step=STEPS, **weights), tmp)
+        os.replace(tmp, path / "final.pt")
+        write_json(path / "session.json", dict(start_step=start, keep_resume=keep_resume))
+        write_json(path / "done.json", [{k: v for k, v in row.items() if k != "maps"}
+                                        for row in rows])
+        if not keep_resume:
+            try:
+                checkpoint.unlink()
+            except OSError as exc:
+                print(f"已完成，保留未能清理的断点 {checkpoint}: {exc}", flush=True)
 
 
 def table(name, rows):
@@ -173,7 +186,7 @@ def summarize(jobs):
         if not done.exists():
             continue
         for row in json.loads(done.read_text(encoding="utf8")):
-            row.pop("maps")
+            row.pop("maps", None)
             rows.append(row)
             if row["step"] == STEPS:
                 groups.setdefault(job[:3], []).append(row)
@@ -227,6 +240,8 @@ def schedule(args):
                         job = pending.popleft()
                         command = [sys.executable, "-u", str(Path(__file__).resolve()),
                                    "--worker", str(plan().index(job))]
+                        if args.keep_resume:
+                            command.append("--keep-resume")
                         env = dict(os.environ, PYTHONUTF8="1", OMP_NUM_THREADS="1",
                                    MKL_NUM_THREADS="1", MPLBACKEND="Agg")
                         active[job] = subprocess.Popen(command, cwd=ROOT, env=env)
@@ -251,8 +266,9 @@ def schedule(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--workers", type=int, choices=range(1, 11), default=10)
+    parser.add_argument("--keep-resume", action="store_true", help="完成后保留完整续训断点")
     parser.add_argument("--worker", type=int, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.worker is None:
         sys.exit(schedule(args))
-    worker(plan()[args.worker])
+    worker(plan()[args.worker], args.keep_resume)

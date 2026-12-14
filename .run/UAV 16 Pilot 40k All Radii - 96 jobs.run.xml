@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="UAV 16 Pilot 40k R0 - 24 jobs" type="PythonConfigurationType" factoryName="Python">
+  <configuration default="false" name="UAV 16 Pilot 40k All Radii - 96 jobs" type="PythonConfigurationType" factoryName="Python">
     <option name="INTERPRETER_OPTIONS" value="-u -B" />
     <envs>
       <env name="PYTHONUTF8" value="1" />
