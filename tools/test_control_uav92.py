@@ -7,6 +7,12 @@ from unittest.mock import MagicMock, patch
 from tools import control_uav92 as control
 
 class TestControls(unittest.TestCase):
+    def test_startup_limit(self):
+        self.assertEqual(control.startup_limit(0, 0, 18), 2)
+        self.assertEqual(control.startup_limit(16, 2, 18), 16)
+        self.assertEqual(control.startup_limit(17, 0, 18), 18)
+        self.assertEqual(control.startup_limit(9, 0, 10), 10)
+
     def test_start_does_not_duplicate_existing_training(self):
         with patch.object(control,'managed_processes',return_value=[MagicMock(pid=12)]), patch.object(control.subprocess,'Popen') as launch, redirect_stdout(io.StringIO()):
             control.start_all()

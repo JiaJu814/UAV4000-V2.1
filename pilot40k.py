@@ -16,6 +16,7 @@ OUT = ROOT / "outputs" / "pilot40k_all_b1024_gpu_v4"
 ALGS = ("DQN", "DoubleDQN", "DuelingDQN", "PPO")
 VALIDATION = tuple(range(3000, 3020))
 STEPS, INTERVAL = 40000, 10000
+from uav92.concurrency import add_limit
 from uav92.pilot_metrics import METRICS, TrainingCounts, assess
 
 
@@ -265,7 +266,7 @@ def schedule(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--workers", type=int, choices=range(1, 11), default=10)
+    add_limit(parser)
     parser.add_argument("--keep-resume", action="store_true", help="完成后保留完整续训断点")
     parser.add_argument("--worker", type=int, help=argparse.SUPPRESS)
     args = parser.parse_args()

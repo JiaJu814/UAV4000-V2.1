@@ -1,4 +1,5 @@
-"""Fill nine experiment slots until all 104 planned jobs have been handled."""
+"""Fill up to eighteen experiment slots until all 104 planned jobs have been handled."""
+import argparse
 import os, sys, json, csv, time, threading, subprocess, shutil
 from pathlib import Path
 from datetime import datetime
@@ -9,9 +10,10 @@ os.environ.setdefault('MKL_NUM_THREADS','1')
 from uav92.train_eval import jobs, DEFAULT_OUTPUT
 from uav92.config import environment_config
 import psutil
+from uav92.concurrency import MAX_WORKERS, add_limit
 
 class Queue:
-    def __init__(self, plan, completed, inherited, launch, limit=9, max_retries=2):
+    def __init__(self, plan, completed, inherited, launch, limit=MAX_WORKERS, max_retries=2):
         self.plan=plan
         self.completed=set(completed)
         self.active=dict(inherited)
@@ -19,6 +21,8 @@ class Queue:
         self.failed={}
         self.attempts={}
         self.launch=launch
+        if not 1 <= limit <= MAX_WORKERS:
+            raise ValueError("Invalid worker limit")
         self.limit=limit
         self.max_retries=max_retries
 
@@ -74,6 +78,9 @@ def completed_folders(plan):
     return found
 
 def main():
+    parser = argparse.ArgumentParser()
+    add_limit(parser)
+    args = parser.parse_args()
     work=ROOT/'work/uav92_continuous'
     work.mkdir(exist_ok=True)
     # An existing lock is retained for review, never overwritten.
@@ -131,7 +138,7 @@ def main():
                            stderr=subprocess.STDOUT,text=True,encoding='utf8')
         threading.Thread(target=stream,args=(index,attempt,p),daemon=True).start()
         return p
-    queue=Queue(plan,finished,attached,launch)
+    queue=Queue(plan,finished,attached,launch,limit=args.workers)
     def snapshot():
         data=dict(time=str(datetime.now()),pid=os.getpid(),limit=queue.limit,
              total=len(plan),completed=sorted(queue.completed),pending=queue.pending,

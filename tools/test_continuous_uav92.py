@@ -11,7 +11,7 @@ class TestContinuous(unittest.TestCase):
         def start(i,a):
             launched.append((i,a));return Worker()
         inherited={i:Worker() for i in (3,4,5,6,7,8,9,16,19)}
-        q=Queue(jobs(),(0,1,2,51),inherited,start)
+        q=Queue(jobs(),(0,1,2,51),inherited,start,limit=9)
         self.assertEqual(len(q.pending),91)
         self.assertEqual(q.tick(),[])
         inherited[3].code=0
@@ -22,6 +22,14 @@ class TestContinuous(unittest.TestCase):
         self.assertEqual(len(set(q.pending)|set(q.active)|q.completed),104)
         self.assertFalse(q.completed & set(q.active))
         self.assertFalse(set(q.pending) & set(q.active))
+
+    def test_default_eighteen_and_refill(self):
+        queue = Queue(list(range(24)), [], {}, lambda i, attempt: Worker())
+        queue.tick()
+        self.assertEqual(set(queue.active), set(range(18)))
+        queue.active[4].code = 0
+        self.assertEqual(queue.tick(), [('complete', 4), ('start', 18)])
+        self.assertEqual(len(queue.active), 18)
 
     def test_failure_retries_then_continues(self):
         q=Queue(['a','b'],[],{},lambda i,a:Worker(1 if i==0 else 0),limit=1)

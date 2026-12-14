@@ -5,6 +5,7 @@ from datetime import datetime
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import psutil
+from uav92.concurrency import MAX_WORKERS, add_limit
 SCRIPTS={'continuous_uav92.py','resume_parallel_uav92.py','run_parallel_uav92.py',
          'resume_one_uav92.py','train_eval.py','control_uav92.py','run_map2000_pilot.py',
          'run_greedy_baseline.py'}
@@ -56,7 +57,11 @@ def stop_all(dry_run=False):
         except (ValueError,KeyError):pass
     print('Stopped all project training and queue processes. Saved checkpoints retained.',flush=True)
 
-def start_all():
+def startup_limit(active, loading, limit):
+    return min(limit, active + max(0, 2-loading))
+
+
+def start_all(limit=MAX_WORKERS):
     existing=managed_processes()
     if existing:
         print('Training or a queue is already running. No duplicate was started.',flush=True)
@@ -78,7 +83,7 @@ def start_all():
             stale=True
         if stale:
             lock.unlink()
-            return start_all()
+            return start_all(limit)
         print('Another start is being prepared. No duplicate was started.',flush=True);return
     os.write(fd,json.dumps(dict(pid=os.getpid(),created=psutil.Process().create_time())).encode())
     os.close(fd)
@@ -120,13 +125,13 @@ def start_all():
                 stderr=subprocess.STDOUT,text=True,encoding='utf8')
             threading.Thread(target=pump,args=(i,attempt,p),daemon=True).start()
             return p
-        queue=Queue(plan,finished,{},launch)
+        queue=Queue(plan,finished,{},launch,limit=limit)
         status_path=session/'status.json'
         (control/'current_session.json').write_text(json.dumps(dict(pid=os.getpid(),path=str(session))))
         log(f'Skipping {len(finished)} completed experiments; queued {len(queue.pending)}')
         while not queue.done:
             loading=sum(w.poll() is None and i not in ready for i,w in queue.active.items())
-            queue.limit=min(9,len(queue.active)+max(0,2-loading))
+            queue.limit=startup_limit(len(queue.active),loading,limit)
             for event,i in queue.tick():log(f'{event} run {i} {plan[i]}')
             status_path.write_text(json.dumps(dict(time=str(datetime.now()),pid=os.getpid(),
                 completed=sorted(queue.completed),pending=queue.pending,failed=queue.failed,
@@ -141,8 +146,9 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=('start','stop'))
     parser.add_argument('--dry-run',action='store_true')
+    add_limit(parser)
     args=parser.parse_args()
     if args.action=='stop':stop_all(args.dry_run)
     elif args.dry_run:print('Start dry-run is unnecessary; use start to detect an existing queue safely.')
-    else:start_all()
+    else:start_all(args.workers)
 
