@@ -15,7 +15,7 @@ python pilot40k.py --workers 10
 
 ## 暂停与恢复
 
-在 outputs/pilot40k_all_b1024_gpu_v3 内创建空文件 pause.flag，队列等待已启动的任务跑完后暂停。删除标志再运行。强制停止后，确认旧子进程已退出再启动。未完成的作业从 latest.pt 恢复，首次保存前从零开始。每个任务独立锁，完成标记为 done.json。新实验使用独立目录副本并移走旧 outputs，避免自动跳过。汇总表在每组结束后刷新，运行期间请关闭 Excel 中打开的汇总文件。
+在 outputs/pilot40k_all_b1024_gpu_v4 内创建空文件 pause.flag，队列等待已启动的任务跑完后暂停。删除标志再运行。强制停止后，确认旧子进程已退出再启动。未完成的作业从 latest.pt 恢复，首次保存前从零开始。每个任务独立锁，完成标记为 done.json。新实验使用独立目录副本并移走旧 outputs，避免自动跳过。汇总表在每组结束后刷新，运行期间请关闭 Excel 中打开的汇总文件。
 
 ## 比较口径
 
@@ -28,4 +28,11 @@ python pilot40k.py --workers 10
 - 三种 Q 算法使用 1024 条经验更新，GPU 回放容量 100000。单条 136 个 float32，约 51.9 MiB/进程。均匀无放回抽样保留 NumPy 随机序列，GPU 按索引读取。PPO 保留原有 2000/100 配置，不用经验回放。
 - 每轮新增 10000 个训练动作，累计步数为 10000、20000、30000、40000。验证时冻结策略，在相同的 20 张图上各飞一次，不训练、不写回放、不计入训练步数。每组共 80 次验证飞行。
 - 断点 latest.pt 仅在训练期间滚动保留。完成后先写 final.pt 和 done.json，再移除本组 latest.pt。final.pt 含 meta、step、online（Q 系）或 actor 和 critic（PPO），可用于推理，不能精确续训。新目录不会覆盖或自动迁移旧版结果。
-- 需要保留全部续训状态时，在首次启动前使用 python pilot40k.py --keep-resume，重启也带此参数。选项仅影响当次新完成的任务。默认模式最终约 35–50 MiB，建议预留 1 GiB 临时空间；保留完整断点约 1.7 GiB，建议预留 3 GiB。均为估计。
+- 需要保留全部续训状态时，在首次启动前使用 python pilot40k.py --keep-resume，重启也带此参数。选项仅影响当次新完成的任务。默认模式含 192 张 PNG，粗估约 60–100 MiB，建议预留 1 GiB 临时空间；保留完整断点约 1.7 GiB，建议预留 3 GiB。均为估计。
+
+## 回合和自动对照
+
+- 日志和 epochs.csv 中 epoch_episodes 为本轮结束的训练回合数，train_episodes 为累计完成数，partial_episode_steps 为仍在飞行的回合已执行步数。评估不打断训练回合。last_loss 是最近一批损失，不同算法之间不能直接比较。
+- 先用 Greedy 在两机型和四半径的同一批验证图上评估，结果见 greedy.csv。核心指标对照.csv 为中文简表，final_by_seed.csv 保留逐种子最终结果。comparison.csv 给出均值、样本标准差和相对同机型同半径 Greedy 的差（算法减基线，百分率之差用百分点）。每行 seeds=3 后再比较。只评估第 40000 步的模型作为最终结果。
+- total_energy_J 含起降实际扣费，move_energy_J、collect_energy_J 单列。distance_m 只计实际移动。move_collect_s 含每步耗时和采集时间，不含起降。backtrack_pct 为实际移动后返回两步前位置的次数除以可比较步数，含期间采集。revisit_pct、repeated_edge_pct 分别统计移动进入已访问格和走过已使用无向边的比例，分母为实际移动次数。没有悬停动作，原地越界计入 wall_pct。所有评估均值以验证地图为单位，比率按相应计数汇总。
+- 每组只在第 40000 步从 20 张图中选两例，依次比较全采返航、采集数、较低两步循环率、较低总耗能、较少步数。完全并列时最好取较小地图编号、最差取较大编号。trajectories/best.png 与 worst.png 由原验证动作重放生成；eval_40000.json 内 selected 标注样本，actions 保存该轨迹动作。图片仅作案例，所有验证地图均参与统计。

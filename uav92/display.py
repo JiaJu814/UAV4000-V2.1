@@ -53,7 +53,7 @@ class Progress:
 class Tracks:
     def __init__(self, folder, ids, algorithm, seed):
         self.root = Path(folder) / "trajectories"
-        self.root.mkdir()
+        self.root.mkdir(exist_ok=True)
         self.ids = ids
         self.algorithm = algorithm
         self.seed = seed

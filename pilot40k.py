@@ -12,12 +12,11 @@ from collections import deque
 from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "outputs" / "pilot40k_all_b1024_gpu_v3"
+OUT = ROOT / "outputs" / "pilot40k_all_b1024_gpu_v4"
 ALGS = ("DQN", "DoubleDQN", "DuelingDQN", "PPO")
 VALIDATION = tuple(range(3000, 3020))
 STEPS, INTERVAL = 40000, 10000
-METRICS = ("collection_pct", "success_pct", "two_step_return_pct",
-           "stuck_episode_pct", "wall_pct")
+from uav92.pilot_metrics import METRICS, TrainingCounts, assess
 
 
 def plan():
@@ -48,44 +47,6 @@ def write_json(path, data):
     os.replace(tmp, path)
 
 
-def assess(agent, drone, radius):
-    from uav92.maps import make_map
-    from uav92.uav_env import UAVEnv
-    envs = [UAVEnv(drone, radius) for _ in VALIDATION]
-    obs = [e.reset(targets=make_map(seed))[0] for e, seed in zip(envs, VALIDATION)]
-    history = [deque([(e.pos, e.mask.tobytes())], maxlen=2) for e in envs]
-    rows = [dict(map_seed=s, cycles=0, wall=0, longest_streak=0) for s in VALIDATION]
-    streak = [0] * len(envs)
-    active = list(range(len(envs)))
-    while active:
-        actions = agent.act_batch([obs[i] for i in active])
-        remaining = []
-        for i, action in zip(active, actions):
-            e, row = envs[i], rows[i]
-            obs[i], _, term, trunc, info = e.step(int(action))
-            key = (e.pos, e.mask.tobytes())
-            repeat = len(history[i]) == 2 and key == history[i][0]
-            history[i].append(key)
-            row["cycles"] += int(repeat)
-            row["wall"] += int(info["hit_wall"])
-            streak[i] = streak[i] + 1 if repeat else 0
-            row["longest_streak"] = max(row["longest_streak"], streak[i])
-            if term or trunc:
-                row.update(steps=e.steps, collected=info["collected_nodes"],
-                           success=bool(info["success"]))
-            else:
-                remaining.append(i)
-        active = remaining
-    def total(key):
-        return sum(row[key] for row in rows)
-    n = len(rows)
-    return dict(collection_pct=100 * total("collected") / (20*n),
-                success_pct=100 * total("success") / n,
-                two_step_return_pct=100 * total("cycles") / max(1, total("steps")-n),
-                stuck_episode_pct=100 * sum(r["longest_streak"] >= 8 for r in rows) / n,
-                wall_pct=100 * total("wall") / total("steps"), maps=rows)
-
-
 def worker(job, keep_resume):
     from dataclasses import asdict
     import torch
@@ -108,7 +69,7 @@ def worker(job, keep_resume):
         cfg = TrainConfig(steps=STEPS, eval_every=INTERVAL, batch_size=1024)
         cfg.validate()
         meta = dict(job=job, config=asdict(cfg), environment=environment_config(),
-                    validation=VALIDATION, protocol="pilot40k_all_b1024_gpu_v3", device="cuda")
+                    validation=VALIDATION, protocol="pilot40k_all_b1024_gpu_v4", device="cuda")
         env = UAVEnv(drone, r, seed)
         agent = dict(zip(ALGS, (DQN, DoubleDQN, DuelingDQN, PPO)))[alg](cfg, seed, "cuda")
         checkpoint = path / "latest.pt"
@@ -120,6 +81,9 @@ def worker(job, keep_resume):
                          replay=GPUReplay(cfg.buffer_size, seed, agent.device))
         write_json(path / "config.json", meta)
         start = state["step"] if state else 0
+        previous = (json.loads((path / f"eval_{start}.json").read_text(encoding="utf8"))
+                    if start else {})
+        counts = TrainingCounts(previous.get("train_episodes", 0))
         print(f"{path.name} 从 {start} 步开始", flush=True)
         clock = time.perf_counter()
 
@@ -127,7 +91,12 @@ def worker(job, keep_resume):
             nonlocal clock
             elapsed = time.perf_counter() - clock
             step = current["step"]
-            metrics = assess(agent, drone, r)
+            metrics = assess(agent, drone, r, VALIDATION,
+                             export=(path, job) if step == STEPS else None)
+            metrics.update(train_episodes=counts.completed, epoch_episodes=counts.epoch_count,
+                           partial_episode_steps=env.steps, validation_episodes=len(VALIDATION),
+                           last_loss=counts.loss)
+            counts.epoch_count = 0
             metrics.update(drone=d, radius=r, algorithm=alg, seed=seed, step=step, epoch=step//INTERVAL, epoch_steps=INTERVAL,
                            updates=current["updates"], train_s=round(elapsed, 3),
                            steps_s=round(INTERVAL/elapsed, 2))
@@ -135,6 +104,7 @@ def worker(job, keep_resume):
             write_json(path / f"eval_{step}.json", metrics)
             save(checkpoint, env, agent, current, meta)
             print(f"{path.name} | Epoch {step//INTERVAL}/{STEPS//INTERVAL} | 本轮 {INTERVAL} 步 | 累计 {step}/{STEPS} 步 | "
+                  f"本轮完成 {metrics['epoch_episodes']} 回合，累计 {counts.completed} | "
                   f"采集 {metrics['collection_pct']:.2f}% | 全采返航 {metrics['success_pct']:.1f}% | "
                   f"两步循环 {metrics['two_step_return_pct']:.2f}% | "
                   f"卡住回合 {metrics['stuck_episode_pct']:.1f}% | {metrics['steps_s']} 步/s",
@@ -142,7 +112,7 @@ def worker(job, keep_resume):
             clock = time.perf_counter()
 
         train = train_ppo if alg == "PPO" else train_q
-        state = train(env, agent, cfg, seed, on_eval, state)
+        state = train(env, agent, cfg, seed, on_eval, state, progress=counts)
         if state["step"] != STEPS:
             raise RuntimeError("训练步数不完整")
         rows = [json.loads((path / f"eval_{s}.json").read_text(encoding="utf8"))
@@ -198,8 +168,27 @@ def summarize(jobs):
             summary[k] = statistics.mean(values)
             summary[k+"_sd"] = statistics.stdev(values) if len(values)>1 else ""
         result.append(summary)
+    final = [r for r in rows if r["step"] == STEPS]
+    for summary in result:
+        d, r = summary["drone"], summary["radius"]
+        base = json.loads((OUT / f"greedy_{d}_{r}.json").read_text(encoding="utf8"))
+        for k in METRICS:
+            summary[k+"_vs_greedy"] = summary[k] - base[k]
+    table("final_by_seed.csv", final)
     table("epochs.csv", rows)
     table("comparison.csv", result)
+    keys = ("collection_pct", "success_pct", "two_step_return_pct")
+    compact = []
+    for row in result:
+        item = dict(机型=row["drone"], 半径米=row["radius"], 算法=row["algorithm"],
+                    已完成种子数=row["seeds"])
+        for key, label in zip(keys, ("采集率", "全采返航率", "两步循环率")):
+            item[label+"(%)"] = round(row[key], 3)
+            item[label+"相对Greedy差值(百分点)"] = round(row[key+"_vs_greedy"], 3)
+        item["平均能耗(J)"] = round(row["total_energy_J"], 2)
+        item["平均奖励"] = round(row["mean_reward"], 3)
+        compact.append(item)
+    table("核心指标对照.csv", compact)
     return sum(len(v) for v in groups.values())
 
 
@@ -208,6 +197,17 @@ def schedule(args):
     jobs = plan()
     OUT.mkdir(parents=True, exist_ok=True)
     with lock(OUT / "queue.lock"):
+        from uav92.baselines import Greedy
+        baselines = []
+        for d, radius in sorted({job[:2] for job in jobs}):
+            ref = OUT / f"greedy_{d}_{radius}.json"
+            if not ref.exists():
+                print(f"计算同图基线 {d} R={radius}", flush=True)
+                write_json(ref, assess(Greedy(), "DJI " + d, radius, VALIDATION))
+            base = json.loads(ref.read_text(encoding="utf8"))
+            base.pop("maps")
+            baselines.append(dict(drone=d, radius=radius, algorithm="Greedy", **base))
+        table("greedy.csv", baselines)
         pending = deque(j for j in jobs if not (folder(j)/"done.json").exists())
         active, failed = {}, []
         started = time.monotonic()
