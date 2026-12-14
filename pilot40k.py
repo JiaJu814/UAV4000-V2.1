@@ -12,7 +12,7 @@ from collections import deque
 from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "outputs" / "pilot40k_66_v1"
+OUT = ROOT / "outputs" / "pilot40k_r0_b1024_gpu_v2"
 ALGS = ("DQN", "DoubleDQN", "DuelingDQN", "PPO")
 VALIDATION = tuple(range(3000, 3020))
 STEPS, INTERVAL = 40000, 10000
@@ -20,8 +20,8 @@ METRICS = ("collection_pct", "success_pct", "two_step_return_pct",
            "stuck_episode_pct", "wall_pct")
 
 
-def plan(full=False):
-    return [(d, r, a, s) for r in ((0, 50, 75, 100) if full else (0,))
+def plan():
+    return [(d, r, a, s) for r in (0,)
             for s in (42, 43, 44) for d in ("M4E", "M3E") for a in ALGS]
 
 
@@ -105,17 +105,22 @@ def worker(job):
     with lock(path / "worker.lock"):
         if (path / "done.json").exists():
             return
-        cfg = TrainConfig(steps=STEPS, eval_every=INTERVAL)
+        cfg = TrainConfig(steps=STEPS, eval_every=INTERVAL, batch_size=1024)
         cfg.validate()
         meta = dict(job=job, config=asdict(cfg), environment=environment_config(),
-                    validation=VALIDATION, protocol="pilot40k_66_v1", device="cuda")
+                    validation=VALIDATION, protocol="pilot40k_r0_b1024_gpu_v2", device="cuda")
         env = UAVEnv(drone, r, seed)
         agent = dict(zip(ALGS, (DQN, DoubleDQN, DuelingDQN, PPO)))[alg](cfg, seed, "cuda")
         checkpoint = path / "latest.pt"
         state = load(checkpoint, env, agent, meta) if checkpoint.exists() else None
+        if alg != "PPO" and state is None:
+            from uav92.agents.replay import GPUReplay
+            agent.reset_exploration()
+            state = dict(obs=env.reset()[0], step=0, updates=0,
+                         replay=GPUReplay(cfg.buffer_size, seed, agent.device))
         write_json(path / "config.json", meta)
         start = state["step"] if state else 0
-        print(f"{path.name} 从 {start} 步开始 | {torch.cuda.get_device_name()}", flush=True)
+        print(f"{path.name} 从 {start} 步开始", flush=True)
         clock = time.perf_counter()
 
         def on_eval(current):
@@ -125,17 +130,14 @@ def worker(job):
             metrics = assess(agent, drone, r)
             metrics.update(drone=d, radius=r, algorithm=alg, seed=seed, step=step,
                            updates=current["updates"], train_s=round(elapsed, 3),
-                           steps_s=round(INTERVAL/elapsed, 2),
-                           peak_alloc_MiB=round(torch.cuda.max_memory_allocated()/2**20, 1),
-                           reserved_MiB=round(torch.cuda.memory_reserved()/2**20, 1))
+                           steps_s=round(INTERVAL/elapsed, 2))
             # A checkpoint only commits after its matching report is durable on disk.
             write_json(path / f"eval_{step}.json", metrics)
             save(checkpoint, env, agent, current, meta)
             print(f"{path.name} | Epoch {step//INTERVAL}/4 | {step} 步 | "
                   f"采集 {metrics['collection_pct']:.2f}% | 全采返航 {metrics['success_pct']:.1f}% | "
                   f"两步循环 {metrics['two_step_return_pct']:.2f}% | "
-                  f"卡住回合 {metrics['stuck_episode_pct']:.1f}% | {metrics['steps_s']} 步/s | "
-                  f"峰值张量 {metrics['peak_alloc_MiB']} MiB | 缓存池 {metrics['reserved_MiB']} MiB",
+                  f"卡住回合 {metrics['stuck_episode_pct']:.1f}% | {metrics['steps_s']} 步/s",
                   flush=True)
             clock = time.perf_counter()
 
@@ -188,39 +190,16 @@ def summarize(jobs):
     return sum(len(v) for v in groups.values())
 
 
-def monitor(active, started, completed_steps):
-    import psutil
-    memory = psutil.virtual_memory().available / 2**30
-    try:
-        result = subprocess.run(["nvidia-smi", "-i", "0",
-            "--query-gpu=utilization.gpu,memory.used,memory.total", "--format=csv,noheader,nounits"],
-            capture_output=True, text=True, check=True, timeout=4)
-        util, used, capacity = result.stdout.strip().split(", ")
-    except (OSError, subprocess.SubprocessError, ValueError):
-        util = used = capacity = "NA"
-    elapsed = time.monotonic()-started
-    with (OUT/"hardware.csv").open("a", newline="", encoding="utf8") as f:
-        writer = csv.writer(f)
-        if f.tell() == 0:
-            writer.writerow(["time","active","gpu_pct","used_MiB","total_MiB","available_RAM_GiB",
-                             "elapsed_s","completed_job_steps"])
-        writer.writerow([time.strftime("%Y-%m-%d %H:%M:%S"), active, util, used, capacity,
-                         round(memory, 2), round(elapsed, 2), completed_steps])
-    print(f"运行 {active} 组 | GPU {util}% | 显存 {used}/{capacity} MiB | "
-          f"可用内存 {memory:.1f} GiB", flush=True)
-
-
 def schedule(args):
     import psutil
-    jobs = plan(args.full)
+    jobs = plan()
     OUT.mkdir(parents=True, exist_ok=True)
     with lock(OUT / "queue.lock"):
         pending = deque(j for j in jobs if not (folder(j)/"done.json").exists())
         active, failed = {}, []
         started = time.monotonic()
-        last_monitor = started - 30
         completed_steps = 0
-        summarize(plan(True))
+        summarize(plan())
         print(f"共 {len(jobs)} 组，待运行 {len(pending)} 组，并发上限 {args.workers}，"
               f"每组 4 × 10000 步。输出 {OUT}", flush=True)
         try:
@@ -236,7 +215,7 @@ def schedule(args):
                     else:
                         initial = json.loads((folder(job)/"session.json").read_text(encoding="utf8"))["start_step"]
                         completed_steps += STEPS-initial
-                        summarize(plan(True))
+                        summarize(plan())
                         print(f"完成 {job}，本计划已完成 "
                               f"{len(jobs)-len(pending)-len(active)-len(failed)}/{len(jobs)}", flush=True)
                 if (OUT/"pause.flag").exists():
@@ -247,7 +226,7 @@ def schedule(args):
                     if psutil.virtual_memory().available >= 4*2**30:
                         job = pending.popleft()
                         command = [sys.executable, "-u", str(Path(__file__).resolve()),
-                                   "--worker", str(plan(True).index(job))]
+                                   "--worker", str(plan().index(job))]
                         env = dict(os.environ, PYTHONUTF8="1", OMP_NUM_THREADS="1",
                                    MKL_NUM_THREADS="1", MPLBACKEND="Agg")
                         active[job] = subprocess.Popen(command, cwd=ROOT, env=env)
@@ -255,9 +234,6 @@ def schedule(args):
                         raise RuntimeError("可用系统内存不足 4 GiB，暂缓启动。")
                 elif not active and failed:
                     break
-                if time.monotonic()-last_monitor >= 30:
-                    monitor(len(active), started, completed_steps)
-                    last_monitor = time.monotonic()
                 if active:
                     time.sleep(1)
         finally:
@@ -274,10 +250,9 @@ def schedule(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--workers", type=int, choices=range(1, 13), default=10)
-    parser.add_argument("--full", action="store_true")
+    parser.add_argument("--workers", type=int, choices=range(1, 11), default=10)
     parser.add_argument("--worker", type=int, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.worker is None:
         sys.exit(schedule(args))
-    worker(plan(True)[args.worker])
+    worker(plan()[args.worker])

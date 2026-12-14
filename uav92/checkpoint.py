@@ -22,7 +22,7 @@ def save(path, env, agent, state, meta):
     d["state"] = {"obs": _np2list(state["obs"]), "step": state["step"], "updates": state["updates"]}
     if "replay" in state and state["replay"] is not None:
         r = state["replay"]
-        d["state"]["replay"] = {
+        d["state"]["replay"] = r.snapshot() if isinstance(r, GPUReplay) else {
             "buf": [_np2list(t) if t is not None else None for t in r.buf],
             "size": r.size, "pos": r.pos, "capacity": r.capacity,
             "rng": r.rng.bit_generator.state,
@@ -54,7 +54,7 @@ def save(path, env, agent, state, meta):
             time.sleep(0.2)
 
 
-from .agents.replay import Replay
+from .agents.replay import Replay, GPUReplay
 
 
 def _list2np(lst, dtype):
@@ -85,15 +85,18 @@ def load(path, env, agent, meta):
     replay = None
     if "replay" in state and state["replay"] is not None:
         r = state["replay"]
-        replay = Replay(r["capacity"], 0)
-        replay.buf = [
-            (np.asarray(t[0], np.float32), t[1], t[2], np.asarray(t[3], np.float32), t[4], t[5])
-            if t is not None else None for t in r["buf"]
-        ]
-        replay.size = r["size"]
-        replay.pos = r["pos"]
-        replay.capacity = r["capacity"]
-        replay.rng.bit_generator.state = r["rng"]
+        if "packed" in r:
+            replay = GPUReplay.restore(r, agent.device)
+        else:
+            replay = Replay(r["capacity"], 0)
+            replay.buf = [
+                (np.asarray(t[0], np.float32), t[1], t[2], np.asarray(t[3], np.float32), t[4], t[5])
+                if t is not None else None for t in r["buf"]
+            ]
+            replay.size = r["size"]
+            replay.pos = r["pos"]
+            replay.capacity = r["capacity"]
+            replay.rng.bit_generator.state = r["rng"]
 
     if hasattr(agent, "online"):
         exploration = d["agent"]["exploration"]
