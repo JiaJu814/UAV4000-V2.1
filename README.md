@@ -2,6 +2,22 @@
 
 当前维护目录为本机的 `~/Downloads/uav_dqn`。Git 主分支为 `main`，历史版本通过 Git 查看。当前实验使用 4000 × 4000 m 二维地图、50 m 网格、20 个节点、4 个移动动作和 20% 电量预留。
 
+## 本地实验导航
+
+在 PyCharm 打开项目根目录。在浏览器打开 [轨迹浏览页](tools/pilot_results.html)，可按机型、半径、算法、种子查看最佳与最差轨迹，以及对应的配置和四轮验证 JSON。两条轨迹可能取自不同地图，算法对照请看同图对照图。浏览无需启动训练。
+
+| 本机路径 | 用途 |
+| --- | --- |
+| `outputs/pilot40k_all_b1024_gpu_v4/` | 核心指标对照.csv、epochs.csv、final_by_seed.csv、Greedy 对照及 96 组原始结果 |
+| `outputs/pilot40k_all_b1024_gpu_v4/M4E_R0_DoubleDQN_42/` | 示例任务，含 trajectories/best.png、worst.png、评估记录与 final.pt 推理权重 |
+| `analysis/figures/` | 学习曲线、分机型图、六项指标及 Fig7 同图轨迹 |
+| `analysis/metrics/` | per_map.csv、nodes.csv 和 algorithm_overview.csv |
+| `analysis/reports/` | UAV4000 报告、历史循环对照报告及交接汇总 |
+| `analysis/provenance/` | 原包校验清单、核对记录、交接说明和原始绘图脚本。清单路径以归档重排前为准 |
+| `logs/` | 可选的本地日志目录 |
+
+Git 只分发代码、配置和文档。仅克隆仓库不会带回实验数据。原归档的 outputs 保持原目录结构，analysis 按表中类型归类。浏览页依赖这些本地文件，请保留相对路径。
+
 ## Windows 与 PyCharm
 
 使用安装了 CUDA 版 PyTorch、NumPy、psutil 和 Matplotlib 的项目解释器。右键运行 `pilot40k.py` 或选择 UAV 16。旧版 09 入口对应其他实验。
@@ -9,13 +25,17 @@
 - 两种机型 × 四个通信半径（0、50、75、100 m）× 四种算法 × 三个种子，共 96 组。每组 40,000 步，最多 18 组并发，另有 8 组 Greedy 基线。
 - 每 10,000 步在相同的 20 张验证地图上评估，实际训练回合数随任务结束时间变化。
 - 输出目录为 `outputs/pilot40k_all_b1024_gpu_v4/`。先看 `核心指标对照.csv`。续训和指标定义见 [实验说明](PILOT40K.md)。
-- 当前版本已在 Mac 上完成语法检查和调度单元测试。Windows CUDA 运行、断点恢复和最终实验结果尚待验证。旧 64 维权重不可直接恢复到新版。
+- 训练版本 `af7d356` 的 Windows 归档已核对，交接记录为 12 并发，18 是调度上限。已有 done.json 的任务会跳过。如需重新训练，先将整个结果目录移至本地 archives/ 下的独立目录。final.pt 仅供推理，不能精确续训。
 
 ## 更新规则
 
 每次改动在同一提交里更新本页，最新记录置顶。写明日期、改动原因、影响范围、验证结果及未验证项。涉及训练时还要说明参数、数据目录和断点兼容性变化。默认只维护一份工作目录，不额外保留版本 ZIP 或 Git Bundle。需要旧版本时用 git log --oneline 和 git show 查看。
 
 ## 更新记录
+
+### 2026-12-16 · 整合预实验与本地轨迹浏览
+
+为避免在代码副本与结果目录之间切换，新增本地轨迹浏览页和目录说明，补充 Git 排除规则。归档核对通过 1,092 项 SHA-256，检查了 96 组配置对应的 677 条本地文件路径。移除七个本地旧诊断日志。训练代码、参数、原始输出路径和断点格式不变。未在 Mac 重新训练或测试 Windows 续训。
 
 ### 2026-12-14 · 统一调度上限与 Windows 部署
 

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAV4000 · 轨迹浏览</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw;max-width:1540px;background:#f2f5f8;color:#142f43;font:16px/1.6 system-ui,sans-serif}
+h1{font-size:30px;margin:0}h2{font-size:16px;margin:0}p{color:#486173}a{color:#006c65;text-underline-offset:4px}
+nav,form{display:flex;gap:14px 24px;flex-wrap:wrap;margin:18px 0}
+form,article{padding:18px;border:1px solid #dae2e8;background:white;border-radius:12px}
+select{font:inherit;color:inherit;background:white;margin-left:6px;padding:5px;border:1px solid #bbcbd4;border-radius:6px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:16px}
+img{display:block;width:100%;height:auto}small{color:#486173}#job{font-family:monospace}
+</style>
+<h1>UAV4000 · 轨迹浏览</h1>
+<p>每组展示末轮验证中保存的两条轨迹。两图可能来自不同地图，比较算法请查看同图对照。</p>
+<nav>
+<a href="../analysis/reports/UAV4000_指标对照_图表版.pdf">实验报告</a>
+<a href="../analysis/figures/Fig7_同图轨迹.png">同图对照</a>
+<a href="../analysis/figures/curves.png">学习曲线</a>
+<a href="../outputs/pilot40k_all_b1024_gpu_v4/核心指标对照.csv">核心指标</a>
+<a href="../analysis/metrics/per_map.csv">逐图结果</a>
+</nav>
+<form id="filters">
+<label>机型<select id="drone"><option>M4E</option><option>M3E</option></select></label>
+<label>半径 (m)<select id="radius"><option>0</option><option>50</option><option>75</option><option>100</option></select></label>
+<label>算法<select id="algorithm"><option>DQN</option><option selected>DoubleDQN</option><option>DuelingDQN</option><option>PPO</option></select></label>
+<label>种子<select id="seed"><option>42</option><option>43</option><option>44</option></select></label>
+</form>
+<div id="job"></div>
+<nav id="records"></nav>
+<main>
+<article><h2>最佳轨迹</h2><a><img id="best" alt="最佳轨迹"></a><small></small></article>
+<article><h2>最差轨迹</h2><a><img id="worst" alt="最差轨迹"></a><small></small></article>
+</main>
+<p>点击图片可查看原图。本页只读取本机相对路径，不会启动训练。仅克隆源码时需另行放入实验文件。</p>
+<script>
+const get = id => document.getElementById(id);
+function render() {
+  const name = [get('drone').value, 'R' + get('radius').value,
+                get('algorithm').value, get('seed').value].join('_');
+  const dir = '../outputs/pilot40k_all_b1024_gpu_v4/' + name + '/';
+  get('job').textContent = name;
+  get('records').replaceChildren();
+  for (const file of ['config.json', 'eval_10000.json', 'eval_20000.json',
+                      'eval_30000.json', 'eval_40000.json']) {
+    const link = document.createElement('a');
+    link.href = dir + file;
+    link.textContent = file;
+    get('records').append(link);
+  }
+  for (const key of ['best', 'worst']) {
+    const img = get(key);
+    const status = img.parentElement.nextElementSibling;
+    status.textContent = '';
+    img.onerror = () => {status.textContent = '未找到本地轨迹，请检查 outputs 目录。';};
+    img.src = img.parentElement.href = dir + 'trajectories/' + key + '.png';
+  }
+}
+get('filters').addEventListener('change', render);
+render();
+</script>
+</html>

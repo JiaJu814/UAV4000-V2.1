@@ -7,3 +7,14 @@ outputs/
 work/
 exports/
 reports/
+
+# Local experiment artifacts and handoffs
+/analysis/
+/logs/
+/archives/
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.zip
+.DS_Store
