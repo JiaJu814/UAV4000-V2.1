@@ -10,10 +10,10 @@ os.environ.setdefault('MKL_NUM_THREADS','1')
 from uav92.train_eval import jobs, DEFAULT_OUTPUT
 from uav92.config import environment_config
 import psutil
-from uav92.concurrency import MAX_WORKERS, add_limit
+from uav92.concurrency import DEFAULT_WORKERS, MAX_WORKERS, add_limit
 
 class Queue:
-    def __init__(self, plan, completed, inherited, launch, limit=MAX_WORKERS, max_retries=2):
+    def __init__(self, plan, completed, inherited, launch, limit=DEFAULT_WORKERS, max_retries=2):
         self.plan=plan
         self.completed=set(completed)
         self.active=dict(inherited)

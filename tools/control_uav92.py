@@ -5,7 +5,7 @@ from datetime import datetime
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import psutil
-from uav92.concurrency import MAX_WORKERS, add_limit
+from uav92.concurrency import DEFAULT_WORKERS, add_limit
 SCRIPTS={'continuous_uav92.py','resume_parallel_uav92.py','run_parallel_uav92.py',
          'resume_one_uav92.py','train_eval.py','control_uav92.py','run_map2000_pilot.py',
          'run_greedy_baseline.py'}
@@ -61,7 +61,7 @@ def startup_limit(active, loading, limit):
     return min(limit, active + max(0, 2-loading))
 
 
-def start_all(limit=MAX_WORKERS):
+def start_all(limit=DEFAULT_WORKERS):
     existing=managed_processes()
     if existing:
         print('Training or a queue is already running. No duplicate was started.',flush=True)

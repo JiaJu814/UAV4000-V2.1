@@ -1,3 +1,5 @@
+import argparse
+from uav92.concurrency import add_limit
 import sys, subprocess, time, unittest
 from tools.continuous_uav92 import Queue, jobs
 
@@ -23,13 +25,20 @@ class TestContinuous(unittest.TestCase):
         self.assertFalse(q.completed & set(q.active))
         self.assertFalse(set(q.pending) & set(q.active))
 
-    def test_default_eighteen_and_refill(self):
+    def test_worker_options(self):
+        parser = argparse.ArgumentParser()
+        add_limit(parser)
+        self.assertEqual(parser.parse_args([]).workers, 12)
+        self.assertEqual(parser.parse_args(["--limit", "18"]).workers, 18)
+        self.assertEqual(parser.parse_args(["--workers", "1"]).workers, 1)
+
+    def test_default_twelve_and_refill(self):
         queue = Queue(list(range(24)), [], {}, lambda i, attempt: Worker())
         queue.tick()
-        self.assertEqual(set(queue.active), set(range(18)))
+        self.assertEqual(set(queue.active), set(range(12)))
         queue.active[4].code = 0
-        self.assertEqual(queue.tick(), [('complete', 4), ('start', 18)])
-        self.assertEqual(len(queue.active), 18)
+        self.assertEqual(queue.tick(), [('complete', 4), ('start', 12)])
+        self.assertEqual(len(queue.active), 12)
 
     def test_failure_retries_then_continues(self):
         q=Queue(['a','b'],[],{},lambda i,a:Worker(1 if i==0 else 0),limit=1)
