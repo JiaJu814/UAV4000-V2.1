@@ -1,6 +1,30 @@
 # UAV4000 · 无人机数据采集实验
 
-当前维护目录为本机的 `~/Downloads/uav_dqn`。Git 主分支为 `main`，历史版本通过 Git 查看。当前实验使用 4000 × 4000 m 二维地图、50 m 网格、20 个节点、4 个移动动作和 20% 电量预留。
+## 最新更新记录
+
+### 2026-12-18（分支：`step1-continuous`）
+- **修改原因与思路**：落实跨设备协作规范，确保另一台设备的 Antigravity 和 Codex 拉取代码后能第一时间看懂设计思路、改动方案与下一步计划。
+- **影响范围**：更新 `README.md` 顶部更新记录、`AGENTS.md` 协作规范、`CHANGELOG.md`，新增跨设备交接文档 [HANDOFF.md](HANDOFF.md)。
+- **验证结果**：纯文档与规范同步，未改动算法逻辑。
+- **未验证项**：`uav_cont` 单元测试与 GPU 预实验待 Windows 台式机（CUDA 12.8）运行验证。
+
+### 2026-12-17（分支：`step1-continuous`，第一版已打标签 `v1.0-discrete-2d`）
+- **修改原因与思路**：第一周 2D 离散版（`uav92/`）40k 预实验已跑通（四算法采集率 99.2%–99.7%、返航率 59.4%–61.3% 均超 Greedy）。按三步演进路线，先开展 **Step 1：单机二维连续化全观测**，为后续 Step 2（双机 + 战争迷雾 500–800 m 感知）和 Step 3（动态移动目标）打基础。
+- **影响范围**：
+  - 冻结保留第一版 `uav92/` 与 `pilot40k.py`（一行未改，永久标签 `v1.0-discrete-2d`）。
+  - 新增平行包 `uav_cont/`（环境、能耗、状态、奖励、6 个算法、评估、测试）及调度入口 `pilot_cont.py`。
+- **关键参数与路径变化**：
+  - 动作空间：二维速度分量 `(vx, vy)`，`||v|| <= 20 m/s`，`DT_S = 2.5 s`，线段-圆相交防穿模采集。
+  - 通信半径与基地：`RADII = (10, 50, 75, 100) m`（连续平面以 10 m 替代原 0 m），基地降落判定圆 `20 m`。
+  - 能耗模型：Zeng Yong 旋翼 $P(v)$ 曲线，按 M4E/M3E `hover_power_w` 与 `cruise_power_20ms_w` 端点校准。
+  - 状态与算法：66D（欧氏近邻排序 + 连续单位方向 + 节点块 `[4:64]` 乘 `1/√20`）；算法含 **PPO / SAC / TD3**（主力）、**DDPG / A2C**（弱对照）、**8 方向 DiscreteDoubleDQN**（离散对照）+ **连续 Greedy**。完整超参见 [CHANGELOG.md](CHANGELOG.md) 与 [HANDOFF.md](HANDOFF.md)。
+  - 输出路径：`outputs/pilot_cont_v1/`（与第一版 `outputs/pilot40k_all_b1024_gpu_v4/` 完全隔离，断点互不兼容）。
+- **验证结果**：Mac 端完成全部 24 个新 Python 文件的 `py_compile` 语法检查（`PY_COMPILE_OK`）。
+- **未验证项**：Windows CUDA 端单元测试（`uav_cont.tests.test_continuous`）及 40k 预实验尚未运行。
+
+---
+
+当前维护目录为本机的 `~/Downloads/uav_dqn`。Git 主分支为 `main`（第一周离散基准），第二周连续化开发分支为 `step1-continuous`，历史版本通过 Git 查看。
 
 ## 本地实验导航
 
