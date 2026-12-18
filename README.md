@@ -1,5 +1,7 @@
 # UAV4000 · 无人机数据采集实验
 
+**WJJ 台式机运行入口**　[让 Codex 执行 V2.1 的 144 组预实验](docs/V21_WINDOWS_RUN.md)。包含环境配置、单元测试、CUDA 冒烟、启动和实验建档。
+
 ## 2026-12-18 · 跨设备研究索引（文档更新，保持 V2.1）
 
 **当前代码 9a3c22d，单机全观测、单链路。Windows 运行结果待确认。** 先读 [公式与推导](docs/FORMULAS.md) 和 [实验档案](docs/experiments/README.md)，再按 [HANDOFF](HANDOFF.md) 接续。历史数据见 [001 循环实验](docs/experiments/001-uav92-500k.md) 和 [002 离散 40k](docs/experiments/002-uav4000-40k.md)。[003 连续实验](docs/experiments/003-v21-plan.md) 为预案。
