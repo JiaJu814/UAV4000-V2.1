@@ -60,11 +60,13 @@ def initial_energy(spec) -> float:
     return float(spec.task_available_energy_j - spec.takeoff_energy_j)
 
 
-def step_cost(spec, speed_ms: float, k: int, dt: float = DT_S) -> float:
-    """Total energy (J) for one continuous step of duration dt plus k target collections."""
-    move_e = flight_power_w(spec, speed_ms) * float(dt)
-    collect_e = int(k) * float(spec.collection_energy_j)
-    return move_e + collect_e
+def flight_cost(spec, speeds, durations):
+    """Midpoint quadrature of the calibrated steady-speed power, including hover."""
+    p0, pi, drag = _calibrated_params(spec.hover_power_w, spec.cruise_power_20ms_w)
+    v2 = speeds**2
+    x = v2 / (2 * _V0**2)
+    power = p0*(1 + 3*v2/_U_TIP**2) + pi*np.sqrt(np.sqrt(1+x*x)-x) + drag*speeds**3
+    return float(power @ durations)
 
 
 def return_cost(spec, pos) -> float:

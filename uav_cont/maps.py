@@ -1,9 +1,11 @@
 """Map generator for continuous 2D UAV plane (supports both continuous and grid-aligned seeds)."""
 import numpy as np
-from uav92.maps import TRAIN_SEEDS, VAL_SEEDS, TEST_SEEDS, make_map as make_grid_map
+from uav92.maps import TRAIN_SEEDS, TEST_SEEDS, make_map as make_grid_map
 from uav92.config import STEP_M
 from .config import MAP_SPAN_M, N_TARGETS, BASE_LAND_RADIUS_M
 
+
+VAL_SEEDS = tuple(range(3000, 3020))
 
 def make_map(seed: int, mode: str = "continuous") -> np.ndarray:
     """Return (N_TARGETS, 2) float64 target coordinates in metres within [0, MAP_SPAN_M]^2.

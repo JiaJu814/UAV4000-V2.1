@@ -1,12 +1,13 @@
-"""Packed GPU/CPU replay buffer for continuous 2D actions (s:66, ns:66, a:2, r:1, t:1, tr:1)."""
+"""Packed GPU/CPU replay buffer for continuous 2D actions (s:68, ns:68, a:2, r:1, t:1, tr:1)."""
 import numpy as np
 import torch
+from ..config import OBS_DIM
 
 
 class ContinuousReplay:
-    obs_dim = 66
+    obs_dim = OBS_DIM
     action_dim = 2
-    columns = 2 * obs_dim + action_dim + 3  # 137 float32 per transition
+    columns = 2 * obs_dim + action_dim + 3  # 141 float32 per transition
 
     def __init__(self, capacity: int, seed: int, device: str = "cpu"):
         self.capacity = int(capacity)
@@ -22,12 +23,12 @@ class ContinuousReplay:
         return self.size
 
     def add(self, s, a, r, ns, terminated, truncated):
-        self.row[:66] = s
-        self.row[66:132] = ns
-        self.row[132:134] = a
-        self.row[134] = float(r)
-        self.row[135] = float(terminated)
-        self.row[136] = float(truncated)
+        self.row[:OBS_DIM] = s
+        self.row[OBS_DIM:2*OBS_DIM] = ns
+        self.row[2*OBS_DIM:2*OBS_DIM + 2] = a
+        self.row[2*OBS_DIM + 2] = float(r)
+        self.row[2*OBS_DIM + 3] = float(terminated)
+        self.row[2*OBS_DIM + 4] = float(truncated)
         self.data[self.pos].copy_(self.source)
         self.pos = (self.pos + 1) % self.capacity
         self.size = min(self.size + 1, self.capacity)
@@ -37,10 +38,10 @@ class ContinuousReplay:
         indices = torch.as_tensor(ids, device=self.device, dtype=torch.long)
         rows = self.data.index_select(0, indices)
         return (
-            rows[:, :66],
-            rows[:, 132:134],
-            rows[:, 134],
-            rows[:, 66:132],
-            rows[:, 135],
-            rows[:, 136],
+            rows[:, :OBS_DIM],
+            rows[:, 2*OBS_DIM:2*OBS_DIM + 2],
+            rows[:, 2*OBS_DIM + 2],
+            rows[:, OBS_DIM:2*OBS_DIM],
+            rows[:, 2*OBS_DIM + 3],
+            rows[:, 2*OBS_DIM + 4],
         )

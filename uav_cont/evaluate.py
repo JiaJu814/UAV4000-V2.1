@@ -10,7 +10,7 @@ def evaluate_policy(drone: str, radius: float, policy_fn, map_seeds, map_mode: s
     records = []
     for mseed in map_seeds:
         targets = make_map(int(mseed), mode=map_mode)
-        obs, _ = env.reset(targets=targets)
+        obs, _ = env.reset(seed=int(mseed), targets=targets)
         total_reward = 0.0
         wall_steps = 0
         while not env.done:
@@ -28,6 +28,13 @@ def evaluate_policy(drone: str, radius: float, policy_fn, map_seeds, map_mode: s
             "energy_J": float(info["total_energy_J"]),
             "battery_remaining_pct": float(info["battery_remaining_pct"]),
             "wall_steps": int(wall_steps),
+            "required_s": env.required_s.tolist(),
+            "remaining_s": env.left_s.tolist(),
+            "elapsed_s": info["elapsed_s"],
+            "rx_s": info["rx_s"],
+            "hover_s": info["hover_s"],
+            "service_fraction": info["service_fraction"],
+            "rx_energy_J": info["collect_energy_J"],
             "reward": float(total_reward),
         })
 

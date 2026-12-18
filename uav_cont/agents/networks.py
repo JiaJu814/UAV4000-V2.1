@@ -2,12 +2,23 @@
 import torch
 from torch import nn
 from torch.distributions import Normal
-from uav92.agents.networks import StateTrunk, trunk
+from ..config import OBS_DIM, N_TARGETS
+
+
+class StateTrunk(nn.Sequential):
+    def forward(self, states):
+        x = _encode_state(states).clone()
+        x[..., 4:64] *= N_TARGETS ** -0.5
+        return super().forward(x)
+
+
+def trunk():
+    return StateTrunk(nn.Linear(OBS_DIM, 256), nn.ReLU(), nn.Linear(256, 256), nn.ReLU())
 
 
 def _encode_state(states: torch.Tensor) -> torch.Tensor:
-    if states.shape[-1] != 66:
-        raise ValueError(f"Expected 66 features, got {states.shape[-1]}")
+    if states.shape[-1] != OBS_DIM:
+        raise ValueError(f"Expected {OBS_DIM} features, got {states.shape[-1]}")
     return states
 
 
@@ -69,7 +80,7 @@ class QCritic(nn.Module):
         super().__init__()
         self.state_scale = StateTrunk()
         self.net = nn.Sequential(
-            nn.Linear(66 + action_dim, 256),
+            nn.Linear(OBS_DIM + action_dim, 256),
             nn.ReLU(),
             nn.Linear(256, 256),
             nn.ReLU(),

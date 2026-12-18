@@ -26,7 +26,7 @@ class TestContinuousUAV(unittest.TestCase):
             self.assertGreater(e_per_m, 0.0)
 
     def test_segment_circle_no_tunneling(self):
-        # Fast UAV moves from (0, 0) to (50, 0); target at (25, 5) with R=10m must be collected.
+        # Fast UAV moves from (0, 0) to (50, 0); target at (25, 5) with R=10m has a contact interval.
         targets = np.array([[25.0, 5.0], [25.0, 20.0]], dtype=np.float64)
         mask = np.array([1, 1], dtype=np.int8)
         collected = hits(np.array([0.0, 0.0]), np.array([50.0, 0.0]), targets, mask, 10.0)
@@ -35,13 +35,64 @@ class TestContinuousUAV(unittest.TestCase):
     def test_env_and_greedy_rollout(self):
         env = UAVContEnv(drone="DJI M4E", radius=RADII[0], seed=42)
         obs, info = env.reset()
-        self.assertEqual(obs.shape, (66,))
+        self.assertEqual(obs.shape, (68,))
         self.assertEqual(info["collected_nodes"], 0)
         for _ in range(10):
             obs, r, term, trunc, info = env.step(greedy_action(env))
-            self.assertEqual(obs.shape, (66,))
+            self.assertEqual(obs.shape, (68,))
             if term or trunc:
                 break
+
+    def test_ramp_cruise_and_reverse(self):
+        from uav_cont.geometry import trajectory
+        p = np.array([200., 200.])
+        t, path, v, _ = trajectory(p, np.zeros(2), [1, 0])
+        np.testing.assert_allclose(path[-1], [206.25, 200])
+        np.testing.assert_allclose(v, [5, 0])
+        _, path, _, _ = trajectory(p, np.zeros(2), [.1, 0])
+        self.assertAlmostEqual(path[-1, 0], 204.)
+        _, path, v, _ = trajectory(p, np.array([2., 0]), [-1, 0])
+        self.assertAlmostEqual(path[-1, 0], 198.75)
+        self.assertAlmostEqual(v[0], -3.)
+
+    def test_contact_and_resume(self):
+        from uav_cont.geometry import serve
+        targets = np.array([[25., 10.], [25., 0.]])
+        left = np.array([2., 3.5])
+        points = np.array([[0., 0.], [50., 0.]])
+        self.assertAlmostEqual(serve([0., 2.5], points, targets, 10., left), 1.)
+        np.testing.assert_allclose(left, [2., 2.5])
+        serve([0., 2.5], points[::-1], targets, 10., left)
+        np.testing.assert_allclose(left, [2., 1.5])
+
+    def test_serial_service_and_hover(self):
+        env = UAVContEnv(radius=10)
+        targets = np.full((20, 2), 1000.)
+        targets[:2] = [[5., 0.], [0., 6.]]
+        demand = np.full(20, 4.)
+        demand[1] = 2.
+        env.reset(targets=targets, service_s=demand)
+        obs, _, _, _, info = env.step([0, 0])
+        np.testing.assert_allclose(env.left_s[:2], [3.5, 0.])
+        self.assertAlmostEqual(obs[44], .7, places=6)
+        self.assertAlmostEqual(info['rx_s'], 2.5)
+        self.assertAlmostEqual(info['hover_s'], 2.5)
+        self.assertAlmostEqual(info['collect_energy_J'], 1.25)
+        self.assertAlmostEqual(info['move_energy_J'], env.spec.hover_power_w * 2.5)
+        env.step([0, 0])
+        _, _, _, _, info = env.step([0, 0])
+        self.assertAlmostEqual(info['rx_s'], 6.)
+        self.assertEqual(info['collected_nodes'], 2)
+
+    def test_identical_demands(self):
+        a, b = UAVContEnv(seed=1), UAVContEnv(seed=2)
+        a.reset()
+        b.reset()
+        targets = a.targets.copy()
+        for env in (a, b):
+            env.reset(seed=3002, targets=targets)
+        np.testing.assert_equal(a.required_s, b.required_s)
+        self.assertTrue(np.all((a.required_s >= 2) & (a.required_s <= 5)))
 
     def test_all_agents_smoke_update(self):
         cfg = ContinuousTrainConfig(steps=200, eval_every=200, warmup=10, batch_size=8,

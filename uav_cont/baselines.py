@@ -17,6 +17,9 @@ def greedy_action(env) -> np.ndarray:
     )
     # Slow down cleanly on the final approach step so we land inside the circle/base.
     needed_v = dist / env.dt
-    speed = min(opt_v, needed_v, env.v_max)
+    # Leave a braking margin for the next control interval.
+    adt = env.a_max * env.dt
+    approach = np.sqrt(adt**2 + 2*env.a_max*dist) - adt
+    speed = min(opt_v, needed_v, env.v_max, approach)
     vel = (delta / dist) * speed
     return (vel / env.v_max).astype(np.float32)

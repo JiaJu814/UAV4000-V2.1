@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "outputs" / "pilot_cont_v1"
+OUT = ROOT / "outputs" / "pilot_cont_v21"
 ALGS = ("PPO", "SAC", "TD3", "DDPG", "A2C", "DiscreteDoubleDQN")
 VALIDATION = tuple(range(3000, 3020))
 
@@ -161,7 +161,9 @@ def main():
     parser.add_argument("--map-mode", choices=("continuous", "grid_aligned"), default="continuous")
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--worker", nargs=4, metavar=("DRONE", "RADIUS", "ALG", "SEED"))
+    global OUT
     args = parser.parse_args()
+    OUT = ROOT / "outputs" / "pilot_cont_v21" / args.map_mode / f"s{args.steps}_e{args.eval_every}"
 
     if args.worker:
         d, r, alg, seed = args.worker

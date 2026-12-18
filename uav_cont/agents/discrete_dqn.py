@@ -3,6 +3,7 @@ import copy
 import math
 import numpy as np
 import torch
+from ..config import OBS_DIM
 from torch.nn import functional as F
 from .networks import DiscreteQNet
 
@@ -14,7 +15,7 @@ def direction_table(n_dirs: int = 8) -> np.ndarray:
 
 
 class DiscreteReplay:
-    obs_dim = 66
+    obs_dim = OBS_DIM
     columns = 2 * obs_dim + 4
 
     def __init__(self, capacity: int, seed: int, device: str = "cpu"):
@@ -31,9 +32,9 @@ class DiscreteReplay:
         return self.size
 
     def add(self, s, a_idx: int, r: float, ns, terminated: bool, truncated: bool):
-        self.row[:66] = s
-        self.row[66:132] = ns
-        self.row[132:] = float(a_idx), float(r), float(terminated), float(truncated)
+        self.row[:OBS_DIM] = s
+        self.row[OBS_DIM:2*OBS_DIM] = ns
+        self.row[2*OBS_DIM:] = float(a_idx), float(r), float(terminated), float(truncated)
         self.data[self.pos].copy_(self.source)
         self.pos = (self.pos + 1) % self.capacity
         self.size = min(self.size + 1, self.capacity)
@@ -43,12 +44,12 @@ class DiscreteReplay:
         indices = torch.as_tensor(ids, device=self.device, dtype=torch.long)
         rows = self.data.index_select(0, indices)
         return (
-            rows[:, :66],
-            rows[:, 132].long(),
-            rows[:, 133],
-            rows[:, 66:132],
-            rows[:, 134],
-            rows[:, 135],
+            rows[:, :OBS_DIM],
+            rows[:, 2*OBS_DIM].long(),
+            rows[:, 2*OBS_DIM + 1],
+            rows[:, OBS_DIM:2*OBS_DIM],
+            rows[:, 2*OBS_DIM + 2],
+            rows[:, 2*OBS_DIM + 3],
         )
 
 

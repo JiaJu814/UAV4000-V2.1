@@ -28,7 +28,8 @@ class ContinuousPPO:
         logp = dist.log_prob(action).sum(dim=-1)
         val = self.critic(s).squeeze(-1)
         return (
-            np.clip(action.squeeze(0).cpu().numpy(), -1.0, 1.0).astype(np.float32),
+            # Store the Gaussian draw paired with logp. Only the environment clips it.
+            action.squeeze(0).cpu().numpy().astype(np.float32),
             float(logp.item()),
             float(val.item()),
         )

@@ -16,7 +16,10 @@ from uav92.config import (
 MAP_SPAN_M = 4000.0
 DT_S = 2.5                 # Matches uav92 (50 m / 20 m/s = 2.5 s per step)
 V_MAX_MS = 20.0            # Max horizontal speed (m/s)
-A_MAX_MS2 = None           # Optional acceleration limit (m/s^2); None = unrestricted in 2.5s step
+A_MAX_MS2 = 2.0
+PHYSICS_S = 0.1
+OBS_DIM = 68
+SERVICE_S = (2.0, 5.0)
 SHAPING_UNIT_M = 50.0      # Normalizes Euclidean distance shaping to match uav92 scale
 BASE_LAND_RADIUS_M = 20.0  # Landing zone radius around base (0, 0) in continuous plane
 
@@ -33,7 +36,8 @@ def environment_config(map_mode: str = "continuous"):
         coordinate_span_m=MAP_SPAN_M,
         dt_s=DT_S,
         v_max_ms=V_MAX_MS,
-        a_max_ms2=A_MAX_MS2,
+        a_max_ms2=A_MAX_MS2, physics_s=PHYSICS_S, obs_dim=OBS_DIM,
+        service_s=SERVICE_S, scheduler="shortest_remaining_then_id", rx_w=RX_W,
         base_land_radius_m=BASE_LAND_RADIUS_M,
         n_targets=N_TARGETS,
         radii=list(RADII),
