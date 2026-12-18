@@ -2,13 +2,13 @@
 
 ## 最新更新记录
 
-### 2026-12-18（分支：`step1-continuous`）
+### 2026-12-18（主线 `main` · `v2.0-step1-continuous`）
 - **修改原因与思路**：落实跨设备协作规范，确保另一台设备的 Antigravity 和 Codex 拉取代码后能第一时间看懂设计思路、改动方案与下一步计划。
 - **影响范围**：更新 `README.md` 顶部更新记录、`AGENTS.md` 协作规范、`CHANGELOG.md`，新增跨设备交接文档 [HANDOFF.md](HANDOFF.md)。
 - **验证结果**：纯文档与规范同步，未改动算法逻辑。
 - **未验证项**：`uav_cont` 单元测试与 GPU 预实验待 Windows 台式机（CUDA 12.8）运行验证。
 
-### 2026-12-17（分支：`step1-continuous`，第一版已打标签 `v1.0-discrete-2d`）
+### 2026-12-17（主线 `main` · 第一版已保留在标签 `v1.0-discrete-2d`）
 - **修改原因与思路**：第一周 2D 离散版（`uav92/`）40k 预实验已跑通（四算法采集率 99.2%–99.7%、返航率 59.4%–61.3% 均超 Greedy）。按三步演进路线，先开展 **Step 1：单机二维连续化全观测**，为后续 Step 2（双机 + 战争迷雾 500–800 m 感知）和 Step 3（动态移动目标）打基础。
 - **影响范围**：
   - 冻结保留第一版 `uav92/` 与 `pilot40k.py`（一行未改，永久标签 `v1.0-discrete-2d`）。
@@ -24,7 +24,7 @@
 
 ---
 
-当前维护目录为本机的 `~/Downloads/uav_dqn`。Git 主分支为 `main`（第一周离散基准），第二周连续化开发分支为 `step1-continuous`，历史版本通过 Git 查看。
+当前维护目录为本机的 `~/Downloads/uav_dqn`。Git 主线为 `main`（当前版本 `v2.0-step1-continuous`，第一周离散基准完整保留在标签 `v1.0-discrete-2d` 及 `uav92/` 目录中）。
 
 ## 本地实验导航
 

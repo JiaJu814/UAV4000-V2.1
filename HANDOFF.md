@@ -1,7 +1,7 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
 > **最后更新**：2026-12-18  
-> **当前活动分支**：`step1-continuous`（第一版离散基准冻结在 `main` 分支及标签 `v1.0-discrete-2d`）  
+> **当前主线**：`main`（当前版本 `v2.0-step1-continuous`；第一版离散基准永久保留在标签 `v1.0-discrete-2d` 与 `uav92/` 目录中）  
 > **目的**：供 Windows 训练机 / Mac 开发机上的 Antigravity 与 Codex 在 `git pull` 后第一时间读懂项目思路、当前改动与下一步计划。
 
 ---
@@ -11,7 +11,7 @@
 1. **第一周（已完成，冻结在 `main` / `v1.0-discrete-2d`）**：
    - 4000×4000 m 离散网格（81×81，50 m 步长），20 目标点，4 动作，DJI M4E / M3E。
    - 关键突破：将 64D 无序状态升级为 **66D（近邻排序 + 显式目标方向 + 节点块 `[4:64]` 乘 `1/√20` 缩放）**，Q 学习加 8 步持续探索。40k 预实验 4 种算法采集率均达 99.2%–99.7%、全采返航率 59.4%–61.3%，全部超越 Greedy（56.9%）。
-2. **Step 1（当前分支 `step1-continuous`，代码已搭好，待 Windows 验证与跑实验）**：
+2. **Step 1（当前主线 `main`，代码已搭好，待 Windows 验证与跑实验）**：
    - **单机二维连续化全观测**（平行包 `uav_cont/`，1:1 镜像 `uav92/` 结构，不动第一版任何代码）。
    - 先用 **二维速度分量 `(vx, vy)`** 动作空间，跑通后后续再扩展极坐标 `(θ, v)`。
 3. **Step 2（下一阶段，待 Step 1 跑通后启动）**：
@@ -44,8 +44,7 @@
 ## 三、另一台设备（Windows CUDA 12.8）立即执行的验收步骤
 
 ```powershell
-git fetch origin
-git checkout step1-continuous
+git checkout main
 git pull --ff-only
 
 # 1. 运行 Step 1 单元测试（验证 P(v) 校准、线段-圆防穿模、6 个算法前向与梯度更新）

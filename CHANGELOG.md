@@ -1,12 +1,12 @@
 # 更新日志 (CHANGELOG)
 
-## [v2.0-step1-docs] - 2026-12-18（分支：`step1-continuous`）
+## [v2.0-step1-docs] - 2026-12-18（主线 `main`）
 - **跨设备交接规范落地**：
   - 按项目规范将 2026-12-17 / 2026-12-18 的更新思路、方案、关键超参数与验证状态同步写入 `README.md` 顶部；
   - 新增 `HANDOFF.md`（跨设备交接方案书），方便另一台设备的 Antigravity 与 Codex 拉取后第一时间理解改动思路与下一步计划；
   - 更新 `AGENTS.md`，将“每次更新同步留档思路与方案”固化为强制协作规范。
 
-## [v2.0-step1-continuous] - 2026-12-17（分支：`step1-continuous`）
+## [v2.0-step1-continuous] - 2026-12-17（主线 `main`）
 
 ### 版本保护说明
 - 第一周离散网格版本（`uav92/` 与 `pilot40k.py`）保持**完全冻结不变**，并已在 `main` 分支（commit `f2000f5`）打上永久标签 **`v1.0-discrete-2d`**。
