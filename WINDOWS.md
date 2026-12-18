@@ -9,8 +9,8 @@
 首次在 PowerShell 中执行以下两行。已有仓库时进入项目根目录，确认 `git remote -v` 指向同一仓库并在 main 上执行 `git pull --ff-only`。
 
 ```powershell
-git clone https://github.com/JiaJu814/uav_dqn.git
-cd uav_dqn
+git clone https://github.com/JiaJu814/UAV4000-V2.1.git
+cd UAV4000-V2.1
 ```
 
 在含 `pilot40k.py` 的目录逐条执行。已有可用的 Python 3.11 虚拟环境可跳过创建步骤。下方命令使用 [PyTorch 官方 CUDA 12.8 源](https://pytorch.org/get-started/previous-versions/)。

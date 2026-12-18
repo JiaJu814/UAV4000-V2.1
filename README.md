@@ -1,4 +1,8 @@
-# UAV4000 · 无人机数据采集实验
+# UAV4000-V2.1 · 无人机数据采集实验
+
+## 2026-12-19 · 项目名称统一为 UAV4000-V2.1
+
+为便于辨认版本，GitHub、Windows 项目目录和 PyCharm 使用同一名称。已核对 Git 历史和 1,017 项实验文件。现有其他设备请先检查工作目录，再用 `git remote set-url origin https://github.com/JiaJu814/UAV4000-V2.1.git` 更新地址。其他设备尚未核验。训练代码、超参数、相对输出路径及权重格式不变，未重新训练。
 
 ## 2026-12-19 · Windows 预实验已验收（V2.1）
 
@@ -82,7 +86,7 @@ V2.1 预实验 144/144 完成，失败 0。末轮在 8 个条件等权下，PPO 
 
 ---
 
-当前维护目录为本机的 `~/Downloads/uav_dqn`。Git 主线为 `main`（当前版本 `v2.1`，第一周离散基准完整保留在标签 `v1.0-discrete-2d` 及 `uav92/` 目录中）。
+项目目录名为 `UAV4000-V2.1`，以各设备的实际检出位置为准。Git 主线为 `main`（当前版本 `v2.1`，第一周离散基准完整保留在标签 `v1.0-discrete-2d` 及 `uav92/` 目录中）。
 
 ## 本地实验导航
 
@@ -109,8 +113,8 @@ Git 只分发代码、配置和文档。仅克隆仓库不会带回实验数据�
 首次在 PowerShell 中执行以下两行。已有仓库时进入项目根目录，确认 `git remote -v` 指向同一仓库并在 main 上执行 `git pull --ff-only`。
 
 ```powershell
-git clone https://github.com/JiaJu814/uav_dqn.git
-cd uav_dqn
+git clone https://github.com/JiaJu814/UAV4000-V2.1.git
+cd UAV4000-V2.1
 ```
 
 在含 `pilot40k.py` 的目录逐条执行。已有可用的 Python 3.11 虚拟环境可跳过创建步骤。下方命令使用 [PyTorch 官方 CUDA 12.8 源](https://pytorch.org/get-started/previous-versions/)。

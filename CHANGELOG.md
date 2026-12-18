@@ -1,5 +1,9 @@
 # 更新日志 (CHANGELOG)
 
+## 2026-12-19 · 项目名称统一为 UAV4000-V2.1
+
+为便于辨认版本，GitHub、Windows 项目目录和 PyCharm 使用同一名称。已核对 Git 历史和 1,017 项实验文件。现有其他设备请先检查工作目录，再用 `git remote set-url origin https://github.com/JiaJu814/UAV4000-V2.1.git` 更新地址。其他设备尚未核验。训练代码、超参数、相对输出路径及权重格式不变，未重新训练。
+
 ## 2026-12-18 · 新增 [WJJ 台式机运行指令](docs/V21_WINDOWS_RUN.md)
 
 补充 V2.1 单测、CUDA 冒烟、144 组预实验与数据验收步骤。仅更新文档，训练代码和版本保持不变，Windows 实测待执行。

@@ -4,11 +4,11 @@
 
 ## 1 先确认项目与版本
 
-使用 PowerShell。先查找已有的 JiaJu814/uav_dqn 工作目录及正在运行的 pilot_cont.py 进程。只维护一个项目。若完全没有本地项目，才执行以下命令，目标目录已被占用时禁止覆盖。
+使用 PowerShell。先查找已有的 JiaJu814/UAV4000-V2.1 工作目录及正在运行的 pilot_cont.py 进程。只维护一个项目。若完全没有本地项目，才执行以下命令，目标目录已被占用时禁止覆盖。
 
 ~~~powershell
-git clone --branch main https://github.com/JiaJu814/uav_dqn.git "$HOME\Downloads\uav_dqn"
-Set-Location "$HOME\Downloads\uav_dqn"
+git clone --branch main https://github.com/JiaJu814/UAV4000-V2.1.git "$HOME\Downloads\UAV4000-V2.1"
+Set-Location "$HOME\Downloads\UAV4000-V2.1"
 ~~~
 
 已有项目则进入实际根目录。核实 origin 为上述仓库、工作树状态和本地提交。保护用户修改，遇到冲突、分叉或未确认的本地训练修改时停下说明，不强推、不清空、不擅自暂存。每条原生命令检查 $LASTEXITCODE，失败时先排查。

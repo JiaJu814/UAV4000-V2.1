@@ -1,5 +1,9 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-19 · 项目名称统一为 UAV4000-V2.1
+
+为便于辨认版本，GitHub、Windows 项目目录和 PyCharm 使用同一名称。已核对 Git 历史和 1,017 项实验文件。现有其他设备请先检查工作目录，再用 `git remote set-url origin https://github.com/JiaJu814/UAV4000-V2.1.git` 更新地址。其他设备尚未核验。训练代码、超参数、相对输出路径及权重格式不变，未重新训练。
+
 ## 2026-12-19 · Windows 预实验已验收（V2.1）
 
 V2.1 预实验 144/144 完成，失败 0。末轮在 8 个条件等权下，PPO 采集率 88.49%、任务成功率 67.29%，Greedy 分别为 100%、73.75%。10 m 下六种学习策略均未全采，PPO 采集率 54.17%，Greedy 全采率 100%、成功率 45%。固定 20 张验证图，未做独立测试。 [004 单作业](docs/experiments/004-v21-cuda-smoke.md) · [结果摘要](docs/experiments/README.md) · [005 完整档案](docs/experiments/005-v21-144-pilot.md)。仅补录实验结果，训练参数、版本、路径与断点兼容性不变。下文待验证事项以本条为准，请勿重复启动。
