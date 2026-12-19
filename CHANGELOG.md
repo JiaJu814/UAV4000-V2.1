@@ -1,5 +1,9 @@
 # 更新日志 (CHANGELOG)
 
+## 2026-12-19 · 交互式实验分析报告
+
+将 [离线报告制作与验收](docs/INTERACTIVE_REPORT.md) 纳入 AI 交接和实验模板。仅改文档，无训练变更。
+
 ## 2026-12-19 · 项目名称统一为 UAV4000-V2.1
 
 为便于辨认版本，GitHub、Windows 项目目录和 PyCharm 使用同一名称。已核对 Git 历史和 1,017 项实验文件。现有其他设备请先检查工作目录，再用 `git remote set-url origin https://github.com/JiaJu814/UAV4000-V2.1.git` 更新地址。其他设备尚未核验。训练代码、超参数、相对输出路径及权重格式不变，未重新训练。

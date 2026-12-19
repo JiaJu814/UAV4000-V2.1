@@ -1,5 +1,9 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-19 · 实验分析交付
+
+完成分析后请按 [报告规范](docs/INTERACTIVE_REPORT.md) 生成可筛选的离线 HTML、轨迹图和复核包，并在回复中给出可直接打开的链接。保留实验编号与来源版本。
+
 ## 2026-12-19 · 项目名称统一为 UAV4000-V2.1
 
 为便于辨认版本，GitHub、Windows 项目目录和 PyCharm 使用同一名称。已核对 Git 历史和 1,017 项实验文件。现有其他设备请先检查工作目录，再用 `git remote set-url origin https://github.com/JiaJu814/UAV4000-V2.1.git` 更新地址。其他设备尚未核验。训练代码、超参数、相对输出路径及权重格式不变，未重新训练。

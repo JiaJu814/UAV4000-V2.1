@@ -33,3 +33,7 @@ algorithm,drone,radius_m,seed,step,split,map_seed,success,collected,elapsed_s,ho
 ## 结果、局限和后续规划
 
 观测事实、解释假设和需验证机制分别写。说明下一台机器应执行哪条命令、验收条件、失败后的处理方式和仍需用户决定的问题。
+
+## 分析交付
+
+按 [交互式报告规范](../INTERACTIVE_REPORT.md) 记录 HTML、ZIP、静态图、复算文件的位置、数据覆盖、重放核验和未验证项。
