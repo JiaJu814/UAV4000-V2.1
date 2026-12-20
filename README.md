@@ -1,5 +1,11 @@
 # UAV4000-V2.1 · 无人机数据采集实验
 
+## 2026-12-20 · 所有版本的实验强制规范
+
+**[十项规范与开发自查清单](docs/EXPERIMENT_RULES.md)** · [Agent 入口](AGENTS.md) · [实时监控验收](docs/TRAINING_MONITOR.md) · [离线报告](docs/INTERACTIVE_REPORT.md) · [实验模板](docs/experiments/TEMPLATE.md)
+
+新实验先建档。正式训练从 PyCharm 启动，Run 控制台、实时交互式网页与 TensorBoard 同时可用，每轮交付中文离线交互报告。下方历史指令不授予启动或推送权限。此次仅发布规范，未实现新监控功能，未改变版本、算法、参数、路径或断点。
+
 ## 2026-12-20 · V2.1 最终归档
 
 [实验方案、结果与逐轮报告](docs/experiments/006-v21-final/README.md) · [交互总览](docs/experiments/006-v21-final/index.html) · [运行与复核](v21_final/README.md) · [结论和未达项](docs/experiments/006-v21-final/报告.md)
