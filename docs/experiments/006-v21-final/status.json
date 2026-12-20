@@ -1,0 +1,19 @@
+{
+ "updated": "2026-12-20 04:39:49",
+ "pid": 56644,
+ "done": 216,
+ "total": 216,
+ "active": [],
+ "waiting": 0,
+ "failures": [],
+ "availableGB": 18.1,
+ "reports": [
+  "L19",
+  "L20",
+  "L21",
+  "L22",
+  "L23",
+  "L24",
+  "L25"
+ ]
+}

@@ -1,0 +1,3 @@
+﻿a,d,r,k,n,before,after,better,worse,delta_full,both,delta_kj,delta_sec
+Q16-Base-Last,M3E,100,160000,300,192,288,96,0,100,192,0.0,0.0
+Q16-LowLR-Last,M3E,100,160000,300,273,293,20,0,0,273,-0.5493601283288898,7.628205128205129

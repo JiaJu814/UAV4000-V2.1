@@ -1,0 +1,4 @@
+﻿a,d,r,s,k,budget,path,sha256,verification
+Q16-Dev,M3E,100,42,80000,160000,study/selected/LowLR_42/best.pt,417d01ab162299008dd8b507324b96e5e018adbb92c1988e7990b21d23295fe5,3000 exact
+Q16-Dev,M3E,100,43,160000,160000,study/selected/LowLR_43/best.pt,30b0800f7e2efdf0304f8534acfc8c397c1d4d2404758577ca3c7c2ccf9e1c9b,3000 exact
+Q16-Dev,M3E,100,44,160000,160000,study/selected/LowLR_44/best.pt,745b284b63156129b955ef77bab4afc847fff0617fee81fc21be8d91955f9aed,3000 exact
