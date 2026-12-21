@@ -1,5 +1,11 @@
 # UAV4000-V2.1 · 无人机数据采集实验
 
+## 2026-12-21 · 单机迷雾与后续研究讨论
+
+[研究点子与 AI 评审问题](docs/RESEARCH_IDEAS.md) · [路线索引](docs/ROADMAP.md) · [公式 F18](docs/FORMULAS.md)
+
+V2.2 拟先用单机按航程主动询问，比较探测与采集同半径的 600 m 和 800 m 两组。通信架构留到 V2.x 后续讨论。下方早期记录中先做复杂信道或直接上双机的顺序已调整。仅整理讨论，当前仍为 V2.1，代码、参数、路径、权重与断点兼容性均未改变，未启动新实验。
+
 ## 2026-12-20 · 所有版本的实验强制规范
 
 **[十项规范与开发自查清单](docs/EXPERIMENT_RULES.md)** · [Agent 入口](AGENTS.md) · [实时监控验收](docs/TRAINING_MONITOR.md) · [离线报告](docs/INTERACTIVE_REPORT.md) · [实验模板](docs/experiments/TEMPLATE.md)
