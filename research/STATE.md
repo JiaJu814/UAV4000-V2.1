@@ -2,7 +2,11 @@
 
 **当前实现 · 2026-12-22**　[批量训练入口](dialogues/20261222-2216-Mac-Codex-batched.md)已替换 V2.1 的 PPO/SAC 默认训练路径。默认 CUDA 16/8 路。下方为前序分析，先做质量对照的提案已暂缓。新入口尚未经过 Windows 验收。
 
-2026-12-22 · 研究状态截至 [E01 云端验证](dialogues/20261222-1728-Mac-Codex-E01.md) · [为什么这样选](DECISIONS.md) · [原话目录](INDEX.md) · [接力规则](README.md)
+**讨论进度 · 2026-12-22 23:15 UTC+8**　[本端问答](dialogues/20261222-2315-Mac-Codex-Q10.md)与[对端 A47–A48](dialogues/20261222-2244-Mac-Antigravity-xiaolunwen.md)按主题交叉核对。研究者指定 Mac Codex 负责方案、架构与代码提交，Mac Antigravity 负责独立评审、反例和交叉核验。以仓库和研究者转述接力，每轮单独授权。
+
+**V2.2 移动询问**　对端 A48 将 Q11-A 记为研究者已选的窗口结束时单圆。本端 Q10-B 为 Codex 建议的起终点两圆交集，研究者在本端只要求解释。接续时先核对起点距节点 605 m、终点 595 m 的情况能否计入 600 m 探测范围。两种规则会给出不同结果，尚无同轨迹对照。对端 Q10 另指动作坐标系。
+
+2026-12-22 · 前序记录 [E01 云端验证](dialogues/20261222-1728-Mac-Codex-E01.md) · [为什么这样选](DECISIONS.md) · [原话目录](INDEX.md) · [接力规则](README.md)
 
 **Q9-C 已确认。** [R101](dialogues/R101.md) 到 [R102](dialogues/R102.md) 确定 Q8 网络结构并提出 Q9。[Q9-C 确认记录](dialogues/20261222-1710-Mac-Codex-Q9.md) 确认先验证 V2.1 训练架构，再加迷雾复测。[工程验证](../experiments/V2.1/E01_colab_gpu/report.md)已执行。同机 T4 上，PPO 16 路与 SAC 8 路的稳态吞吐分别是各自 CPU 单路的 2.15 和 1.74 倍。SAC 8/16 路只差约 2%，单种子不作最优认定。单进程 RSS 上升，未证实学习质量提高。 仅限本轮云端任务。
 

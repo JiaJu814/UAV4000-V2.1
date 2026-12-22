@@ -1,6 +1,6 @@
 # 科研讨论逐轮目录
 
-最新接力 · 2026-12-22 22:16 UTC+8 · [批量训练入口](dialogues/20261222-2216-Mac-Codex-batched.md)，研究者决定采用共享训练循环，授权同步本次代码与配套说明。
+最新接力 · 2026-12-22 23:15 UTC+8 · [Mac 双端分工与移动询问](dialogues/20261222-2315-Mac-Codex-Q10.md)。本端 Q10 与对端 A48 的 Q11 讨论同一问题。
 
 [当前状态](STATE.md) · [方案选择与分歧](DECISIONS.md) · [如何追加](README.md)
 
@@ -137,3 +137,6 @@
 
 - 2026-12-22 17:10 UTC+8 · [Q9-C 确认记录](dialogues/20261222-1710-Mac-Codex-Q9.md)。先优化训练架构，后续评估 Google AI Pro 的云端训练。
 - 2026-12-22 17:28 UTC+8 · [V2.1-E01](dialogues/20261222-1728-Mac-Codex-E01.md)。授权推送与单机云端验证，保持 V2.1。
+- 2026-12-22 22:16 UTC+8 · [批量训练入口](dialogues/20261222-2216-Mac-Codex-batched.md)，研究者决定采用共享训练循环，授权同步本次代码与配套说明。
+- 2026-12-22 22:44 UTC+8 · [Antigravity「小论文实验」会话补录（A01–A48）](dialogues/20261222-2244-Mac-Antigravity-xiaolunwen.md)。补录 2026-12-14 至 2026-12-22 Mac 端 Antigravity 48 轮完整脱敏科研讨论。
+- 2026-12-22 23:15 UTC+8 · [Mac Codex 双端协作与移动询问判定](dialogues/20261222-2315-Mac-Codex-Q10.md)。补录 22:17–23:15 的问答，区分两端的方案编号、边界反例和确认状态。
