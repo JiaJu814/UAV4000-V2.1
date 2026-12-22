@@ -1,5 +1,9 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-22 · Q9-C 已确认，覆盖下方旧状态
+
+先读[本轮原话](research/dialogues/20261222-1710-Mac-Codex-Q9.md)与[架构说明](uav_runtime/README.md)。当前仅搭建 V2.1 CPU/CUDA 单作业测速和恢复入口。下一步准备目标机验证，先看 `python -m uav_runtime plan --algo PPO --device cpu --envs 1` 的预算，再按实验规范登记。尚未执行测试、训练或同步到云端。新恢复目录只接受同配置，勿加载旧权重。尚无正式队列、监控验收或迷雾入口。
+
 ## 2026-12-22 · 新会话先恢复论证
 
 先读 [AGENTS](AGENTS.md) 和 [档案入口](research/README.md)。按[状态](research/STATE.md) → [取舍与反例](research/DECISIONS.md) → [原话目录](research/INDEX.md)接续。最新两轮为 [Q7 到 Q8](research/dialogues/R101.md) 与 [Q8 到 Q9](research/dialogues/R102.md)。研究者选 Q8-C，首轮各自独立的 CNN 与 MLP，共享 CNN 留 D09。Q9 的 GPU 改造顺序未确认。V2.1 最新归档 006，下一步只讨论，无训练授权。

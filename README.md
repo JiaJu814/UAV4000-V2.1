@@ -1,5 +1,9 @@
 # UAV4000-V2.1 · 无人机数据采集实验
 
+## 2026-12-22 · Q9-C 第一阶段（本地代码，待运行验证）
+
+为隔离 GPU 架构改造与迷雾建模，新增[单作业测速入口](uav_runtime/README.md)和[测试](uav_runtime/test_runtime.py)。沿用 V2.1 全观测 76 维、M3E 40 m，PPO/SAC 可指定 CPU 或 CUDA，1、8、16 路同步采集，固定 20,000 步，输出目录由调用者指定。新快照只用于该入口，旧入口、权重、算法、环境和版本未改。Mac 仅通过语法检查，Windows 性能、恢复与云端均未验证。详见[本轮决定](research/dialogues/20261222-1710-Mac-Codex-Q9.md)。
+
 ## 2026-12-22 · 跨设备科研讨论档案
 
 [接手入口](research/STATE.md) · [为什么这样选](research/DECISIONS.md) · [逐轮问答](research/INDEX.md) · [两台电脑如何接力](research/README.md)
