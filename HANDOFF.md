@@ -1,5 +1,9 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-22 · 新会话先恢复论证
+
+先读 [AGENTS](AGENTS.md) 和 [档案入口](research/README.md)。按[状态](research/STATE.md) → [取舍与反例](research/DECISIONS.md) → [原话目录](research/INDEX.md)接续。最新两轮为 [Q7 到 Q8](research/dialogues/R101.md) 与 [Q8 到 Q9](research/dialogues/R102.md)。研究者选 Q8-C，首轮各自独立的 CNN 与 MLP，共享 CNN 留 D09。Q9 的 GPU 改造顺序未确认。V2.1 最新归档 006，下一步只讨论，无训练授权。
+
 ## 2026-12-21 · 讨论交接
 
 请先看[研究点子与评审题](docs/RESEARCH_IDEAS.md)，按条目编号反馈。当前仍为 V2.1，最新实验为 006。V2.2 拟按航程主动询问，节点应答带坐标。通信先用同半径 600/600 m 和 800/800 m。V2.2.1 留给策略决定询问时机，V2.3 再研究无坐标应答。旧版地面信标、直接双机和先做复杂信道的安排不再适用。仅讨论，无新运行指令。

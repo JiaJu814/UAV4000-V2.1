@@ -1,5 +1,11 @@
 # UAV4000-V2.1 · 无人机数据采集实验
 
+## 2026-12-22 · 跨设备科研讨论档案
+
+[接手入口](research/STATE.md) · [为什么这样选](research/DECISIONS.md) · [逐轮问答](research/INDEX.md) · [两台电脑如何接力](research/README.md)
+
+为保留方案取舍和研究者纠正，补录 Mac 上两条科研会话可读的 95 轮记录。首轮独立网络已选，共享 CNN 延后，GPU 改造顺序仍待确认。新增 research/ 文档与交接规则。核对目录和原文链接，并在新的 Antigravity 会话测试决策还原。未在 Windows 实测。版本仍为 V2.1，算法、参数、公式、训练入口、数据与断点兼容性均未变化。
+
 ## 2026-12-21 · 单机迷雾与后续研究讨论
 
 [研究点子与 AI 评审问题](docs/RESEARCH_IDEAS.md) · [路线索引](docs/ROADMAP.md) · [公式 F18](docs/FORMULAS.md)
