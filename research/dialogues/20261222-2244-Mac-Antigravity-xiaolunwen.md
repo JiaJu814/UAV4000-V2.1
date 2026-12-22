@@ -22,7 +22,7 @@
 
 **Antigravity**
 
-已完成对 `~/Downloads` 下 [UAV4000_DQN_交接_20261214](file://~/Downloads/UAV4000_DQN_交接_20261214)、`uav_dqn.zip` 以及 `UAV_training_results_20261213_202007.zip` 的分析，核心结论如下：
+已完成对 `【下载目录】` 下 `UAV4000_DQN_交接_20261214`、`uav_dqn.zip` 以及 `UAV_training_results_20261213_202007.zip` 的分析，核心结论如下：
 
 ---
 
@@ -44,20 +44,20 @@
 
 ### 二、采集率基本为 0 与循环重复的根本原因
 
-通过排查 [observation.py](file://~/Downloads/UAV4000_DQN_交接_20261214/uav92/observation.py)、[reward.py](file://~/Downloads/UAV4000_DQN_交接_20261214/uav92/reward.py) 与交接文档 [01_会话精简.md](file://~/Downloads/UAV4000_DQN_交接_20261214/01_会话精简.md)：
+通过排查 `observation.py`、`reward.py` 与交接文档 `01_会话精简.md`：
 
 1. **64 维无序状态导致特征对齐困难**：原状态将 20 个目标的相对坐标（40 维）和掩码（20 维）按随机编号拼接。虽然奖励函数有最近目标距离引导（shaping），但网络无法从无序的 60 维特征中稳定对齐“当前最近目标在哪里”。
 2. **81×81 大网格下探索效率极低**：在 4000×4000m（50m 步长
 <truncated 421 bytes>
  DQN 算法的解决方法（已局部验证有效）
 
-交接包中的 [goal_direction.py](file://~/Downloads/UAV4000_DQN_交接_20261214/uav92/goal_direction.py) 和 [context_normalized_dqn.py](file://~/Downloads/UAV4000_DQN_交接_20261214/uav92/context_normalized_dqn.py) 给出了一套**完全保留纯 DQN、均匀经验回放、直接 `argmax` 选动作**的纯表征修复方案：
+交接包中的 `goal_direction.py` 和 `context_normalized_dqn.py` 给出了一套**完全保留纯 DQN、均匀经验回放、直接 `argmax` 选动作**的纯表征修复方案：
 
 1. **近邻排序 + 显式目标方向（64 维 → 66 维）**：将 20 个节点按距离从近到远排序，并在末尾追加当前最近目标方向 `sign(dx), sign(dy)`（全部采完后指向基地 `(0,0)`）。
 2. **节点特征块缩放（`1 / √20`）**：仅将 66 维状态中的节点特征块 `[4:64]` 乘以 `1/√20`，防止 60 维节点特征在全连接第一层淹没位置、电量/返航成本和目标方向这 6 维关键全局信息。
 3. **持续探索**：配合世界坐标持续 8 步探索（`PersistentDQN`）。
 
-**小试对比结果**（M4E，0m 半径，4 万步，20 张验证图，种子 42/43 均值，见 [02_当前参数与结论.md](file://~/Downloads/UAV4000_DQN_交接_20261214/02_当前参数与结论.md)）：
+**小试对比结果**（M4E，0m 半径，4 万步，20 张验证图，种子 42/43 均值，见 `02_当前参数与结论.md`）：
 - 原 66 维纯 DQN：采集率 `99.25%`，任务成功率 `62.5%`，两步循环率 `2.699%`
 - **节点块缩放后纯 DQN**：采集率 **`100%`**，任务成功率 **`70%`**，两步循环率 **`0%`**（已追平同验证集 Greedy 基准）
 
@@ -90,9 +90,9 @@
 ### 1. 近邻排序 + 显式目标方向（64 维 → 66 维）
 
 * **原代码的问题**：
-  在 [observation.py](file://~/Downloads/UAV4000_DQN_交接_20261214/uav92/observation.py) 中，状态向量前 4 维是无人机位置和电量，后面 60 维（`out[4:64]`）是 **20 个目标节点的相对坐标（40 维）+ 是否已采集掩码（20 维）**。
+  在 `observation.py` 中，状态向量前 4 维是无人机位置和电量，后面 60 维（`out[4:64]`）是 **20 个目标节点的相对坐标（40 维）+ 是否已采集掩码（20 维）**。
   这 20 个节点是按**随机编号**排列的。也就是说，距离无人机最近的那个目标，在 A 地图里可能排在第 3 个槽位，在 B 地图里可能排在第 17 个槽位。全连接网络（MLP）很难从这种“位置不固定”的 60 维特征里学会“先看哪个点”。
-* **解决方法（[goal_direction.py](file://~/Downloads/UAV4000_DQN_交接_20261214/uav92/goal_direction.py)）**：
+* **解决方法（`goal_direction.py`）**：
   1. **近邻排序**：每一步输入网络前，先把 20 个节点按到无人机的距离**从近到远排序**。这样网络永远知道 `out[4:6]` 就是最近未采集目标的相对坐标，极大降低了特征提取难度。
   2. **显式目标方向（+2 维）**：在 64 维末尾追加当前目标的方向符号 `sign(dx), sign(dy)`（取值 `-1, 0, 1`）：
      * 还有未采集节点时，指向**最近未采集节点**；
@@ -106,7 +106,7 @@
 * **为什么光有 66 维还会出现 2.7% 的死循环？**
   虽然加了排序和方向，但 66 维
 <truncated 596 bytes>
-://~/Downloads/UAV4000_DQN_交接_20261214/uav92/context_normalized_dqn.py)）**：
+context_normalized_dqn.py)）**：
   * **仅将节点块 `states[..., 4:64]` 乘以 `1 / √20`（约 0.2236）**，而位置、电量、返航成本和最后 2 维目标方向保持原样不缩放。
   * 从数学上讲，20 个节点特征的欧氏范数期望大约是单个特征的 $\sqrt{20}$ 倍，乘以 $1/\sqrt{20}$ 恰好把 60 维节点块的整体信号量级拉回到和位置、方向同等的水平，**没有丢失任何信息**（可逆线性缩放），但让神经网络第一层能清晰地“看见”当前目标方向和电量约束。
   * 实际效果：在相同训练预算下，两步循环率直接从 `2.699%` 降到 **`0%`**，采集率达到 **`100%`**。
@@ -198,9 +198,9 @@
 ---
 
 ### 1. 解决“64 维无序状态导致特征对齐困难”
-* **问题根源**：原 [observation.py](file://~/Downloads/UAV4000_DQN_交接_20261214/uav92/observation.py) 输出的 64 维状态中，20 个目标按随机编号排列，网络无法稳定对齐最近目标。
+* **问题根源**：原 `observation.py` 输出的 64 维状态中，20 个目标按随机编号排列，网络无法稳定对齐最近目标。
 * **具体改法**：
-  1. 在状态编码层统一接入 `encode_direction`（[goal_direction.py](file://~/Downloads/UAV4000_DQN_交接_20261214/uav92/goal_direction.py)）：先按到无人机的距离对 20 个节点做**近邻排序**，再在末尾追加最近目标方向 `sign(dx), sign(dy)`，将状态扩展为 **66 维**。
+  1. 在状态编码层统一接入 `encode_direction`（`goal_direction.py`）：先按到无人机的距离对 20 个节点做**近邻排序**，再在末尾追加最近目标方向 `sign(dx), sign(dy)`，将状态扩展为 **66 维**。
   2. 将四个算法（DQN、DoubleDQN、DuelingDQN、PPO）的网络输入维度统一从 `64` 改为 `66`。
 
 ---
@@ -216,7 +216,7 @@
 ### 3. 解决“局部 Q 值排序反转引发死循环/撞墙”
 * **问题根源**：66 维输入中，60 维节点特征在全连接第一层淹没了 6 维全局关键信息（位置、电量/返航成本、目标方向），导致局部状态 Q 值排序出错，引发相邻两格往返或撞墙。
 * **具体改法**：
-  * 在网络前向传播和经验回放更新前，统一接入 `normalize_nodes`（[context_normalized_dqn.py](file://~/Downloads/UAV4000_DQN_交接_20261214/uav92/context_normalized_dqn.py)）：**仅将节点特征块 `[4:64]` 乘以 `1/√20`**，保留位置、电量、返航成本和目标方向不变。
+  * 在网络前向传播和经验回放更新前，统一接入 `normalize_nodes`（`context_normalized_dqn.py`）：**仅将节点特征块 `[4:64]` 乘以 `1/√20`**，保留位置、电量、返航成本和目标方向不变。
   * 这样无需加任何人工反循环惩罚或动作屏蔽规则，就能从梯度尺度上消除信号淹没，把两步循环率压到 0%。
 
 ---
@@ -248,7 +248,7 @@
 ---
 
 ### 二、如果确实想增加采集点，最多能加多少个？
-结合你当前代码里的真实物理能耗（见 [02_当前参数与结论.md](file://~/Downloads/UAV4000_DQN_交接_20261214/02_当前参数与结论.md)）：
+结合你当前代码里的真实物理能耗（见 `02_当前参数与结论.md`）：
 * **M4E**：任务可用电量 `286,560 J`，每飞一步（50m）耗电 `537.6 J`，最多约走 **530 步**；在 20 个点、0m 半径下，连 Greedy 基准的返航成功率也只有 **26% ~ 70%**（视地图集而定）。
 * **M3E**：任务可用电量 `221,760 J`，每飞一步耗电 `461.0 J`，最多约走 **480 步**；在 20 个点、0m 半径下，Greedy 成功率已经只有 **4%**，电量几乎见底。
 
@@ -307,19 +307,19 @@
 **Antigravity**
 
 ### 1. 关于检查 Codex 修改后的代码
-我检查了 `~/Downloads` 目录，目前里面只有今天凌晨 01:40 左右打包的旧版 `UAV4000_DQN_交接_20261214` 和 `uav_dqn.zip`，**还没有看到 Codex 最新修改后的代码**（你可能是在另一台带 GPU 的电脑上修改的）。
+我检查了 `【下载目录】` 目录，目前里面只有今天凌晨 01:40 左右打包的旧版 `UAV4000_DQN_交接_20261214` 和 `uav_dqn.zip`，**还没有看到 Codex 最新修改后的代码**（你可能是在另一台带 GPU 的电脑上修改的）。
 如果你把修改后的 `uav_dqn` 文件夹或 `git diff` 传过来，我可以立刻帮你逐行核对。
 
 ---
 
 ### 2. 关于“连续运行，不要跑完一组就停”
-项目里其实已经自带了连续队列调度脚本：[continuous_uav92.py](file://~/Downloads/UAV4000_DQN_交接_20261214/tools/continuous_uav92.py)（对应 PyCharm 运行配置里的 `UAV92 08 Continuous All Experiments` / `09 Start or Resume All`）。
+项目里其实已经自带了连续队列调度脚本：`continuous_uav92.py`（对应 PyCharm 运行配置里的 `UAV92 08 Continuous All Experiments` / `09 Start or Resume All`）。
 * 它的机制是 `Queue(limit=9)`：同时保持 9 个实验槽位在跑，**每当其中 1 个实验结束，就自动从待跑队列拉起下一个**，直到全部 104 项跑完，不需要人工一组一组重启。
 
 ---
 
 ### 3. 总共有多少组配置？每组跑多少步 / Epoch？
-根据 [training_config.py](file://~/Downloads/UAV4000_DQN_交接_20261214/uav92/training_config.py) 和 [02_当前参数与结论.md](file://~/Downloads/UAV4000_DQN_交接_20261214/02_当前参数与结论.md)：
+根据 `training_config.py` 和 `02_当前参数与结论.md`：
 
 * **总实验组数**：**104 组**
   `2 种机型 (M4E, M3E) × 4 种半径 (0, 50, 75, 100m) × (4 种 RL 算法 × 3 个种子 + 1 个 Greedy) = 104 组`（96 组 RL + 8 组 Greedy）。
@@ -336,7 +336,7 @@
 
 要同时提升显存占用和训练速度，有三个最有效的方向：
 1. **调高并发进程数 `limit`（最稳妥、不改任何超参数）**：
-   如果显卡显存和 CPU 核心数富余，直接在 [continuous_uav92.py](file://~/Downloads/UAV4000_DQN_交接_20261214/tools/continuous_uav92.py) 里把 `limit=9` 提高到 `16 ~ 24`，显存占用会线性翻倍，总训练耗时直接减半。
+   如果显卡显存和 CPU 核心数富余，直接在 `continuous_uav92.py` 里把 `limit=9` 提高到 `16 ~ 24`，显存占用会线性翻倍，总训练耗时直接减半。
 2. **向量化并行环境 + 增大 Batch Size（提速最明显，但属于超参数变更）**：
    把单进程里的单环境改成同时跑 `16 ~ 64` 个并行环境，同时把 Q 学习的 `batch_size` 从 `256` 提到 `1024 ~ 2048`（PPO 把 `rollout_size` 提到 `8000+`、`mini_batch_size` 提到 `512`），让 GPU 每次矩阵运算吃满算力。
 3. **经验回放池（ReplayBuffer）常驻 GPU**：
@@ -352,21 +352,21 @@
 
 **Antigravity**
 
-我已经检查了最新的 [uav_dqn](file://~/Downloads/uav_dqn) 目录，**完全符合修改预期，而且改得非常干净统一**：
+我已经检查了最新的 [uav_dqn](../../) 目录，**完全符合修改预期，而且改得非常干净统一**：
 
 1. **统一状态编码（64 维 → 66 维）**：
-   - [observation.py](file://~/Downloads/uav_dqn/uav92/observation.py) 中的 `encode()` 已直接调用 `encode_direction()`，先通过 `nearest_first()` 对 20 个目标做近邻排序，再在末尾追加最近目标方向 `sign(dx), sign(dy)`（采完后指向基地），输出标准 **66 维**状态。
+   - [observation.py](../../uav92/observation.py) 中的 `encode()` 已直接调用 `encode_direction()`，先通过 `nearest_first()` 对 20 个目标做近邻排序，再在末尾追加最近目标方向 `sign(dx), sign(dy)`（采完后指向基地），输出标准 **66 维**状态。
 
 2. **统一节点特征块缩放（`1 / √20`）**：
-   - [networks.py](file://~/Downloads/uav_dqn/uav92/agents/networks.py) 中新增了 `StateTrunk`，在 `forward()` 中统一对 `x[..., 4:64] *= N_TARGETS ** -0.5`（即 `1 / √20`），且位置、电量、方向保持原尺度不变。
-   - **DQN (`QNet`)、DoubleDQN (`QNet`)、DuelingDQN (`DuelingNet`)、PPO (`Actor` & `Critic`) 全部共用 `trunk()`**，确保四个算法在完全公平的同一输入接口下运行，且回放池（[replay.py](file://~/Downloads/uav_dqn/uav92/agents/replay.py) 已更新为 `width = 66`）存原始状态，每次前向传播只缩放一次。
+   - [networks.py](../../uav92/agents/networks.py) 中新增了 `StateTrunk`，在 `forward()` 中统一对 `x[..., 4:64] *= N_TARGETS ** -0.5`（即 `1 / √20`），且位置、电量、方向保持原尺度不变。
+   - **DQN (`QNet`)、DoubleDQN (`QNet`)、DuelingDQN (`DuelingNet`)、PPO (`Actor` & `Critic`) 全部共用 `trunk()`**，确保四个算法在完全公平的同一输入接口下运行，且回放池（[replay.py](../../uav92/agents/replay.py) 已更新为 `width = 66`）存原始状态，每次前向传播只缩放一次。
 
 3. **统一探索机制**：
-   - [dqn.py](file://~/Downloads/uav_dqn/uav92/agents/dqn.py) 中 `DQN` 默认 `persistence=8`（DoubleDQN、DuelingDQN 均继承自 DQN），已统一接入持续 8 步探索。
+   - [dqn.py](../../uav92/agents/dqn.py) 中 `DQN` 默认 `persistence=8`（DoubleDQN、DuelingDQN 均继承自 DQN），已统一接入持续 8 步探索。
    - PPO 保持原有策略概率采样不变。
 
 4. **兼容保护**：
-   - [checkpoint.py](file://~/Downloads/uav_dqn/uav92/checkpoint.py) 已加上 66 维校验和 `persistence` 一致性检查，防止误加载旧版 64 维权重。
+   - [checkpoint.py](../../uav92/checkpoint.py) 已加上 66 维校验和 `persistence` 一致性检查，防止误加载旧版 64 维权重。
 
 你可以放心在 GPU 机器上用这份代码先跑小规模诊断验证了。
 
@@ -380,10 +380,10 @@
 
 **Antigravity**
 
-最新版 [uav_dqn](file://~/Downloads/uav_dqn) 中，默认依然是 **9 个进程并行**：
+最新版 [uav_dqn](../../) 中，默认依然是 **9 个进程并行**：
 
-* [continuous_uav92.py](file://~/Downloads/uav_dqn/tools/continuous_uav92.py#L14) 里的队列并发上限默认是 `limit=9`。
-* [control_uav92.py](file://~/Downloads/uav_dqn/tools/control_uav92.py#L129) 里的动态控制上限也是 `min(9, ...)`。
+* [continuous_uav92.py](../../tools/continuous_uav92.py#L14) 里的队列并发上限默认是 `limit=9`。
+* [control_uav92.py](../../tools/control_uav92.py#L129) 里的动态控制上限也是 `min(9, ...)`。
 
 如果你的 GPU 显存和 CPU 核心数充足，可以在这两个地方把 `9` 调高（比如 `16` 或 `24`）来进一步压榨硬件利用率、缩短总训练时间。
 
@@ -479,7 +479,7 @@
 
 **是的，已经在 GPU 上了。**
 
-在 [replay.py](file://~/Downloads/uav_dqn/uav92/agents/replay.py#L26-L58) 中已经实现了 `GPUReplay` 类：当使用 GPU 训练时，它会直接在显存里预分配 `100,000 × 136` 的 `torch.float32` 张量（`self.data`），采样也是直接在显存里通过 `index_select` 完成的。
+在 [replay.py](../../uav92/agents/replay.py#L26-L58) 中已经实现了 `GPUReplay` 类：当使用 GPU 训练时，它会直接在显存里预分配 `100,000 × 136` 的 `torch.float32` 张量（`self.data`），采样也是直接在显存里通过 `index_select` 完成的。
 
 这也再次印证了前面说的：**内存占用高纯粹是因为多个独立 Python 进程本身的运行时开销**，和经验回放池无关，不需要再改动回放池了。
 
@@ -489,7 +489,7 @@
 
 **研究者**
 
-@[~/Library/Containers/com.tencent.qq/Data/Downloads/实验结果1.txt] 这是第一次的实验结果，你觉得怎么样
+@[实验结果1.txt] 这是第一次的实验结果，你觉得怎么样
 
 **Antigravity**
 
@@ -573,7 +573,7 @@
 
 **研究者**
 
-@[~/Downloads/UAV4000_project_af7d356.zip] 这是详细结果，你再帮我分析下怎么样，是不是可以去尝试三维路线了，如果要尝试的话需要额外考虑什么呢，，可以参考什么论文呢
+@[UAV4000_project_af7d356.zip] 这是详细结果，你再帮我分析下怎么样，是不是可以去尝试三维路线了，如果要尝试的话需要额外考虑什么呢，，可以参考什么论文呢
 
 **Antigravity**
 
@@ -656,7 +656,7 @@
 
 **研究者**
 
-@[~/Downloads/uav_dqn.zip] https://github.com/JiaJu814/uav_dqn  我这周经过了讨论之后还是决定先把二维的情况做好之后再往三维的方向转，这些是我们之前讨论的第一周的实验结果和代码管理，以后你也在github上管理这个代码吧，要是做了改动记得说明改动情况，我目前的打算是把二维的离散化运动做成连续化运动，通信半径也相应的变成一个圆，同时我还在想我们在之前的改进无人机学习路径时老是转圈的问题其中一个解决方案是提前告诉无人机目标在哪里，我想改一个思路，让整个地图像“战争迷雾”那样，让无人机飞到一定的地方才能看见附近的情况。你结合一下大疆的这两款无人机分析下合理性，第三为了更加真实的模拟情况，我还想把一部分采集目标做成随机移动的（这个可以放到后面来说目前只是个构想，可以先讨论讨论，后面再解决），同时还有就是变成连续化之后，可以用什么强化学习RL的算法框架呢，地图又该如何变化，我们来讨论一下，同时你觉得有什么不对的或者需要证实的，用/grill-me来问我
+@[uav_dqn.zip] https://github.com/JiaJu814/uav_dqn  我这周经过了讨论之后还是决定先把二维的情况做好之后再往三维的方向转，这些是我们之前讨论的第一周的实验结果和代码管理，以后你也在github上管理这个代码吧，要是做了改动记得说明改动情况，我目前的打算是把二维的离散化运动做成连续化运动，通信半径也相应的变成一个圆，同时我还在想我们在之前的改进无人机学习路径时老是转圈的问题其中一个解决方案是提前告诉无人机目标在哪里，我想改一个思路，让整个地图像“战争迷雾”那样，让无人机飞到一定的地方才能看见附近的情况。你结合一下大疆的这两款无人机分析下合理性，第三为了更加真实的模拟情况，我还想把一部分采集目标做成随机移动的（这个可以放到后面来说目前只是个构想，可以先讨论讨论，后面再解决），同时还有就是变成连续化之后，可以用什么强化学习RL的算法框架呢，地图又该如何变化，我们来讨论一下，同时你觉得有什么不对的或者需要证实的，用/grill-me来问我
 
 **Antigravity**
 
@@ -876,11 +876,11 @@ uav_dqn/
 
 ### 2. 已完成的仓库与代码改动（分支 `step1-continuous`，commit `312832e`）
 * **第一版完整保护**：已在 `main`（`f2000f5`）打上永久标签 **`v1.0-discrete-2d`**，`uav92/` 和 `pilot40k.py` 一行未动。
-* **新增更新日志**：[CHANGELOG.md](file://~/Downloads/uav_dqn/CHANGELOG.md) 已完整记录本次所有物理模型、状态/奖励改动及 6 个算法的全部关键超参数。
+* **新增更新日志**：[CHANGELOG.md](../../CHANGELOG.md) 已完整记录本次所有物理模型、状态/奖励改动及 6 个算法的全部关键超参数。
 * **新增 `uav_cont/` 连续化包（24 个文件，已通过全部 `py_compile` 语法检查）**：
-  * 核心环境：[config.py](file://~/Downloads/uav_dqn/uav_cont/config.py)、[maps.py](file://~/Downloads/uav_dqn/uav_cont/maps.py)、[geometry.py](file://~/Downloads/uav_dqn/uav_cont/geometry.py)（`(vx, vy)` + 线段-圆防穿模检测）、[energy.py](file://~/Downloads/uav_dqn/uav_cont/energy.py)（按 M4E/M3E 实测点校准的旋翼 $P(v)$ 曲线）、[observation.py](file://~/Downloads/uav_dqn/uav_cont/observation.py)（66D 欧氏近邻排序 + 连续单位方向）、[reward.py](file://~/Downloads/uav_dqn/uav_cont/reward.py)、[terminal.py](file://~/Downloads/uav_dqn/uav_cont/terminal.py)（20 m 基地降落圆）、[uav_env.py](file://~/Downloads/uav_dqn/uav_cont/uav_env.py)、[baselines.py](file://~/Downloads/uav_dqn/uav_cont/baselines.py)、[training_config.py](file://~/Downloads/uav_dqn/uav_cont/training_config.py)。
-  * 6 个算法（共用 `1/√20` 节点块缩放 `StateTrunk`）：[sac.py](file://~/Downloads/uav_dqn/uav_cont/agents/sac.py)、[td3.py](file://~/Downloads/uav_dqn/uav_cont/agents/td3.py)、[ppo_cont.py](file://~/Downloads/uav_dqn/uav_cont/agents/ppo_cont.py)、[ddpg.py](file://~/Downloads/uav_dqn/uav_cont/agents/ddpg.py)、[a2c.py](file://~/Downloads/uav_dqn/uav_cont/agents/a2c.py)、[discrete_dqn.py](file://~/Downloads/uav_dqn/uav_cont/agents/discrete_dqn.py)。
-  * 调度、评估与测试：[pilot_cont.py](file://~/Downloads/uav_dqn/pilot_cont.py)、[evaluate.py](file://~/Downloads/uav_dqn/uav_cont/evaluate.py)、[test_continuous.py](file://~/Downloads/uav_dqn/uav_cont/tests/test_continuous.py)。
+  * 核心环境：[config.py](../../uav_cont/config.py)、[maps.py](../../uav_cont/maps.py)、[geometry.py](../../uav_cont/geometry.py)（`(vx, vy)` + 线段-圆防穿模检测）、[energy.py](../../uav_cont/energy.py)（按 M4E/M3E 实测点校准的旋翼 $P(v)$ 曲线）、[observation.py](../../uav_cont/observation.py)（66D 欧氏近邻排序 + 连续单位方向）、[reward.py](../../uav_cont/reward.py)、[terminal.py](../../uav_cont/terminal.py)（20 m 基地降落圆）、[uav_env.py](../../uav_cont/uav_env.py)、[baselines.py](../../uav_cont/baselines.py)、[training_config.py](../../uav_cont/training_config.py)。
+  * 6 个算法（共用 `1/√20` 节点块缩放 `StateTrunk`）：[sac.py](../../uav_cont/agents/sac.py)、[td3.py](../../uav_cont/agents/td3.py)、[ppo_cont.py](../../uav_cont/agents/ppo_cont.py)、[ddpg.py](../../uav_cont/agents/ddpg.py)、[a2c.py](../../uav_cont/agents/a2c.py)、[discrete_dqn.py](../../uav_cont/agents/discrete_dqn.py)。
+  * 调度、评估与测试：[pilot_cont.py](../../pilot_cont.py)、[evaluate.py](../../uav_cont/evaluate.py)、[test_continuous.py](../../uav_cont/tests/test_continuous.py)。
 
 ---
 
@@ -888,7 +888,7 @@ uav_dqn/
 尝试自动 `git push` 时，因为这台 Mac 本地尚未保存 GitHub 账号凭据（提示输入 `Username for 'https://github.com'`），我已停止阻塞。你只需在本机终端执行一次推送并登录：
 
 ```bash
-cd ~/Downloads/uav_dqn
+cd 【项目目录】
 git push -u origin step1-continuous v1.0-discrete-2d
 ```
 
@@ -911,7 +911,7 @@ git checkout step1-continuous
 
 **Antigravity**
 
-已为你打开 [uav_dqn](file://~/Downloads/uav_dqn) 文件夹和 [CHANGELOG.md](file://~/Downloads/uav_dqn/CHANGELOG.md)，你可以直接查看里面的 `uav_cont/`、`pilot_cont.py` 和更新日志。如果需要调整任何参数或细节，随时告诉我。
+已为你打开 [uav_dqn](../../) 文件夹和 [CHANGELOG.md](../../CHANGELOG.md)，你可以直接查看里面的 `uav_cont/`、`pilot_cont.py` 和更新日志。如果需要调整任何参数或细节，随时告诉我。
 
 ---
 
@@ -932,7 +932,7 @@ git checkout step1-continuous
 
 你可以先在本地终端执行一次推送并完成 GitHub 登录：
 ```bash
-cd ~/Downloads/uav_dqn
+cd 【项目目录】
 git push -u origin step1-continuous v1.0-discrete-2d
 ```
 推送完成后刷新 GitHub 页面，把分支从 `main` 切换到 **`step1-continuous`** 就能看到今天的全部改动，点 **Tags** 也能看到冻结的第一版 **`v1.0-discrete-2d`**。
@@ -953,12 +953,12 @@ git push -u origin step1-continuous v1.0-discrete-2d
 * **分支**：只有 `main`（最新提交 `f2000f5`：`Default UAV schedulers to 12 workers and align Windows setup with PyTorch 2.9.1+cu128`）
 * **标签**：暂无
 
-之所以还看不到我刚写的 `step1-continuous`（`uav_cont/`、`pilot_cont.py`、`CHANGELOG.md`）和 `v1.0-discrete-2d` 标签，是因为**浏览器登录**和**本机命令行 `git` 推送权限**是分开的——代码目前已经完整保存在你本地的 `~/Downloads/uav_dqn` 里，只差最后一步推送到云端。
+之所以还看不到我刚写的 `step1-continuous`（`uav_cont/`、`pilot_cont.py`、`CHANGELOG.md`）和 `v1.0-discrete-2d` 标签，是因为**浏览器登录**和**本机命令行 `git` 推送权限**是分开的——代码目前已经完整保存在你本地的 `【项目目录】` 里，只差最后一步推送到云端。
 
 在本机终端（Terminal）里运行下面两行命令完成推送（需要输入你的 GitHub 用户名和 Personal Access Token，或者如果你装了 GitHub Desktop / `gh` 也可以直接一键推送）：
 
 ```bash
-cd ~/Downloads/uav_dqn
+cd 【项目目录】
 git push -u origin step1-continuous v1.0-discrete-2d
 ```
 
@@ -983,7 +983,7 @@ git push -u origin step1-continuous v1.0-discrete-2d
    * `Note` 随便填（如 `mac-uav-dqn`），勾选 **`repo`** 权限，滑到底部点 **Generate token**，复制生成的 `[REDACTED_GH_TOKEN]` 字符串（**不要发在聊天框里，直接在终端用**）。
 2. **在 Mac 自带的「终端 (Terminal)」运行推送**：
    ```bash
-   cd ~/Downloads/uav_dqn
+   cd 【项目目录】
    git push -u origin step1-continuous v1.0-discrete-2d
    ```
    * 提示 `Username` 时输入：`JiaJu814`
@@ -1046,7 +1046,7 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF7xqLztqtgb1JEYpZFt7KZNzVdpW3JOonYFAdx1aCWF
 
 **Antigravity**
 
-推送成功！已把 **`step1-continuous`** 分支和第一版永久标签 **`v1.0-discrete-2d`** 同步到 GitHub，同时已为你配好 `~/.ssh/config`（走 GitHub 官方 443 端口），以后都可以直接一键免密推送。
+推送成功！已把 **`step1-continuous`** 分支和第一版永久标签 **`v1.0-discrete-2d`** 同步到 GitHub，同时已为你配好 `【SSH 配置文件】`（走 GitHub 官方 443 端口），以后都可以直接一键免密推送。
 
 正在为你把浏览器切换回 `step1-continuous` 分支页面，请稍候。
 
@@ -1087,9 +1087,9 @@ git checkout step1-continuous
 
 ### 3. 你的长期指令已正式落地到仓库规范（已推送 `2177bea`）
 为了保证另一台设备的 **Antigravity 和 Codex** 每次 `git pull` 后都能第一时间读懂改动思路与方案，我已经做了三件事：
-1. **固化规则到 [AGENTS.md](file://~/Downloads/uav_dqn/AGENTS.md)**（另一台设备的 AI 启动时会自动读取）：强制要求以后每一次更新，必须在同一提交中同步更新 `README.md` 顶部记录、`CHANGELOG.md` 和 `HANDOFF.md`。
-2. **新增跨设备交接方案书 [HANDOFF.md](file://~/Downloads/uav_dqn/HANDOFF.md)**：把总体三步路线图、Step 1 的设计思路、为什么这样改、算法梯队、以及 Windows 端接下来的验收命令全部写清楚了。
-3. **同步更新 [README.md](file://~/Downloads/uav_dqn/README.md) 顶部与 [CHANGELOG.md](file://~/Downloads/uav_dqn/CHANGELOG.md)**，已全部推送到 GitHub `step1-continuous` 分支。
+1. **固化规则到 [AGENTS.md](../../AGENTS.md)**（另一台设备的 AI 启动时会自动读取）：强制要求以后每一次更新，必须在同一提交中同步更新 `README.md` 顶部记录、`CHANGELOG.md` 和 `HANDOFF.md`。
+2. **新增跨设备交接方案书 [HANDOFF.md](../../HANDOFF.md)**：把总体三步路线图、Step 1 的设计思路、为什么这样改、算法梯队、以及 Windows 端接下来的验收命令全部写清楚了。
+3. **同步更新 [README.md](../../README.md) 顶部与 [CHANGELOG.md](../../CHANGELOG.md)**，已全部推送到 GitHub `step1-continuous` 分支。
 
 ---
 
@@ -1109,7 +1109,7 @@ git checkout step1-continuous
 2. **第一版代码双重保留，随时可查**：
    * **Git 标签**：点仓库左上角分支下拉框里的 **Tags → `v1.0-discrete-2d`**，即可一秒查看第一版原封不动的完整快照（`f2000f5`）；
    * **目录并存**：当前 `main` 主线里第一版的 `uav92/` 和 `pilot40k.py` 也依然完整保留、一行未改。
-3. **规则已写入 [AGENTS.md](file://~/Downloads/uav_dqn/AGENTS.md)**：
+3. **规则已写入 [AGENTS.md](../../AGENTS.md)**：
    * 以后默认全部直接在 `main` 主线进行版本更新，重大更新前打 Tag 保留旧版，**只有你明确要求时才会创建新分支**。
    * 在 Windows 训练机上现在只需直接 `git pull --ff-only`（无需切分支）即可同步全部最新代码和交接文档。
 
@@ -1123,11 +1123,11 @@ git checkout step1-continuous
 
 **Antigravity**
 
-我拉取并仔细阅读了你和 Codex 最新推送的 **V2.1 方案**（`9a3c22d`、`db0f849`，含 [HANDOFF.md](file://~/Downloads/uav_dqn/HANDOFF.md)、[003-v21-plan.md](file://~/Downloads/uav_dqn/docs/experiments/003-v21-plan.md) 和 [geometry.py](file://~/Downloads/uav_dqn/uav_cont/geometry.py) / [uav_env.py](file://~/Downloads/uav_dqn/uav_cont/uav_env.py)）。
+我拉取并仔细阅读了你和 Codex 最新推送的 **V2.1 方案**（`9a3c22d`、`db0f849`，含 [HANDOFF.md](../../HANDOFF.md)、[003-v21-plan.md](../../docs/experiments/003-v21-plan.md) 和 [geometry.py](../../uav_cont/geometry.py) / [uav_env.py](../../uav_cont/uav_env.py)）。
 
 ### 一、总体评价：这次改进非常出色，科研含金量大幅提升
 1. **物理真实度质的飞跃**：把 V2.0 的“一碰即采”改成 **2 m/s² 加减速 + 0.1 s 子步积分 + 节点需求 $U(2, 5)\text{ s}$ + 单链路 SRTF + 离开圆断点续传**，真正让“减速、悬停、边飞边收”产生了不可替代的价值，不再只是换了个连续动作壳子。
-2. **66D → 68D 状态设计很精准**：把 `[44:64]` 从 0/1 掩码改为剩余时长占比 `left_s / 5.0`，并在 `[66:68]` 补上当前速度 `vel / vmax`（有加速度惯性时必须加当前速度才满足马尔可夫性），且 [networks.py](file://~/Downloads/uav_dqn/uav_cont/agents/networks.py) 依然精准只缩放节点块 `[4:64]`。
+2. **66D → 68D 状态设计很精准**：把 `[44:64]` 从 0/1 掩码改为剩余时长占比 `left_s / 5.0`，并在 `[66:68]` 补上当前速度 `vel / vmax`（有加速度惯性时必须加当前速度才满足马尔可夫性），且 [networks.py](../../uav_cont/agents/networks.py) 依然精准只缩放节点块 `[4:64]`。
 3. **实验工程与可追溯性拉满**：公式表（`docs/FORMULAS.md`）、编号实验记录（`001`–`003`）、按参数隔离输出目录，以及“先单机 V2.1 → 再迷雾 V2.2/V2.3 → 双机 V3 → 移动点 V4 → 三维 V5”的路线极其清晰。
 
 ---
@@ -1135,14 +1135,14 @@ git checkout step1-continuous
 ### 二、代码级审阅发现的 4 个可再优化点（建议跑 144 组前评估）
 
 1. **采集奖励改为“按进度发放 + 完成奖”，避免 10 m 半径下奖励过于稀疏（最关键）**
-   * **现状**：[uav_env.py](file://~/Downloads/uav_dqn/uav_cont/uav_env.py#L120-L137) 目前是**节点剩余时间彻底清零时才一次性给 `+20`**。
+   * **现状**：[uav_env.py](../../uav_cont/uav_env.py#L120-L137) 目前是**节点剩余时间彻底清零时才一次性给 `+20`**。
    * **风险**：在 `R = 10 m`、`a = 2 m/s²`、`v_max = 20 m/s` 下，从满速刹停需要 **10 秒、整整 100 m 制动距离**。无人机如果高速掠过一个 4.5 s 的点只采了 1 s，当步拿到的是 **0 采集奖励
 <truncated 81 bytes>
 内停留”。
    * **优化建议**：把单个节点的 `+20` 拆成**密集进度奖 + 完成奖**（例如 `15 × 本步完成进度占比 + 5 × 节点清零奖`，总奖励仍严格等于 `+20`），既不改变总回报尺度，又能立刻教会策略“在圆里多收一秒就有收益”。
 
 2. **给 `DiscreteDoubleDQN` 加上第 9 个“制动/悬停动作 `(0, 0)`”**
-   * **现状**：目前 8 方向离散基线只有 8 个满速方向，没有悬停动作（[003-v21-plan.md](file://~/Downloads/uav_dqn/docs/experiments/003-v21-plan.md#L7) 也提到了这一点）。
+   * **现状**：目前 8 方向离散基线只有 8 个满速方向，没有悬停动作（[003-v21-plan.md](../../docs/experiments/003-v21-plan.md#L7) 也提到了这一点）。
    * **优化建议**：在 V2.1 必须停留 2–5 s 的设定下，如果不给离散基线 `(0, 0)` 制动动作，它在 `R = 10 m` 下几乎被物理机制锁死，审稿人可能会质疑对比不公平。加上第 9 个动作 `(0, 0)`（变成 9 动作：8 方向 + 悬停），对比结论会硬气得多。
 
 3. **关于 `a_max = 2 m/s²` 的物理合理性与训练难度**
@@ -1166,7 +1166,7 @@ git checkout step1-continuous
 
 **Antigravity**
 
-好的，完全不改动任何代码，保持当前 V2.1 原样。你先在 Windows 端按 [HANDOFF.md](file://~/Downloads/uav_dqn/HANDOFF.md) 跑通单测和 CUDA 冒烟，看到实际训练数据后再决定是否需要调整，随时叫我！
+好的，完全不改动任何代码，保持当前 V2.1 原样。你先在 Windows 端按 [HANDOFF.md](../../HANDOFF.md) 跑通单测和 CUDA 冒烟，看到实际训练数据后再决定是否需要调整，随时叫我！
 
 ---
 
@@ -1262,7 +1262,7 @@ git checkout step1-continuous
 
 正在拉取 GitHub 仓库的最新提交（约 397 个对象），稍等几秒同步完成后，我立即阅读最新的开发规范与 V2.1 进展，并与你讨论 V2.2 方案及 Google AI Pro 云端算力用法。
 
-我已拉取 GitHub 最新主线（`b1c7bd2`）并完整阅读了 [AGENTS.md](file://~/Downloads/uav_dqn/AGENTS.md)、[HANDOFF.md](file://~/Downloads/uav_dqn/HANDOFF.md) 和 [V2.1 最终总结报告](file://~/Downloads/uav_dqn/docs/experiments/006-v21-final/summary/%E6%8A%A5%E5%91%8A.md)。先向你确认两点：
+我已拉取 GitHub 最新主线（`b1c7bd2`）并完整阅读了 [AGENTS.md](../../AGENTS.md)、[HANDOFF.md](../../HANDOFF.md) 和 [V2.1 最终总结报告](../../docs/experiments/006-v21-final/summary/%E6%8A%A5%E5%91%8A.md)。先向你确认两点：
 * **最新规范已完全吃透**：已记牢 2026-12-20 生效的十项强制规范——**本轮严格只做讨论，不改代码、不升版本、不打标签、不推送、不启动任何训练**；后续若进入正式实施，也会严格遵循 PyCharm 共享配置、Run 控制台 + 实时网页监控 + TensorBoard 同步可用、以及离线交互 HTML 交付标准。
 * **V2.1 战绩非常扎实**：100 张独立测试图（`13000–13099`）× 3 种子上，**SAC** 在 M3E 全半径返航成功率达 **93.3%–98.3%**、M4E 达 **98.3%–99.7%**，纯 RL 与 `GuardTour` 严格分列，**V2.1 已经完美收官**。
 
@@ -1272,7 +1272,7 @@ git checkout step1-continuous
 
 ### 一、V2.2（单机战争迷雾 B）方案讨论
 
-按 [HANDOFF.md](file://~/Downloads/uav_dqn/HANDOFF.md#L9) 定义，V2.2 的核心是：**单机主动询问、节点响应返回 ID + 坐标 + 剩余需求，无人机记住已探索区域，且严格隔离未知节点信息（观测、排序、奖励、规划器都绝不能偷看未发现节点）**。
+按 [HANDOFF.md](../../HANDOFF.md#L9) 定义，V2.2 的核心是：**单机主动询问、节点响应返回 ID + 坐标 + 剩余需求，无人机记住已探索区域，且严格隔离未知节点信息（观测、排序、奖励、规划器都绝不能偷看未发现节点）**。
 
 从“能跑通 + 有论文价值 + 不踩坑”的角度，V2.2 有 **5 个必须先冻结的核心设计点**：
 
@@ -1413,7 +1413,7 @@ PU）+ 16~32 个纯 NumPy 子环境**（子进程绝不 `import torch`），主�
 
 这个体量非常扎实（直接对标顶刊完整消融矩阵），也正因为总作业量达到 **588 组**，我有两个核心建议：
 1. **A3 建议选方案 1（`16×16 + 轻量 2 层 CNN`）**：既避免了 `8×8` 在 600 m 视野下的角落漏检，又能把计算量顺理成章地交给 GPU；
-2. **动手跑 V2.2 之前，必须先把刚写的 [UAV4000_GPU加速与内存优化方案.md](file://~/Downloads/UAV4000_GPU加速与内存优化方案.md) 里的「层级 1（`VecEnv`）+ 层级 2（Numba）」落地并测速**，否则 588 组用旧的单环境模式跑会非常耗时。
+2. **动手跑 V2.2 之前，必须先把刚写的 `UAV4000_GPU加速与内存优化方案.md` 里的「层级 1（`VecEnv`）+ 层级 2（Numba）」落地并测速**，否则 588 组用旧的单环境模式跑会非常耗时。
 
 你对 A3（选 `16×16 + CNN` 还是 `8×8 + MLP`）怎么定？敲定后，整个 **V2.2 方案 A** 的理论与实验蓝图就全部对齐闭环了！
 
@@ -1444,12 +1444,12 @@ PU）+ 16~32 个纯 NumPy 子环境**（子进程绝不 `import torch`），主�
   * 2 机型（M4E / M3E）× 2 发现半径（600 / 800 m）× 7 采集半径 × 7 算法（PPO / SAC / TD3 / DDPG / A2C / Q8 / Q16）× 3 种子；
   * 非学习迷雾基线：**弓字形扫描 + 发现即采（Lawnmower-Collect）** 与 **最近前沿探索 + 发现即采（Frontier-Greedy）**；V2.1 全观测结果作为理论信息上界（Oracle）；
   * 全新冻结的开发验证集与独立测试集地图种子（不复用 V2.1 已暴露的 `13000–13099` / `16000–16099`）。
-* **前置工程**：在启动 588 组训练前，先落地 [UAV4000_GPU加速与内存优化方案.md](file://~/Downloads/UAV4000_GPU加速与内存优化方案.md) 中的 **「层级 1（单 PyTorch 主进程 + 16~32 路纯 NumPy `VecEnv`）+ 层级 2（Numba 加速 `trajectory/serve`）」**，并按 [AGENTS.md](file://~/Downloads/uav_dqn/AGENTS.md) 规范接入 PyCharm 共享配置、实时训练监控网页与 TensorBoard。
+* **前置工程**：在启动 588 组训练前，先落地 `UAV4000_GPU加速与内存优化方案.md` 中的 **「层级 1（单 PyTorch 主进程 + 16~32 路纯 NumPy `VecEnv`）+ 层级 2（Numba 加速 `trajectory/serve`）」**，并按 [AGENTS.md](../../AGENTS.md) 规范接入 PyCharm 共享配置、实时训练监控网页与 TensorBoard。
 
 ---
 
 按规范本轮未改动 `uav_dqn` 仓库任何文件。接下来你希望我：
-1. 先把这份 **V2.2 方案 A 完整蓝图** 导出成独立文件放到 `~/Downloads/` 供你发给其他 AI 交叉评审；还是
+1. 先把这份 **V2.2 方案 A 完整蓝图** 导出成独立文件放到 `【下载目录】` 供你发给其他 AI 交叉评审；还是
 2. 授权我按 `AGENTS.md` 规范整理写入仓库的 V2.2 正式预案与公式草稿（暂不升版本、不启动训练）？
 
 ---
@@ -1480,17 +1480,17 @@ PU）+ 16~32 个纯 NumPy 子环境**（子进程绝不 `import torch`），主�
 
 ### 一、已读到的同步与协作开发体系
 这套跨设备（Mac / Windows × Codex / Antigravity）接力架构已经完全建立并同步到 GitHub：
-* **总规范**：[AGENTS.md](file://~/Downloads/uav_dqn/AGENTS.md) 顶部已加入「双机研究讨论接力」规范，明确要求每次切换设备或新会话先核对远端 `main`，再依次读状态、决策沿革与原文索引；明确区分研究者选择、助手建议、否决、延后与实测结果，且历史原文中的旧命令不自动执行。
+* **总规范**：[AGENTS.md](../../AGENTS.md) 顶部已加入「双机研究讨论接力」规范，明确要求每次切换设备或新会话先核对远端 `main`，再依次读状态、决策沿革与原文索引；明确区分研究者选择、助手建议、否决、延后与实测结果，且历史原文中的旧命令不自动执行。
 * **接力档案库（`research/`）**：
-  * [research/README.md](file://~/Downloads/uav_dqn/research/README.md)：定义了换机只读核对步骤、冲突保留双份原文的防覆盖规则，以及每轮讨论按 [TEMPLATE.md](file://~/Downloads/uav_dqn/research/TEMPLATE.md) 归档的流程。
-  * [research/STATE.md](file://~/Downloads/uav_dqn/research/STATE.md) 与 [research/DECISIONS.md](file://~/Downloads/uav_dqn/research/DECISIONS.md)：完整梳理了截至 `2026-12-22`（`E01` 云端验证）的全部 14 项核心决策。
-  * [research/INDEX.md](file://~/Downloads/uav_dqn/research/INDEX.md) 及 `research/dialogues/`：已归档 `R001–R102`、`S01–S06` 以及 `20261222-1710-Mac-Codex-Q9.md`、`20261222-1728-Mac-Codex-E01.md` 原始讨论记录。
+  * [research/README.md](../../research/README.md)：定义了换机只读核对步骤、冲突保留双份原文的防覆盖规则，以及每轮讨论按 [TEMPLATE.md](../../research/TEMPLATE.md) 归档的流程。
+  * [research/STATE.md](../../research/STATE.md) 与 [research/DECISIONS.md](../../research/DECISIONS.md)：完整梳理了截至 `2026-12-22`（`E01` 云端验证）的全部 14 项核心决策。
+  * [research/INDEX.md](../../research/INDEX.md) 及 `research/dialogues/`：已归档 `R001–R102`、`S01–S06` 以及 `20261222-1710-Mac-Codex-Q9.md`、`20261222-1728-Mac-Codex-E01.md` 原始讨论记录。
 
 ---
 
 ### 二、按接力规范核对当前核心共识（说明：以下为我读到的档案记录，本轮未亲自运行复测）
 
-* **研究者已选的 V2.2 设计（[DECISIONS.md](file://~/Downloads/uav_dqn/research/DECISIONS.md) 04–11）**：
+* **研究者已选的 V2.2 设计（[DECISIONS.md](../../research/DECISIONS.md) 04–11）**：
   * **初始知识（Q1-A，`R094`）**：已知总点数 20，未知位置与需求，主动询问应答含 ID/坐标/需求；拒绝地面主动广播（`R091`）。
   * **触发方式（Q2-B，`R095`/`R098`）**：起飞首询，此后**每累计 100 m 实际航程**触发主动询问，找齐后停。
   * **通信与单链路（Q3 & Q5-B，`R097`/`R099`）**：`600/600 m` 与 `800/800 m` 两组简化通信；询问时可飞行，但**单链路暂停文件接收**（保留进度，暂定 `0.5 s / 0.5 W = 0.25 J`）。
@@ -1500,9 +1500,9 @@ PU）+ 16~32 个纯 NumPy 子环境**（子进程绝不 `import torch`），主�
   * **被否决**：**固定时间间隔触发询问（Q2-A）**已被你明确否决（`R095`：“不做A，先做B再做C”）。
   * **延后**：**共享 CNN（D09）**、V2.2.1 自主决定问/跳过（Q6）、V2.3 无坐标信号搜索、GRU/LSTM（D07）、概率地图（D08）。
 * **最新工程验证（Q9-C & `E01` 云端验证，`32d2427`）**：
-  * 已新增 `uav_runtime/` 并在 Colab T4 上完成 `E01` 吞吐测试（[E01 报告](file://~/Downloads/uav_dqn/experiments/V2.1/E01_colab_gpu/report.md) 记录：同机 T4 上 PPO 16 路与 SAC 8 路稳态吞吐分别为各自 CPU 单路的 **2.15×** 和 **1.74×**，单进程 RSS 上升，未证实学习质量提高）。
+  * 已新增 `uav_runtime/` 并在 Colab T4 上完成 `E01` 吞吐测试（[E01 报告](../../experiments/V2.1/E01_colab_gpu/report.md) 记录：同机 T4 上 PPO 16 路与 SAC 8 路稳态吞吐分别为各自 CPU 单路的 **2.15×** 和 **1.74×**，单进程 RSS 上升，未证实学习质量提高）。
 * **当前未决 / 下一步待讨论项**：
-  * 询问成本（`0.5 s / 0.5 W`）的核实、隐藏信息零泄密隔离校验、V2.2 探索奖励函数设计，以及接入迷雾 CNN 与 Windows 端（[PHASE4_WINDOWS.md](file://~/Downloads/uav_dqn/research/integration/PHASE4_WINDOWS.md)）后的复测。
+  * 询问成本（`0.5 s / 0.5 W`）的核实、隐藏信息零泄密隔离校验、V2.2 探索奖励函数设计，以及接入迷雾 CNN 与 Windows 端（[PHASE4_WINDOWS.md](../../research/integration/PHASE4_WINDOWS.md)）后的复测。
 
 ---
 
@@ -1520,9 +1520,9 @@ PU）+ 16~32 个纯 NumPy 子环境**（子进程绝不 `import torch`），主�
 
 我的当前会话 ID 是：
 
-`6c8a9aa0-af87-459c-9df4-fdff965baf96`
+`【Antigravity 会话标识已脱敏】`
 
-（对应的本地会话目录为 `~/.gemini/antigravity/brain/6c8a9aa0-af87-459c-9df4-fdff965baf96`）
+（对应的本地会话目录为 `【本地会话目录】`）
 
 ---
 
@@ -1530,7 +1530,7 @@ PU）+ 16~32 个纯 NumPy 子环境**（子进程绝不 `import torch`），主�
 
 **研究者**
 
-研究者指定：你会话（6c8a9aa0-af87-459c-9df4-fdff965baf96）与 Mac 端 Codex 会话（01a278d3-207f-78a0-af59-69f2e65da56f）组成 UAV4000 实验方案与训练架构的 Mac 双端常设讨论对，以后固定沿用这两条会话。共享基线请重新核对 GitHub main：已到 8ece507（批量训练入口替换，V2.1，正式训练默认 PPO GPU 16 路 / SAC GPU 8 路），比你上次读到的 32d2427 多了 ae324c9 和 8ece507；本机另有未提交的 E01 诊断补充。分工：Codex 负责方案/架构提案与代码提交，你负责独立评审、找反例与交叉核验；共享记忆只认仓库与 research/ 档案，不假设对方能读本会话历史；未经本轮授权不训练、不升级、不打标签、不推送。请回复确认。
+研究者指定：你会话（【Antigravity 会话标识已脱敏】）与 Mac 端 Codex 会话（【Codex 会话标识已脱敏】）组成 UAV4000 实验方案与训练架构的 Mac 双端常设讨论对，以后固定沿用这两条会话。共享基线请重新核对 GitHub main：已到 8ece507（批量训练入口替换，V2.1，正式训练默认 PPO GPU 16 路 / SAC GPU 8 路），比你上次读到的 32d2427 多了 ae324c9 和 8ece507；本机另有未提交的 E01 诊断补充。分工：Codex 负责方案/架构提案与代码提交，你负责独立评审、找反例与交叉核验；共享记忆只认仓库与 research/ 档案，不假设对方能读本会话历史；未经本轮授权不训练、不升级、不打标签、不推送。请回复确认。
 
 **Antigravity**
 
@@ -1542,14 +1542,14 @@ PU）+ 16~32 个纯 NumPy 子环境**（子进程绝不 `import torch`），主�
 收到并正式确认。已按只读规范完成共享基线与本机工作树核对（未改动任何文件）：
 
 1. **常设双端绑定确认**：
-   * **Antigravity（本会话）**：`6c8a9aa0-af87-459c-9df4-fdff965baf96`
-   * **Codex（Mac 对端）**：`01a278d3-207f-78a0-af59-69f2e65da56f`
+   * **Antigravity（本会话）**：`【Antigravity 会话标识已脱敏】`
+   * **Codex（Mac 对端）**：`【Codex 会话标识已脱敏】`
 
 2. **共享基线与本地状态核对**：
    * `HEAD` 与 `origin/main` 均已确认对齐至 **`8ece507`**，已完整读取新增的两笔提交：
-     * `ae324c9`：新增 [PHASE5_WINDOWS_HERMES.md](file://~/Downloads/uav_dqn/research/integration/PHASE5_WINDOWS_HERMES.md)；
-     * `8ece507`：V2.1 的 PPO/SAC 默认训练入口切换至共享批量 GPU runner（`uav_runtime/runner.py` + `v21_final/batched.py`，默认 PPO CUDA 16 路 / SAC CUDA 8 路，保留原串行对照，保持 V2.1 未升级，尚未经 Windows 验收，见 [20261222-2216-Mac-Codex-batched.md](file://~/Downloads/uav_dqn/research/dialogues/20261222-2216-Mac-Codex-batched.md)）。
-   * **本机未提交内容已核实并原样保留**：工作树中存在未提交的 E01 全采诊断补充（[20261222-1758-Mac-Codex-E01-diagnosis.md](file://~/Downloads/uav_dqn/research/dialogues/20261222-1758-Mac-Codex-E01-diagnosis.md) / `.csv` 及对应的 `research/STATE.md`、`DECISIONS.md`、`INDEX.md` 修改，指出 2 万步训练窗口内 SAC 8/16 路末轮完整架次已采 17.625 / 15.25 点，因总步数分摊到多路导致 19,200 步后无回合完结计入分母，先做冻结策略质量复核的提案暂缓）。
+     * `ae324c9`：新增 [PHASE5_WINDOWS_HERMES.md](../../research/integration/PHASE5_WINDOWS_HERMES.md)；
+     * `8ece507`：V2.1 的 PPO/SAC 默认训练入口切换至共享批量 GPU runner（`uav_runtime/runner.py` + `v21_final/batched.py`，默认 PPO CUDA 16 路 / SAC CUDA 8 路，保留原串行对照，保持 V2.1 未升级，尚未经 Windows 验收，见 [20261222-2216-Mac-Codex-batched.md](../../research/dialogues/20261222-2216-Mac-Codex-batched.md)）。
+   * **本机未提交内容已核实并原样保留**：工作树中存在未提交的 E01 全采诊断补充（`20261222-1758-Mac-Codex-E01-diagnosis.md` / `.csv` 及对应的 `research/STATE.md`、`DECISIONS.md`、`INDEX.md` 修改，指出 2 万步训练窗口内 SAC 8/16 路末轮完整架次已采 17.625 / 15.25 点，因总步数分摊到多路导致 19,200 步后无回合完结计入分母，先做冻结策略质量复核的提案暂缓）。
 
 3. **分工与纪律承诺**：
    * **职责定位**：Codex 负责方案/架构提案与代码提交；我专注**独立评审、构造物理/统计/代码边界反例与交叉核验**。
@@ -1587,13 +1587,13 @@ B. 进入科研讨论模式：每次只推进一个关键选择（grill-me），
 
 | 编号 | 研究者确认选择 | 助手建议与保留分歧 | 最强反例 / 风险提醒 | 重启条件（Reopen） |
 |---|---|---|---|---|
-| **Q10**<br>动作坐标系 | **候选 A**：全阶段统一**世界坐标系目标速度 `(vx, vy)`**，与 `2×40×40` 迷雾图同轴；无已知待采点时目标几何槽置 `0`，加显式三态标记 `[探索, 采集, 返航]` | 与研究者一致（依据：`F03`、[R100 §六](file://~/Downloads/uav_dqn/research/dialogues/R100.md)、[R101 §三](file://~/Downloads/uav_dqn/research/dialogues/R101.md)） | 放弃了 `F17` 在 `10 m` 小圆下的目标相对系旋转 | 后续 `C01` 引入 `10–30 m` 小采集圆且开发集出现擦边/刹车退化时，配对重开相对系 |
+| **Q10**<br>动作坐标系 | **候选 A**：全阶段统一**世界坐标系目标速度 `(vx, vy)`**，与 `2×40×40` 迷雾图同轴；无已知待采点时目标几何槽置 `0`，加显式三态标记 `[探索, 采集, 返航]` | 与研究者一致（依据：`F03`、[R100 §六](../../research/dialogues/R100.md)、[R101 §三](../../research/dialogues/R101.md)） | 放弃了 `F17` 在 `10 m` 小圆下的目标相对系旋转 | 后续 `C01` 引入 `10–30 m` 小采集圆且开发集出现擦边/刹车退化时，配对重开相对系 |
 | **Q11**<br>`0.5 s` 询问几何结算 | **候选 A**：在 `0.1 s` 轨迹上插值 `100 m` 触发点 $t_k$，暂停 `serve()` `0.5 s`（跨步结转余时）；在结束时刻 $t_{\text{end}}$ 以 **$\mathbf q(t_{\text{end}})$ 单圆**同步更新发现集与 `40×40` 覆盖图，同一步余下时段立即恢复 SRTF 采集 | 与研究者一致（修订 `F18`，闭合 `DECISIONS.md §07, §10`） | 存在 $\le 10\text{ m}$ 的收发双程边缘近似（占 `600/800 m` 的 1.25%–1.67%） | 进入 `C02/C07` 建模双程握手、碰撞退避或长窗口时，结合 `D08` 概率地图重开 |
 | **Q12**<br>探索与发现奖励 | **候选 A**：① 修正 `reward.py:5` 陷阱（探索态距离塑形严格置 `0`，仅采集态指已知最近点、返航态指基地）；② 仅在 `r_train` 加**开荒覆盖奖（全图封顶 `+8.0`）+ 首次发现奖（每点 `+0.4`，封顶 `+8.0`）**；`F08` 评估回报保持原样 | 与研究者一
 <truncated 2682 bytes>
 状态 `[已发现/20, 已完成/20, 覆盖率, 距下次询问航程/100, 当前残余询问秒/0.5, 探索态, 采集态, 返航态]`（8 维）+ **仅已发现未完节点**近邻排序块（60 维，前向乘 `1/√20`，未知与已完置 `0`）+ 当前有效目标局部几何（9 维：单位方向 `2` 维 + `F17` 近场有界特征 `7` 维，探索态全置 `0`）→ Linear 得 `128` 维。
    * **独立参数**：拼接 `192 → Linear 256` 后接输出头；PPO Actor/Critic 独立，SAC Actor/Q1/Q2 独立；直接输出世界系 `(vx, vy)`。
-3. **必过门禁与正式批次（遵守 [EXPERIMENT_RULES.md](file://~/Downloads/uav_dqn/docs/EXPERIMENT_RULES.md) 十项规范）**：
+3. **必过门禁与正式批次（遵守 [EXPERIMENT_RULES.md](../../docs/EXPERIMENT_RULES.md) 十项规范）**：
    * ① 隐藏节点移动零泄密单测 + `t_rx + t_query_overlap <= 2.5 s` 及能量守恒单测；
    * ② 全新未污染地图种子段（避免 `3000–3019` / `13000–13099` / `16000–16099`）上先跑 **Q13-A 强顺路扫描基线 0 步摸底**；
    * ③ V2.2 `1 / 8 / 16` 路 CNN+GPU 吞吐、RAM/VRAM 与含迷雾记忆的断点恢复实测（`R102` Stage 5–6）；
@@ -1602,7 +1602,7 @@ B. 进入科研讨论模式：每次只推进一个关键选择（grill-me），
 ---
 
 ### 三、当前状态说明（未落盘）
-因本轮你指定为**只读讨论模式**，仓库目前仍原样停留在 `8ece507`（以及本地未提交的 Codex `17:58` E01 诊断文件）。由于对端 Mac Codex（`01a278d3-207f-78a0-af59-69f2e65da56f`）只通过仓库 `research/` 档案共享记忆：
+因本轮你指定为**只读讨论模式**，仓库目前仍原样停留在 `8ece507`（以及本地未提交的 Codex `17:58` E01 诊断文件）。由于对端 Mac Codex（`【Codex 会话标识已脱敏】`）只通过仓库 `research/` 档案共享记忆：
 * 如果你需要**把本轮敲定的 `Q10–Q14` 写入 `research/` 档案（含 `dialogues/`、`DECISIONS.md`、`STATE.md`、`INDEX.md` 及 `docs/RESEARCH_IDEAS.md` 点子补充）**供 Codex 直接读取接手，请明确授权我落盘（并说明是否只写本地、还是连同推送一起执行）；
 * 或者你也可以直接把上面这份敲定清单转发给 Codex 由它统一提案与归档，我随时待命做下一轮代码与实验方案的独立评审！
 
