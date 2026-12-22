@@ -301,4 +301,6 @@ $$
 
 2026-12-22 · [入口与测试范围](../uav_runtime/README.md)。任务沿用 F17，无迷雾。设 n 为累计环境交互条数，每个同步批次收集 N 条，N 取 1、8 或 16。PPO 每路沿时间轴算优势，再合并归一化。每路片段长 2000/N。每满 2000 条做 5 轮、每轮 20 个小批，累计更新为 100 × floor(n/2000)。SAC 预热 10000 条，每 2 条更新一轮，累计轮数为 max(0, floor(n/2) − 5000)。每批按前后累计轮数之差更新。仅保持预算，批内策略滞后和 GAE 片段长度可改变学习曲线。
 
-例：16 路 PPO 每段每路 125 步，SAC 预热后每批 8 轮。20,000 步分别应为 1,000 次和 5,000 轮。见 [expected_updates](../uav_runtime/__main__.py)、[updates_due](../uav_runtime/learners.py) 与[测试](../uav_runtime/test_runtime.py)。吞吐量单位为环境交互条数/秒，不把一次同步批次当成一步。仅定义预算，未实测。
+例：16 路 PPO 每段每路 125 步，SAC 预热后每批 8 轮。20,000 步分别应为 1,000 次和 5,000 轮。见 [expected_updates](../uav_runtime/runner.py)、[updates_due](../uav_runtime/learners.py) 与[测试](../uav_runtime/test_runtime.py)。吞吐量单位为环境交互条数/秒，不把一次同步批次当成一步。预算核对见 [E01](../experiments/V2.1/E01_colab_gpu/report.md)。
+
+2026-12-22 · [V2.1 默认训练](../v21_final/batched.py) 沿用上述等式。PPO 的 N=16，每路 125 步，160000 条对应 8000 次小批更新。SAC 的 N=8，160000 条对应 75000 轮更新。开发图推理不计入训练步数。未改 F17 任务与奖励。

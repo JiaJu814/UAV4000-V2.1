@@ -1,4 +1,4 @@
-"""Entry point for the archived V2.1 paired experiments."""
+"""V2.1 training, frozen policy comparison and archive verification."""
 import argparse
 import csv
 import hashlib
@@ -67,6 +67,10 @@ def main():
             cmd.add_argument("--first", type=int, default=16000)
             cmd.add_argument("--count", type=int, default=100)
         else:
+            cmd.add_argument("--device", choices=("cpu", "cuda"), help="PPO/SAC only, default cuda")
+            cmd.add_argument("--envs", type=int, choices=(1, 8, 16), help="PPO 16 or SAC 8 by default")
+            cmd.add_argument("--from-run", type=Path, help="Resume a stopped batched job into a new --out")
+            cmd.add_argument("--serial", action="store_true", help="Legacy CPU PPO/SAC reproduction")
             cmd.add_argument("--original-lr", action="store_true", help="Original Q16 M3E 100 m sensitivity arm")
     args = parser.parse_args()
     if args.action == "verify":
@@ -83,6 +87,15 @@ def main():
         special = (a, d, r) == ("Q16", "M3E", 100)
         if args.original_lr and not special:
             parser.error("--original-lr applies only to Q16 M3E 100 m")
+        batch_options = args.device or args.envs or args.from_run
+        if a not in ("PPO", "SAC") and (batch_options or args.serial):
+            parser.error("--device, --envs, --from-run and --serial apply only to PPO and SAC")
+        if args.serial and batch_options:
+            parser.error("--serial cannot use batched training options")
+        if a in ("PPO", "SAC") and not args.serial:
+            from .batched import train_batched
+            return train_batched(out, a, d, r, s, CHECKS, device=args.device or "cuda",
+                                 lanes=args.envs, from_run=args.from_run)
         device = "cuda" if a in ("Q8", "Q16") and r >= 50 else "cpu"
         if device == "cuda" and not torch.cuda.is_available():
             parser.error("This training condition requires CUDA")
@@ -114,7 +127,13 @@ def main():
     if path.name == "best.pt":
         assert sha(path) == config["sha256"]
         k = config["k"]
+    elif path.name == "final.pt":
+        k = config["checks"][-1]
+        if sha(path) != sha(path.with_name(f"{k}.pt")):
+            parser.error("final.pt differs from the last validated checkpoint")
     else:
+        if not path.stem.isdecimal():
+            parser.error("Use a numbered inference checkpoint, best.pt or final.pt")
         k = int(path.stem)
         assert k in config["checks"]
     actor = policy(a, path, r, s)

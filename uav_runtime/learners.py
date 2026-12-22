@@ -109,6 +109,7 @@ class SACCollector:
         self.replay.add_batch(states, actions, t)
         losses = [agent.update(self.replay.sample(cfg.batch_size))
                   for _ in range(updates_due(steps, steps + n, cfg))]
+        self.last_losses = losses  # scalars for reporting only, no graph or replay state
         return sum(losses) / len(losses) if losses else None
 
     def buffer_state(self):

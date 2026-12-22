@@ -1,5 +1,11 @@
 # UAV4000-V2.1 · 无人机数据采集实验
 
+## 2026-12-22 · V2.1 默认批量训练
+
+根据 [E01 测速](experiments/V2.1/E01_colab_gpu/report.md)，`python -m v21_final train` 默认由 [共享训练循环](uav_runtime/runner.py) 运行 PPO（CUDA 16 路）和 SAC（CUDA 8 路）。单模型聚合多路环境，仍为 16 万总交互步，4/8/16 万步关闭探索、在 CPU 上验证。其他五种策略与旧预实验入口不变。使用 `--serial` 复现旧 CPU 串行路径。旧推理权重仍能评估，续训只接受同条件的新训练快照。见 [运行说明](v21_final/README.md) 和 [交接](HANDOFF.md)。
+
+本次仅做 Mac 语法检查。E01 的单种子 2 万步测速不能证明本次 16 万步入口在 Windows 上的速度、恢复或策略质量。未升级版本。
+
 ## 2026-12-22 · V2.1-E01 云端工程验证
 
 同机 T4 上，PPO 16 路与 SAC 8 路的稳态吞吐分别是各自 CPU 单路的 2.15 和 1.74 倍。SAC 8/16 路只差约 2%，单种子不作最优认定。单进程 RSS 上升，未证实学习质量提高。 [方案](experiments/V2.1/E01_colab_gpu/plan.md) · [结果与十项自查](experiments/V2.1/E01_colab_gpu/report.md) · [可下载的离线页面](experiments/V2.1/E01_colab_gpu/report.html)。保留原有入口与版本。Windows 和迷雾 CNN 仍待验证。

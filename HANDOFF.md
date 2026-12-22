@@ -1,5 +1,11 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-22 · V2.1 默认批量训练
+
+[正式入口](v21_final/README.md)中 PPO、SAC 默认走 uav_runtime，保留其他算法和显式串行复现。E01 的断点不可迁移。验证先于该步的训练断点提交，暂停后须用相同参数和新的输出目录读取 `--from-run`。旧目录只读，恢复继承已提交的验证曲线、权重与轨迹。监控与资源日志按尝试分目录保存。
+
+本轮仅作代码替换，未运行实验。目标机获准后先执行 `python -m unittest -v uav_runtime.test_runtime v21_final.test_batched`。下一步核验单作业 CUDA、固定开发图、暂停与连续运行一致性，确认 `pair` 能加载数字权重及 best、final。按[规范](docs/EXPERIMENT_RULES.md)另行登记。PyCharm 队列、实时网页、TensorBoard 和告警仍未通过正式验收，不自动开跑。
+
 ## 2026-12-22 · V2.1-E01 云端工程验证
 
 先核对 [E01 结果](experiments/V2.1/E01_colab_gpu/report.md)、[配置](experiments/V2.1/E01_colab_gpu/config.yaml) 与[本轮接力](research/dialogues/20261222-1728-Mac-Codex-E01.md)。8 组测速完成，2 组恢复终点一致，合计 20 万步。 源提交 21f2759，云端只读源码包，没有本地训练。原始日志和快照留在执行端 outputs/E01/run01。查看汇总用 `git show HEAD:experiments/V2.1/E01_colab_gpu/report.md`，无需启动任务。不得沿用本轮授权。

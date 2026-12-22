@@ -1,5 +1,10 @@
 # 更新日志 (CHANGELOG)
 
+## 2026-12-22 · V2.1 默认批量训练
+
+- PPO 默认 CUDA 16 路，每路 125 步组成 2000 条，100 条小批、5 遍。SAC 默认 CUDA 8 路，预热 10000 条，每 2 条更新一次，批量 256，容量 100000。160000 步分别为 8000 和 75000 次更新。沿用 F17、F19，未改模型、物理、地图、奖励或能耗参数。
+- 共享 [runner](uav_runtime/runner.py)，新增 [训练输出与验证](v21_final/batched.py)、[入口测试](v21_final/test_batched.py)。`--device`、`--envs`、`--from-run` 仅供批量 PPO/SAC，`--serial` 复现旧版。复用原 CPU 验证和配对评估，新增 best、final 及独立续训快照。Mac 仅语法检查，尚未运行新入口。
+
 ## 2026-12-22 · V2.1-E01 云端工程验证
 
 新增 [E01 证据与结论](experiments/V2.1/E01_colab_gpu/report.md)。仅同步实验记录，无算法、参数、公式或版本变动。
