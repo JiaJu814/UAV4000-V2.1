@@ -1,0 +1,8 @@
+{
+ "experiment":"V2.1-E01","source":"21f2759f6d9fda5c20ed16605b0d4bb34a2d75d6",
+ "gpu":"T4","max_run_seconds":1800,"seed":42,"threads":1,
+ "algorithms":["PPO","SAC"],"matrix":[["cpu",1],["cuda",1],["cuda",8],["cuda",16]],
+ "steps":20000,"updates":{"PPO":1000,"SAC":5000},"pause_after":12000,
+ "recovery_lanes":8,"drone":"M3E","radius_m":40,"nodes":20,"obs":76,
+ "map":"V2.1 continuous, automatic per-lane resets","split":"train_only"
+}

@@ -1,15 +1,15 @@
 # 接手 UAV4000
 
-2026-12-22 · 研究状态截至 [Q9-C 确认记录](dialogues/20261222-1710-Mac-Codex-Q9.md) · [为什么这样选](DECISIONS.md) · [原话目录](INDEX.md) · [接力规则](README.md)
+2026-12-22 · 研究状态截至 [E01 云端验证](dialogues/20261222-1728-Mac-Codex-E01.md) · [为什么这样选](DECISIONS.md) · [原话目录](INDEX.md) · [接力规则](README.md)
 
-**Q9-C 已确认。** [R101](dialogues/R101.md) 到 [R102](dialogues/R102.md) 确定 Q8 网络结构并提出 Q9。[Q9-C 确认记录](dialogues/20261222-1710-Mac-Codex-Q9.md) 确认先验证 V2.1 训练架构，再加迷雾复测。已编写[独立工程入口](../uav_runtime/README.md)，仅语法检查。下一个问题是 Windows 验证通过后如何安排本地与 Colab 的独立作业、持久化和额度上限。未授权训练、连接或消费。
+**Q9-C 已确认。** [R101](dialogues/R101.md) 到 [R102](dialogues/R102.md) 确定 Q8 网络结构并提出 Q9。[Q9-C 确认记录](dialogues/20261222-1710-Mac-Codex-Q9.md) 确认先验证 V2.1 训练架构，再加迷雾复测。[工程验证](../experiments/V2.1/E01_colab_gpu/report.md)已执行。同机 T4 上，PPO 16 路与 SAC 8 路的稳态吞吐分别是各自 CPU 单路的 2.15 和 1.74 倍。SAC 8/16 路只差约 2%，单种子不作最优认定。单进程 RSS 上升，未证实学习质量提高。 仅限本轮云端任务。
 
 | 层次 | 现状 | 依据 |
 |---|---|---|
 | 已有实验 | V2.1 单机二维全观测，最新归档 006。不能用它证明迷雾下的性能 | [006 原始索引](../docs/experiments/006-v21-final/README.md) |
 | 研究者已选的设计 | V2.2 单机，位置和需求未知，起飞询问，此后每 100 m 主动询问；600/600 与 800/800 m 两组；单链路暂停文件接收；40 × 40 覆盖比例与已问坐标；独立双分支网络 | [决策 04–11](DECISIONS.md) 与 [研究点子](../docs/RESEARCH_IDEAS.md) |
 | 延后 | V2.2.1 同样机会自主选择是否问，V2.3 无坐标搜索。共享 CNN 为 D09，概率地图 D08。三维、紧急告警和信息质量仍有单独研究价值 | [路线](../docs/ROADMAP.md) |
-| 未验证 | 询问时长与功率、隐藏信息隔离、奖励、GPU 架构的正确性、速度与运行预算。F18 为早期推导 | [F18](../docs/FORMULAS.md) 与 [后续讨论](dialogues/R099.md) |
+| 未验证 | 询问时长与功率、隐藏信息隔离、奖励、Windows 及迷雾 CNN 下的正确性、速度与运行预算。F18 为早期推导 | [F18](../docs/FORMULAS.md) 与 [后续讨论](dialogues/R099.md) |
 
 **本次接力范围**　Mac 与 Windows 各运行 Codex 和 Antigravity，用户说明只有一个 ChatGPT 账号和一个 Google 账号。设备和工具只标记来源，不代表四份独立额度。手机用于发布、控制与验收。常开条件未确定，Hermes 和移动端均未部署。以上不构成训练、改参、升级或后续上传授权。
 

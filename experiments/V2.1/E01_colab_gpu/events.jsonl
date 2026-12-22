@@ -1,0 +1,32 @@
+{"time": "2026-12-22T09:29:51.895615+00:00", "source": "21f2759f6d9fda5c20ed16605b0d4bb34a2d75d6", "source_zip": "cccc6cce85665a3db22b20d126b86420c086ad0404a5e2902660c44460182b4f", "hardware": "name, driver_version, memory.total [MiB]\nTesla T4, 580.82.07, 15360 MiB\n", "torch": "2.14.1+cu130", "cuda": "13.0", "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]", "system": "Linux-6.6.159+-x86_64-with-glibc2.39", "numpy": "2.4.6", "cpu": 2, "cpu_model": "model name\t: Intel(R) Xeon(R) CPU @ 2.00GHz", "ram": 13605818368}
+{"time": "2026-12-22T09:29:52.957815+00:00", "start": "plan", "command": ["/usr/bin/python3", "-u", "-m", "uav_runtime", "plan", "--algo", "PPO", "--device", "cpu", "--envs", "1"]}
+{"time": "2026-12-22T09:29:53.152708+00:00", "end": "plan", "exit_code": 0, "elapsed_s": 0.19340729900000042}
+{"time": "2026-12-22T09:29:53.154396+00:00", "start": "unit", "command": ["/usr/bin/python3", "-u", "-m", "unittest", "-v", "uav_runtime.test_runtime"]}
+{"time": "2026-12-22T09:30:03.799112+00:00", "end": "unit", "exit_code": 0, "elapsed_s": 10.643986340999987}
+{"time": "2026-12-22T09:30:03.800180+00:00", "start": "PPO-cpu-1", "command": ["/usr/bin/python3", "-u", "-m", "uav_runtime", "bench", "--algo", "PPO", "--device", "cpu", "--envs", "1", "--seed", "42", "--out", "data/PPO-cpu-1"]}
+{"time": "2026-12-22T09:30:39.977648+00:00", "end": "PPO-cpu-1", "exit_code": 0, "elapsed_s": 36.174889035999996}
+{"time": "2026-12-22T09:30:39.981197+00:00", "start": "SAC-cpu-1", "command": ["/usr/bin/python3", "-u", "-m", "uav_runtime", "bench", "--algo", "SAC", "--device", "cpu", "--envs", "1", "--seed", "42", "--out", "data/SAC-cpu-1"]}
+{"time": "2026-12-22T09:32:42.946831+00:00", "end": "SAC-cpu-1", "exit_code": 0, "elapsed_s": 122.96488944199999}
+{"time": "2026-12-22T09:32:42.948512+00:00", "start": "PPO-cuda-1", "command": ["/usr/bin/python3", "-u", "-m", "uav_runtime", "bench", "--algo", "PPO", "--device", "cuda", "--envs", "1", "--seed", "42", "--out", "data/PPO-cuda-1"]}
+{"time": "2026-12-22T09:33:31.315682+00:00", "end": "PPO-cuda-1", "exit_code": 0, "elapsed_s": 48.365550850000034}
+{"time": "2026-12-22T09:33:31.317679+00:00", "start": "SAC-cuda-1", "command": ["/usr/bin/python3", "-u", "-m", "uav_runtime", "bench", "--algo", "SAC", "--device", "cuda", "--envs", "1", "--seed", "42", "--out", "data/SAC-cuda-1"]}
+{"time": "2026-12-22T09:35:00.380749+00:00", "end": "SAC-cuda-1", "exit_code": 0, "elapsed_s": 89.06159187399999}
+{"time": "2026-12-22T09:35:00.382327+00:00", "start": "PPO-cuda-8", "command": ["/usr/bin/python3", "-u", "-m", "uav_runtime", "bench", "--algo", "PPO", "--device", "cuda", "--envs", "8", "--seed", "42", "--out", "data/PPO-cuda-8"]}
+{"time": "2026-12-22T09:35:23.630142+00:00", "end": "PPO-cuda-8", "exit_code": 0, "elapsed_s": 23.247115688999997}
+{"time": "2026-12-22T09:35:23.634121+00:00", "start": "SAC-cuda-8", "command": ["/usr/bin/python3", "-u", "-m", "uav_runtime", "bench", "--algo", "SAC", "--device", "cuda", "--envs", "8", "--seed", "42", "--out", "data/SAC-cuda-8"]}
+{"time": "2026-12-22T09:36:38.361222+00:00", "end": "SAC-cuda-8", "exit_code": 0, "elapsed_s": 74.726544633}
+{"time": "2026-12-22T09:36:38.363173+00:00", "start": "PPO-cuda-16", "command": ["/usr/bin/python3", "-u", "-m", "uav_runtime", "bench", "--algo", "PPO", "--device", "cuda", "--envs", "16", "--seed", "42", "--out", "data/PPO-cuda-16"]}
+{"time": "2026-12-22T09:36:58.818957+00:00", "end": "PPO-cuda-16", "exit_code": 0, "elapsed_s": 20.454715358000044}
+{"time": "2026-12-22T09:36:58.821338+00:00", "start": "SAC-cuda-16", "command": ["/usr/bin/python3", "-u", "-m", "uav_runtime", "bench", "--algo", "SAC", "--device", "cuda", "--envs", "16", "--seed", "42", "--out", "data/SAC-cuda-16"]}
+{"time": "2026-12-22T09:38:14.630925+00:00", "end": "SAC-cuda-16", "exit_code": 0, "elapsed_s": 75.80856538700004}
+{"time": "2026-12-22T09:38:14.634180+00:00", "start": "PPO-cuda-8-pause", "command": ["/usr/bin/python3", "-u", "-m", "uav_runtime", "bench", "--algo", "PPO", "--device", "cuda", "--envs", "8", "--seed", "42", "--out", "data/PPO-cuda-8-pause"]}
+{"time": "2026-12-22T09:38:31.332699+00:00", "end": "PPO-cuda-8-pause", "exit_code": 0, "elapsed_s": 16.69783153700007}
+{"time": "2026-12-22T09:38:31.336426+00:00", "start": "PPO-cuda-8-resume", "command": ["/usr/bin/python3", "-u", "-m", "uav_runtime", "bench", "--algo", "PPO", "--device", "cuda", "--envs", "8", "--seed", "42", "--out", "data/PPO-cuda-8-resume", "--from-run", "data/PPO-cuda-8-pause"]}
+{"time": "2026-12-22T09:38:42.573925+00:00", "end": "PPO-cuda-8-resume", "exit_code": 0, "elapsed_s": 11.235738396999977}
+{"time": "2026-12-22T09:38:42.640550+00:00", "recovery": "PPO", "match": {"identity": true, "steps": true, "updates": true, "flights": true, "buffer": true, "parts": true, "rng": true, "cpu": true, "cuda": true}}
+{"time": "2026-12-22T09:38:42.641389+00:00", "start": "SAC-cuda-8-pause", "command": ["/usr/bin/python3", "-u", "-m", "uav_runtime", "bench", "--algo", "SAC", "--device", "cuda", "--envs", "8", "--seed", "42", "--out", "data/SAC-cuda-8-pause"]}
+{"time": "2026-12-22T09:39:07.936154+00:00", "end": "SAC-cuda-8-pause", "exit_code": 0, "elapsed_s": 25.293609452000055}
+{"time": "2026-12-22T09:39:07.939100+00:00", "start": "SAC-cuda-8-resume", "command": ["/usr/bin/python3", "-u", "-m", "uav_runtime", "bench", "--algo", "SAC", "--device", "cuda", "--envs", "8", "--seed", "42", "--out", "data/SAC-cuda-8-resume", "--from-run", "data/SAC-cuda-8-pause"]}
+{"time": "2026-12-22T09:40:02.887196+00:00", "end": "SAC-cuda-8-resume", "exit_code": 0, "elapsed_s": 54.94306742699996}
+{"time": "2026-12-22T09:40:02.946142+00:00", "recovery": "SAC", "match": {"identity": true, "steps": true, "updates": true, "flights": true, "buffer": true, "parts": true, "rng": true, "cpu": true, "cuda": true}}
+{"time": "2026-12-22T09:40:02.947058+00:00", "completed": true}

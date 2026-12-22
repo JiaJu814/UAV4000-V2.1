@@ -1,6 +1,10 @@
 # UAV4000-V2.1 · 无人机数据采集实验
 
-## 2026-12-22 · Q9-C 第一阶段（本地代码，待运行验证）
+## 2026-12-22 · V2.1-E01 云端工程验证
+
+同机 T4 上，PPO 16 路与 SAC 8 路的稳态吞吐分别是各自 CPU 单路的 2.15 和 1.74 倍。SAC 8/16 路只差约 2%，单种子不作最优认定。单进程 RSS 上升，未证实学习质量提高。 [方案](experiments/V2.1/E01_colab_gpu/plan.md) · [结果与十项自查](experiments/V2.1/E01_colab_gpu/report.md) · [可下载的离线页面](experiments/V2.1/E01_colab_gpu/report.html)。保留原有入口与版本。Windows 和迷雾 CNN 仍待验证。
+
+## 2026-12-22 · Q9-C 第一阶段（实现时状态）
 
 为隔离 GPU 架构改造与迷雾建模，新增[单作业测速入口](uav_runtime/README.md)和[测试](uav_runtime/test_runtime.py)。沿用 V2.1 全观测 76 维、M3E 40 m，PPO/SAC 可指定 CPU 或 CUDA，1、8、16 路同步采集，固定 20,000 步，输出目录由调用者指定。新快照只用于该入口，旧入口、权重、算法、环境和版本未改。Mac 仅通过语法检查，Windows 性能、恢复与云端均未验证。详见[本轮决定](research/dialogues/20261222-1710-Mac-Codex-Q9.md)。
 

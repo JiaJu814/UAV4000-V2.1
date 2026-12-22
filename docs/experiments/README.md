@@ -4,6 +4,10 @@
 
 先读[十项强制规范](../EXPERIMENT_RULES.md)，按[模板](TEMPLATE.md)在仓库根目录下的 `experiments/Vx.y/E01_实验短名/` 建档。新记录按时间倒序插在 006 之前，列出实验 ID、前序、状态、方案、配置、书面结果、交互报告、数据位置和验证缺口。未上传的资料写本地保存位置代号与校验值，不造无效链接。旧编号和原数据不迁移。
 
+## 2026-12-22 · V2.1-E01 云端工程验证
+
+承接 006 与 Q9-C。8 组测速完成，2 组恢复终点一致，合计 20 万步。 [方案](../../experiments/V2.1/E01_colab_gpu/plan.md) · [配置](../../experiments/V2.1/E01_colab_gpu/config.yaml) · [书面报告](../../experiments/V2.1/E01_colab_gpu/report.md) · [交互页面](../../experiments/V2.1/E01_colab_gpu/report.html) · [汇总](../../experiments/V2.1/E01_colab_gpu/summary.csv)。云端日志和断点见执行端 outputs/E01/run01，未验证 Windows 和独立地图。
+
 ## [006 · V2.1 最终归档](006-v21-final/README.md)
 
 覆盖 L01–L35 与三轮 B 复核，含 38 份逐轮交互报告。七算法 × 两机型 × 七半径的 [统一规划对照](006-v21-final/index.html) 已完成。[分组表](006-v21-final/rates.csv) 和 [保留的失败案例](006-v21-final/regressions.csv) 可直接查看。旧 005 与后续实验使用不同状态、预算和地图。

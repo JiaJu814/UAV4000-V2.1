@@ -1,5 +1,9 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-22 · V2.1-E01 云端工程验证
+
+先核对 [E01 结果](experiments/V2.1/E01_colab_gpu/report.md)、[配置](experiments/V2.1/E01_colab_gpu/config.yaml) 与[本轮接力](research/dialogues/20261222-1728-Mac-Codex-E01.md)。8 组测速完成，2 组恢复终点一致，合计 20 万步。 源提交 21f2759，云端只读源码包，没有本地训练。原始日志和快照留在执行端 outputs/E01/run01。查看汇总用 `git show HEAD:experiments/V2.1/E01_colab_gpu/report.md`，无需启动任务。不得沿用本轮授权。
+
 ## 2026-12-22 · Q9-C 已确认，覆盖下方旧状态
 
 先读[本轮原话](research/dialogues/20261222-1710-Mac-Codex-Q9.md)与[架构说明](uav_runtime/README.md)。当前仅搭建 V2.1 CPU/CUDA 单作业测速和恢复入口。下一步准备目标机验证，先看 `python -m uav_runtime plan --algo PPO --device cpu --envs 1` 的预算，再按实验规范登记。尚未执行测试、训练或同步到云端。新恢复目录只接受同配置，勿加载旧权重。尚无正式队列、监控验收或迷雾入口。
