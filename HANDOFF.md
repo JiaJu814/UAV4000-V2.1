@@ -1,5 +1,9 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-24 · R8 旧回归修复（一行导入）
+
+Colab 发现 `v21_final/training.py` 缺少 `import os`（`status()` 的 `os.getpid()` 触发 NameError；旧 9 项中 2 项 ERROR），Codex 补一行 `import os`。Colab T4 重跑 `python -m unittest -v uav_runtime.test_runtime v21_final.test_batched` 9/9 OK（41.1 s，exit 0），无算法/参数/断点变化，Windows 未重跑。Antigravity 只读审核 PASS；此项不等于完整 R8 验收。另：Colab 已跑 `python -m v22_fog e01_recheck --gae --zip outputs/E01/run01/snapshots.zip` 完成 320 回合（16 成员；GAE 最大实现误差 v21 5.2e-8、v22 7.2e-16，均 <1e-6；截断差见日志），日志在本机执行端，未改仓库数据；`v21_final verify` 因未上传 428 MB 旧档案未在 Colab 完成，留待 Windows 或完整档案环境。
+
 ## 2026-12-24 · V2.2 Colab 准备，尚未授权开跑
 
 基线 main `e4bf5db`，本轮云端准备已提交并推送。项目仍为 UAV4000-V2.1，未改预登记、依赖锁、训练参数或断点格式。`v22_fog` 新增显式 `--cloud`，仅 Linux CUDA 可用，默认 Windows 门禁未变。Mac 通过 30 个文件的 `py_compile`；Colab T4 实测 `check --cloud` 通过，修订后 77/77 单测通过（修订前 75 项中 73 过 2 失败），P0 8 组均 50/50 成功与全采，CUDA smoke 6/6 完成 12,000 步并含 11,008→12,000 恢复。未执行 03/04/05 作业；云端日志仅备份在本机执行端，未回传权重或并入仓库，正式训练仍未放行。

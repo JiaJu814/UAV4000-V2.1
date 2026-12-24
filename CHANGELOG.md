@@ -1,5 +1,9 @@
 # 更新日志 (CHANGELOG)
 
+## 2026-12-24 · R8 旧版回归
+
+- Colab 旧版回归 9 项中 2 项报错。因缺少 `os` 导入，`status()` 调用 `os.getpid()` 时触发 `NameError`，中断状态写入。在 `v21_final/training.py` 顶部补一行 `import os`，未改算法、逻辑或参数。Colab T4 重跑 `python -m unittest -v uav_runtime.test_runtime v21_final.test_batched`：9 项 OK（exit 0，41.1 s）。Windows 尚未重跑。
+
 ## 2026-12-24 · V2.2 显式云端入口准备（未升级）
 
 - `v22_fog` 的 `check/train/resume/quick` 增加 `--cloud`，默认关闭。云端仅限 Linux CUDA，检查输出 `profile=cloud`、实际资源和依赖差异，验证 CUDA 张量和 TensorBoard 事件写入。默认检查仍要求 Python 3.11、CUDA 12.8 和锁定版本，默认派发仍要求 win32 和 CUDA 12.8。

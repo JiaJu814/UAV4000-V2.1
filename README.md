@@ -1,5 +1,9 @@
 # UAV4000-V2.1 · 无人机数据采集实验
 
+## 2026-12-24 · R8 旧回归修复（一行导入，未升级）
+
+Colab 旧版回归发现 `v21_final/training.py` 的 `status()` 使用 `os.getpid()` 但缺少 `import os`（`NameError`），在文件顶部补一行 `import os`；无算法、参数、路径或断点格式变化。Colab T4 重跑 `uav_runtime.test_runtime` 与 `v21_final.test_batched` 9/9 OK（exit 0）；Windows 尚未重跑。原 [云端准备](docs/V22_CLOUD_RUN.md) 见下。
+
 ## 2026-12-24 · V2.2 Google Colab 训练准备（未放行）
 
 为适配 Colab T4 的 Linux 和 CUDA 13.0 环境，[命令入口](v22_fog/__main__.py)的 `check`、`train`、`resume`、`quick` 新增显式 `--cloud`。从 `python -m v22_fog check --cloud` 开始，上传清单、依赖差异、审核和恢复步骤见[云端运行指南](docs/V22_CLOUD_RUN.md)。默认 Windows 门禁不变。[队列](v22_fog/queue.py)仍要求 CUDA、执行授权和先导审核，沿用断点格式，云端和 Windows 的 `outputs/V22/` 须分开保存，跨设备恢复未验证。项目仍为 V2.1，未改预登记、训练参数或调度。Mac 仅做 30 个 Python 文件语法检查；同轮已在 Colab T4 实跑 `check --cloud`、77 项单测（77/77）、P0 8 组（50/50 成功全采）与 smoke 6/6（含 11,008→12,000 恢复）并全部通过，日志备份在本机，未回传权重。未执行 03/04/05 作业，正式训练仍未放行。
