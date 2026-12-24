@@ -10,7 +10,7 @@
 |Windows、解释器、依赖、CUDA 驱动、CPU、内存、GPU、线程、确定性|执行端已定为 Colab T4（Linux，实际版本见 docs/V22_CLOUD_RUN.md）；Windows 未检查|
 |快照离线核验、地图三哈希与初权重摘要|E01 快照 SHA-256 已核对；V2.2 地图/初权重待首作业|
 |01–03、旧版回归、R8、P0、smoke、三端与告警恢复证据|check/77 tests/P0 8/smoke 6/旧回归 9/R8 320+GAE 已完成于 Colab；03 quick（12k、6k stop→resume、monitor/TB HTTP200、report）已完成；v21_final verify 留 Windows|
-|04/05 实际作业、失败和中断、恢复尝试、断点摘要|0/9，未启动（03 quick 已通过；04 先导待明确授权）|
+|04/05 实际作业、失败和中断、恢复尝试、断点摘要|04 先导 attempt1 于 66,592/160,000 步因 `circling` 自动 paused（40k 开发 win/full=0/50；8 作业仍 waiting，未扩批）；证据已备份+HTML/ZIP；05 未执行；待独立复核与研究者裁决|
 |06 冻结配置、actor、独测清单及三个独立摘要|NA，保持封存|
 |07–09、报告、ZIP 校验与断网检查|03 quick 时演练；完整报告待实验后|
 |结论、最差种子、逐条件达标、收敛、十项清单|NA，待实验后按模板生成 report.md|

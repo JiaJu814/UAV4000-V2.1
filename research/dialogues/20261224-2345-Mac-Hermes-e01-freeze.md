@@ -30,5 +30,6 @@
 |Codex resume `-s` 参数不支持|Codex CLI 参数错误|改用 `-c sandbox_mode="read-only"` 成功重跑|首次失败未发送提示，无重复消息|已修复|不需重开|`codex_grill_antigravity.md`|
 
 ## 下一步
-- 按 4A 先执行云端 `03 quick`（12k 步含停机/恢复/监控/离线报告演练，实测 50 图 CPU 评估耗时）；通过后仍需研究者明确授权 `04` 先导（`bilinear-42`，16 万步，结束停 `pilot_review`）；扩批 `05 --pilot-passed` 须另行审核。
-- 正式训练仍 NO-GO；未改代码/参数/封存数据；本轮未 commit/push；本轮云端已停机、0 活跃会话。
+- 4A 的 03 quick 已于 2026-12-24 23:50–23:53 UTC+8 在 Colab T4 完成：运行1 12k finished + report；运行2 6k `stop --quick`→paused attempt1、`resume --quick --cloud --authorized`→attempt2 finished 12k + report；monitor/TensorBoard 均 HTTP 200；50 图验证约 23s；12k 仅工程验收（win/full 0/50，collection≈0.30–0.38），不作质量结论。
+- **2026-12-25 00:00–00:03 UTC+8 04 先导尝试**：研究者明确授权启动；Colab T4 上 `bilinear-42` attempt1 运行至 66,592/160,000 步时因冻结告警（40k 后 lane 10/11 连续两窗 `circling`，轨迹集中右上角，`pause=True`，总 alerts 274=248 no_rx+26 circling）自动 paused；40k 开发验证 50 图 win/full=0/50、collection 0.395、discovery 0.395；无 NaN/异常退出、无设备降级。8 作业保持 waiting，`pilot_passed=False`；断点（40k/best/previous/resume@66592）与日志已备份，离线 HTML+ZIP 已生成（2.1MB）；会话已停机（usage 0 active，0.00/hr，余额 199.45）。
+- 按冻结规则不自动恢复、不改参、不删重跑、不换种子；待 c/agy 独立复核日志/轨迹并由研究者裁决是否按原断点恢复或另开编号；扩批 05 未执行，正式训练仍 NO-GO。本轮结果归档未 commit/push；证据在本机 `~/.hermes/uav4000-runs/20261225-0000-e01-pilot/evidence/`。
