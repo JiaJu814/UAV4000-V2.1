@@ -1,0 +1,49 @@
+{
+  "experiment": "V2.2-E01",
+  "algorithm": "PPO", "device": "cuda", "lanes": 16, "diagnostics": true,
+  "seeds": [42,43,44], "modes": ["bilinear","gaussian","radius_mask"],
+  "pilot": "bilinear-42", "parallel": 1, "save_every": 10000,
+  "cfg": {
+    "mode": "bilinear", "radius_m": 600, "drone": "DJI M3E", "rx_w": 0.5,
+    "query_w": 0.5, "use_explore_bonus": true, "horizon": 600,
+    "world": {
+      "span_m": 4000, "n": 20, "service_s": [2,5], "dt_s": 2.5, "vmax": 20,
+      "accel": 2, "physics_s": 0.1, "landing_m": 20, "reserve_ratio": 0.2,
+      "interval_m": 100, "window_s": 0.5, "fine": 400, "grid": 40,
+      "obs_dim": 85, "sigma_m": 200, "action_dim": 2, "assistance": "none"
+    },
+    "maps": {
+      "diagnostic": [21000,21049], "dev": [23000,23049], "test": [26000,26099],
+      "train": [100000,109999], "demand_stream": 210, "permutation_stream": 2200
+    },
+    "rewards": {
+      "collect": 20, "energy": 0.001, "wall": -2, "success": 150, "failure": -100,
+      "shaping": 0.2, "unit_m": 50, "eval_shaping": 1, "eval_scale": 0.1,
+      "train_shaping": 4.9, "rx_per_s": 1.2, "step": -0.2, "coverage": 8,
+      "discovery": 0.4, "discovery_cap": 8
+    },
+    "network": {
+      "conv_channels": [2,8,16,16], "kernel_stride_padding": [3,2,1],
+      "cnn_projection": [400,64], "mlp_projection": [85,128], "fusion_width": 256,
+      "activation": "relu", "ppo_mean": "tanh", "ppo_log_std": -1.2,
+      "ppo_clamp": [-3,1], "sac_clamp": [-5,2], "sac_auto_temperature": true,
+      "sac_q_projection": [194,256,1], "ppo_lanes": 16, "sac_lanes": 8,
+      "checkpoints": [40000,80000,160000],
+      "schedule": {
+        "steps": 160000, "eval_every": 40000, "seeds": [42,43,44], "gamma": 0.99,
+        "buffer_size": 100000, "warmup": 10000, "batch_size": 256, "train_freq": 2,
+        "actor_lr": 0.0003, "critic_lr": 0.0003, "alpha_lr": 0.0003, "tau": 0.005,
+        "expl_noise": 0.1, "policy_noise": 0.2, "noise_clip": 0.5, "policy_delay": 2,
+        "grad_norm": 10, "ppo_lr": 0.0003, "rollout_size": 2000, "mini_batch_size": 100,
+        "update_epochs": 5, "gae_lambda": 0.95, "clip_range": 0.2, "ent_coef": 0.01,
+        "vf_coef": 0.5, "ppo_grad_norm": 0.5, "a2c_rollout_size": 200,
+        "discrete_dirs": 8, "q_lr": 0.0001, "q_batch_size": 1024, "q_train_freq": 4,
+        "target_every": 1000, "epsilon_start": 1, "epsilon_end": 0.05,
+        "decay_steps": 200000, "q_persistence": 8
+      }
+    }
+  },
+  "monitor": {"period_s": 5, "stall_s": 300, "disk_gib": 5, "ram_pct": 95,
+              "no_rx_steps": 120},
+  "decision": {"margin_pp": 6, "shuffle_pp": 2, "additional_jobs": 0}
+}

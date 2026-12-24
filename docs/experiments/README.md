@@ -4,6 +4,10 @@
 
 先读[十项强制规范](../EXPERIMENT_RULES.md)，按[模板](TEMPLATE.md)在仓库根目录下的 `experiments/Vx.y/E01_实验短名/` 建档。新记录按时间倒序插在 006 之前，列出实验 ID、前序、状态、方案、配置、书面结果、交互报告、数据位置和验证缺口。未上传的资料写本地保存位置代号与校验值，不造无效链接。旧编号和原数据不迁移。
 
+## 2026-12-24 · V2.2-E01 位置通道对照（预登记，未执行）
+
+承接 V2.1-E01 复评及 R4/R8。[方案](../../experiments/V2.2/E01_position_channel/plan.md) · [配置](../../experiments/V2.2/E01_position_channel/config.yaml) · [冻结与验收占位](../../experiments/V2.2/E01_position_channel/freeze/README.md)。本机待同步，Windows 输出预定为 `outputs/V22/E01/`。暂无实测、报告或权重。待审核、冻结、Windows 验收及另行授权。
+
 ## 2026-12-22 · V2.1-E01 云端工程验证
 
 承接 006 与 Q9-C。8 组测速完成，2 组恢复终点一致，合计 20 万步。 [方案](../../experiments/V2.1/E01_colab_gpu/plan.md) · [配置](../../experiments/V2.1/E01_colab_gpu/config.yaml) · [书面报告](../../experiments/V2.1/E01_colab_gpu/report.md) · [交互页面](../../experiments/V2.1/E01_colab_gpu/report.html) · [汇总](../../experiments/V2.1/E01_colab_gpu/summary.csv)。云端日志和断点见执行端 outputs/E01/run01，未验证 Windows 和独立地图。

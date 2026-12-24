@@ -18,3 +18,14 @@ reports/
 *.safetensors
 *.zip
 .DS_Store
+
+# V2.2 local reports, bytecode and frozen execution evidence
+任务报告.md
+*.pyc
+*.pyo
+events.out.tfevents.*
+/experiments/V2.2/*/checkpoints/
+/experiments/V2.2/*/logs/
+/experiments/V2.2/*/results/
+/experiments/V2.2/*/figures/
+/experiments/V2.2/*/freeze/private/

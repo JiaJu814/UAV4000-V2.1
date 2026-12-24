@@ -1,5 +1,31 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-24 · V2.2 第二棒待 Windows 验收
+
+基线 main `289092f`，新增内容仅本机，正式名仍 UAV4000-V2.1。第一棒 B 的 PASS 只覆盖当时审核范围。第二棒已有串行队列、监控与交付入口，尚无本轮实验结果。先核对 [E01 方案](experiments/V2.2/E01_position_channel/plan.md)、[冻结记录](experiments/V2.2/E01_position_channel/freeze/README.md) 和 [共享入口](README.md)。研究档案增量保持原样。未获提交、推送、执行或升级授权。
+
+**第二棒独立审核为 PASS WITH FIXES。** B2-01 至 B2-06 已修改源码与用例，待独立复核，正式训练仍未放行。Mac 仅做静态核对和语法检查。Windows 另获授权后核对工作树、进程、队列、断点、日志和环境。离线移交 V2.1-E01 快照至 `outputs/E01/run01/snapshots.zip`，SHA-256 为 `88ee8223e1a39337db7af34bc445bd9bac3dea1280bc6d9a201dd834501297d0`。先在 PyCharm 01 检查，再按以下顺序逐项验收并保存控制台输出。命令以项目根目录已选定 .venv 为前提。
+
+~~~powershell
+python -m v22_fog check
+python -m v21_final verify
+python -m unittest -v uav_runtime.test_runtime v21_final.test_batched
+python -m v22_fog tests
+python -m v22_fog e01_recheck --gae --zip outputs/E01/run01/snapshots.zip
+python -m v22_fog p0 --limits 600 800 --maps dev
+python -m v22_fog smoke --lanes 1 8 16 --device cuda --out outputs/V22/smoke_gate
+~~~
+
+仅 `--gae` 不复评快照。R8 要检查 8 个旧作业 × 两时点 × 20 图共 320 回合，GAE 实现误差小于 10⁻⁶。P0 为四机型半径组合各两个时域。smoke 的 11008→12000 恢复、更新数、显存或 CUDA 检查有异常即停，禁止静默降级或重跑覆盖。
+
+Windows 授权后按 [README](README.md) 演练 03。01–09 不固定项目模块名，先检查解释器和宏展开。03 填 `--authorized`，08 和 09 填 `--quick`，在 12000 步前请求停止。09 默认等待 180 秒，超时保留请求，核对 PID、锁和状态再操作。05 填 `--authorized --quick` 接续同一作业。旧 smoke 身份的 quick 不兼容。07–09 留空均操作 E01。
+
+03 到 12000 步后核对一次 50 图带轨迹开发验证，检查 Run、网页、TensorBoard 的 win/full、步数和 `quick-42` 的 best.pt、dev.json、latest.json。07 填 `--quick`，断网检查默认 12000 步、半径和剩余步数。可另用 `python -m v22_fog quick --authorized --stage dev --folder outputs/V22/quick/checkpoints/quick-42` 复查 best。记录关闭页面、AI、IDE 后行为和重连结果。
+
+另验 Windows 短暂读冲突、完成断点已写但状态滞后时原 attempt 曲线保留、网页最近 5000 行及 [F19.2](docs/FORMULAS.md) 的告警分级。03 全程低于 40000 步，只能观察运动留警，预热后多路暂停另用合成用例验收。正式先导前补齐冻结记录及未决门槛并另获授权。04 完成先导后，开发复查可用 `python -m v22_fog validate outputs/V22/E01/checkpoints/bilinear-42 --actor final.pt`。经研究者审核先导后才可从 05 扩批，禁用 06 反馈。
+
+恢复沿用输出根和身份。队列锁由系统释放，PID 文件仅供核对。断流先确认进程和上次有效断点。无有效断点时保留失败现场，禁止自行从头替代。开发评估明细位于各作业 logs 子目录的 dev.json，断点轮换位于 checkpoints 子目录。仅基础报告已编码，静态用例未执行，Windows 交互、吞吐、恢复一致性、独测与报告验收均未验证。后续提交按 A3 分开核对归档与代码，另等授权。
+
 ## 2026-12-22 · V2.1 默认批量训练
 
 [正式入口](v21_final/README.md)中 PPO、SAC 默认走 uav_runtime，保留其他算法和显式串行复现。E01 的断点不可迁移。验证先于该步的训练断点提交，暂停后须用相同参数和新的输出目录读取 `--from-run`。旧目录只读，恢复继承已提交的验证曲线、权重与轨迹。监控与资源日志按尝试分目录保存。

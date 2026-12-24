@@ -1,5 +1,41 @@
 # UAV4000-V2.1 · 无人机数据采集实验
 
+## 2026-12-24 · V2.2 研究代码第二棒，项目仍为 V2.1
+
+**B2-01 至 B2-06 整改。** 为避免 Windows 文件占用导致异常退出、单路探索中断队列及快速作业缺少开发证据，更新 [队列](v22_fog/queue.py)、[告警](v22_fog/alerts.py)、[验证](v22_fog/runner.py)、监控、报告和共享入口。状态读与原子替换遇到 PermissionError 最多各尝试 5 次，间隔 25 ms，耗尽后报错。正式作业和 smoke 的身份格式沿用，旧版以 smoke 身份生成的 quick 断点不可接续到新版 quick。完成断点和 final 均核验通过时沿用原尝试及曲线。仅作静态核对和 Python 语法检查，未执行用例。
+
+为复核迷雾位置通道对照、避免重复启动和断点串用，在 [v22_fog](v22_fog/) 接入单队列、只读监控、告警及离线摘要，测试在 [tests](v22_fog/tests/)，生效配置模板在 [E01](experiments/V2.2/E01_position_channel/config.yaml)。按 A2/A3 隔离旧四包。沿用活跃帧方差、含起点的 2-opt 和 SAC 默认 Linear 初始化，补独测与恢复回归。参数见 [更新日志](CHANGELOG.md) 和 [F18/F19](docs/FORMULAS.md)。
+
+**尚未执行，正式训练暂停放行。** [预登记](experiments/V2.2/E01_position_channel/plan.md) 为 PPO、M3E、600 m、16 路、三种位置通道 × 42–44，9 × 160000 步。04 只派发双线性 42 先导。05 用原目录、同配置摘要与身份恢复，拒绝旧版、不同诊断设置或独立权重续训。保留双断点和每次尝试，不承诺跨平台逐位一致。Mac 验证限 Python 语法，Windows、GPU、PyCharm、网页、TensorBoard、告警、报告和全部测试均待验收。
+
+### Windows 入口（取得对应授权后）
+
+工作目录为仓库根，01–09 省略 PyCharm 项目模块名，按 Python 模块 `v22_fog` 运行。共享配置使用 `.venv/Scripts/python.exe`，Python 3.11 x64、CUDA 12.8，依赖用 `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`。五包同一环境，网页和 ZIP 用标准库，实测图用 Matplotlib。下面参数接在 `python -m v22_fog` 后。03–09 的 `$Prompt$` 填额外参数，不预存授权或私有路径。宏未展开时在本机运行参数栏替换宏。正式训练只能在 PyCharm 04/05 执行。
+
+|V22 共享配置|模块参数|用途|
+|---|---|---|
+|01 Check Environment|`check`|核对解释器、锁定依赖、资源、CUDA 分配、写入和配置|
+|02 Unit Tests|`tests`|发现并执行 V22 unittest，失败返回非零|
+|03 Quick Job|`quick --authorized`|隔离 PPO 单作业，12000 步做一次带轨迹的 50 图开发验证，供三端联调|
+|04 Start E01|`train --authorized`|新建 E01，先导完成停在 pilot_review|
+|05 Resume Queue|`resume --authorized`|恢复未完成项。先导审核通过并获扩批授权后另加 `--pilot-passed`。03 的恢复加 `--quick`|
+|06 Independent Test|`independent-test`|另填三份文件及各自外部 SHA-256，封存期禁用|
+|07 Offline Report|`report`|从已提交到断点的开发评估生成本机 HTML、CSV、ZIP，缺数据保留 NA|
+|08 Live Monitor|`monitor`|仅启动本机只读查看器，不派发。端口可用 `--port 0` 自动分配|
+|09 Safe Stop|`stop`|按会话请求停派、完整采样拍保存，默认等 180 秒。超时保留请求，查 08 和 PID 确认退出|
+
+03 默认作业正常完成后，在 `outputs/V22/quick/checkpoints/quick-42/` 保存 `12000.pt`、`best.pt`、`final.pt`、`resume.pt`，在 `outputs/V22/quick/logs/quick-42/` 保存 `dev.json` 和 `latest.json`。只做正常开发验证，无置零或 shuffle。单独复查 best 时填 `--authorized --stage dev --folder outputs/V22/quick/checkpoints/quick-42`。其他阶段可填 `--authorized --stage recheck`、`--authorized --stage p0` 或 `--authorized --stage smoke`。smoke 只测速和检查恢复，无开发验证。详见[交接](HANDOFF.md)。
+
+06 参数为 `--config CONFIG --config-sha256 CONFIG_SHA256 --weights ACTOR --weights-sha256 WEIGHTS_SHA256 --manifest MANIFEST --manifest-sha256 MANIFEST_SHA256`，三个摘要分别来自外部冻结记录。清单含原始 identity 对象和升序 seeds，配置为作业的 config.json，权重为已冻结 actor 包。独测输出单独留存，禁止用于调参。
+
+### 查看、停止与报告
+
+03 默认作业在 `outputs/V22/quick/`，04/05 默认在 `outputs/V22/E01/`。07–09 提示框留空操作 E01，填 `--quick` 操作 03。启动屏显示 PID、实际设备和两个回环地址，网页首选 8765，冲突改用系统端口。TensorBoard 缺失或启动失败不派发。网页每 5 秒刷新，运行中心跳超过 10 秒标过期。关闭页面不发停止指令，IDE 退出行为未测。08 可在队列退出后单独查看留存日志。
+
+监控从最近 5000 行指标中筛选当前尝试。07 只列各作业已有开发记录的验证步，默认显示最新已完成步。两处回放均按轨迹行的半径和时域绘制。排除正常返航后，每路连续 120 步无接收保存轨迹，普通 `no_rx` 控制台每作业每 30 秒最多一次。全局步达到 40000 且预热结束后，至少两路各连续两窗贴边停滞或转圈才申请运动暂停，允许跨相邻回合。见 [F19.2](docs/FORMULAS.md)。
+
+队列文件为 `logs/status.json`，作业日志为 `logs/<作业>/{metrics,events,console,alerts}.jsonl`。告警自动启用，严重异常申请暂停，数值损坏或崩溃保留上一有效断点。09 不杀进程。权重与精确恢复数据分放在 `checkpoints/<作业>/` 内，TensorBoard 按作业与尝试隔离。07 每次在 `reports/<实验号>_<UTC时间>/` 新建 report.html 和 ZIP，当前提供基础摘要、六指标、失败轨迹、筛选与导出。完整离线验收、同图叠加和节点级服务回放待补，禁止将占位页作为科研结果。
+
 ## 2026-12-22 · V2.1 默认批量训练
 
 根据 [E01 测速](experiments/V2.1/E01_colab_gpu/report.md)，`python -m v21_final train` 默认由 [共享训练循环](uav_runtime/runner.py) 运行 PPO（CUDA 16 路）和 SAC（CUDA 8 路）。单模型聚合多路环境，仍为 16 万总交互步，4/8/16 万步关闭探索、在 CPU 上验证。其他五种策略与旧预实验入口不变。使用 `--serial` 复现旧 CPU 串行路径。旧推理权重仍能评估，续训只接受同条件的新训练快照。见 [运行说明](v21_final/README.md) 和 [交接](HANDOFF.md)。
