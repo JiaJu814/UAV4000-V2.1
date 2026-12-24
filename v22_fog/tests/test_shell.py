@@ -24,6 +24,40 @@ class LocalFiles(unittest.TestCase):
 
 
 class SchedulerTests(LocalFiles):
+    def test_cloud_cli_is_opt_in(self):
+        with patch.object(cli, "check_environment") as check, patch.object(cli, "launch") as launch:
+            cli.main(["check"])
+            cli.main(["check", "--cloud"])
+            self.assertEqual(check.call_args_list, [call(cloud=False), call(cloud=True)])
+            for command in ("train", "resume", "quick"):
+                extra = ["--pilot-passed"] if command == "resume" else []
+                cli.main([command, "--cloud", "--authorized", *extra])
+                launch.assert_called_once_with(resume=command == "resume", quick=command == "quick",
+                                               authorized=True, expand=command == "resume",
+                                               port=8765, cloud=True)
+                launch.reset_mock()
+
+    def test_cloud_authorization_and_platform_gates(self):
+        with patch.object(queue, "exclusive", side_effect=AssertionError("unexpected launch")) as lock:
+            with patch.object(queue.sys, "platform", "linux"):
+                for command in ("train", "resume", "quick"):
+                    with self.assertRaises(PermissionError):
+                        cli.main([command, "--cloud"])
+                with self.assertRaisesRegex(RuntimeError, "Windows"):
+                    queue.launch(authorized=True)
+            with patch.object(queue.sys, "platform", "win32"):
+                with self.assertRaisesRegex(RuntimeError, "Linux"):
+                    cli.main(["check", "--cloud"])
+                with self.assertRaisesRegex(RuntimeError, "Linux"):
+                    queue.launch(authorized=True, cloud=True)
+            lock.assert_not_called()
+        with patch.object(queue.sys, "platform", "linux"), patch.object(queue, "exclusive"), \
+                patch("torch.cuda.is_available", return_value=False), \
+                patch.object(monitor, "tensorboard") as board:
+            with self.assertRaisesRegex(RuntimeError, "CUDA"):
+                queue.launch(authorized=True, cloud=True)
+            board.assert_not_called()
+
     def test_quick_dev_cli_targets_best_with_authorization(self):
         folder = "outputs/V22/quick/checkpoints/quick-42"
         args = ["quick", "--stage", "dev", "--folder", folder]
@@ -32,6 +66,9 @@ class SchedulerTests(LocalFiles):
                 cli.main(args)
             dev.assert_not_called()
             cli.main([*args, "--authorized"])
+            dev.assert_called_once_with(Path(folder), "best.pt")
+            dev.reset_mock()
+            cli.main([*args, "--authorized", "--cloud"])
             dev.assert_called_once_with(Path(folder), "best.pt")
 
     def test_quick_last_tick_commits_one_traced_validation(self):

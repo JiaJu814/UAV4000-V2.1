@@ -400,10 +400,27 @@ def dispatch(root, jobs, digest, *, resume, expand, quick, writer_cls, urls):
     print(state["state"], state["counts"], flush=True)
 
 
-def launch(*, resume=False, expand=False, quick=False, authorized=False, port=8765):
+def require_cloud_linux():
+    if sys.platform != "linux":
+        raise RuntimeError(f"--cloud 仅支持 Linux，当前平台 {sys.platform}")
+
+
+def check_cloud_cuda(torch):
+    if not torch.cuda.is_available():
+        raise RuntimeError("--cloud 需要可用的 CUDA，禁止 CPU 降级")
+    print("profile=cloud", "torch", torch.__version__, "CUDA", torch.version.cuda,
+          "GPU", torch.cuda.get_device_name(0), flush=True)
+
+
+def launch(*, resume=False, expand=False, quick=False, authorized=False, port=8765,
+           cloud=False):
     if not authorized:
+        if cloud:
+            raise PermissionError("--cloud 仍需本轮执行授权和 --authorized")
         raise PermissionError("未确认本轮执行授权。正式队列还须通过 Windows 前置验收")
-    if sys.platform != "win32":
+    if cloud:
+        require_cloud_linux()
+    elif sys.platform != "win32":
         raise RuntimeError("仅 Windows 执行端可派发")
     if quick and expand:
         raise ValueError("快速验证无扩批")
@@ -415,7 +432,9 @@ def launch(*, resume=False, expand=False, quick=False, authorized=False, port=87
         jobs, digest = e01()
     with exclusive():
         import torch
-        if not torch.cuda.is_available() or torch.version.cuda != "12.8":
+        if cloud:
+            check_cloud_cuda(torch)
+        elif not torch.cuda.is_available() or torch.version.cuda != "12.8":
             raise RuntimeError("需要可用的 CUDA 12.8，禁止 CPU 降级")
         url, writer = monitor.tensorboard(root)
         with monitor.live(root, port) as web:

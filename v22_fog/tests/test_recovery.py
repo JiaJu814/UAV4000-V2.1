@@ -67,7 +67,7 @@ class RingTests(unittest.TestCase):
         self.assertEqual(agent.replay.data[0, 173:].tolist(), [1, 1])
         self.assertTrue(agent.replay.cov_ns[0].any())
         self.assertFalse(batch.frame[1][0].any())
-        self.assertEqual(batch.frame[0][0, 74], 1.)
+        self.assertEqual(batch.frame[0][0, 74].detach().cpu().item(), 1.)
         self.assertNotEqual(batch.envs[0].map_seed, before)
         self.assertEqual(batch.pool.global_ep_idx, 3)
 

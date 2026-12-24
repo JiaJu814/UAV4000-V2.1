@@ -1,5 +1,11 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-24 · V2.2 Colab 准备，尚未授权开跑
+
+基线 main `e4bf5db`，本轮云端准备已提交并推送。项目仍为 UAV4000-V2.1，未改预登记、依赖锁、训练参数或断点格式。`v22_fog` 新增显式 `--cloud`，仅 Linux CUDA 可用，默认 Windows 门禁未变。Mac 通过 30 个文件的 `py_compile`；Colab T4 实测 `check --cloud` 通过，修订后 77/77 单测通过（修订前 75 项中 73 过 2 失败），P0 8 组均 50/50 成功与全采，CUDA smoke 6/6 完成 12,000 步并含 11,008→12,000 恢复。未执行 03/04/05 作业；云端日志仅备份在本机执行端，未回传权重或并入仓库，正式训练仍未放行。
+
+按[云端运行指南](docs/V22_CLOUD_RUN.md)移交含隐藏目录的工作树源码。获相应授权后先核对进程、日志、队列、断点和输出位置，再执行 `python -m v22_fog check --cloud`，依次验收单测、P0 和 CUDA smoke。云端和 Windows 各自留存环境及验收证据。研究者确认执行设备、冻结 [plan.md](experiments/V2.2/E01_position_channel/plan.md) 未决判据、完成前置验收并明确授权后，04 只派发 `bilinear-42`。中断从原 `outputs/V22/E01/` 核对断点恢复，`pilot_review` 须审核通过并获扩批授权后才可在 05 加 `--pilot-passed`。
+
 ## 2026-12-24 · V2.2 第二棒待 Windows 验收
 
 基线 main `289092f`，新增内容仅本机，正式名仍 UAV4000-V2.1。第一棒 B 的 PASS 只覆盖当时审核范围。第二棒已有串行队列、监控与交付入口，尚无本轮实验结果。先核对 [E01 方案](experiments/V2.2/E01_position_channel/plan.md)、[冻结记录](experiments/V2.2/E01_position_channel/freeze/README.md) 和 [共享入口](README.md)。研究档案增量保持原样。未获提交、推送、执行或升级授权。

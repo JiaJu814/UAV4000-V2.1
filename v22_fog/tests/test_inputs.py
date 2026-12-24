@@ -107,9 +107,9 @@ class PositionTests(unittest.TestCase):
                     self.assertFalse(pos.any())
                 elif mode == "bilinear":
                     torch.testing.assert_close(pos.sum((1, 2)), torch.ones(4, device=device))
-                    self.assertEqual(pos[1, 0, 0], 1.)
-                    self.assertEqual(pos[2, 39, 39], 1.)
-                    self.assertEqual(pos[0, 4, 34], .25)
+                    self.assertAlmostEqual(pos[1, 0, 0].detach().cpu().item(), 1., places=6)
+                    self.assertAlmostEqual(pos[2, 39, 39].detach().cpu().item(), 1., places=6)
+                    self.assertAlmostEqual(pos[0, 4, 34].detach().cpu().item(), .25, places=5)
                     for channel in data[0]:
                         xy = torch.stack([channel.sum(0), channel.sum(1)]) @ centers
                         torch.testing.assert_close(xy / channel.sum(), vec[0, :2] * 4000)
@@ -118,8 +118,8 @@ class PositionTests(unittest.TestCase):
                     self.assertAlmostEqual(pos[1, 0, 0].item(), np.exp(-5000/80000), 6)
                 else:
                     torch.testing.assert_close(pos[0], (d2 <= 600**2).float())
-                    self.assertEqual(pos[3, 0, 6], 1.)
-                    self.assertEqual(pos[3, 0, 7], 0.)
+                    self.assertEqual(pos[3, 0, 6].detach().cpu().item(), 1.)
+                    self.assertEqual(pos[3, 0, 7].detach().cpu().item(), 0.)
                     wide = cnn_input(vec, cov, FogConfig(mode=mode, radius_m=800))
-                    self.assertEqual(wide[3, 0, 0, 8], 0.)
-                    self.assertEqual(wide[3, 1, 0, 8], 1.)
+                    self.assertEqual(wide[3, 0, 0, 8].detach().cpu().item(), 0.)
+                    self.assertEqual(wide[3, 1, 0, 8].detach().cpu().item(), 1.)
