@@ -142,3 +142,4 @@
 - 2026-12-22 22:44 UTC+8 · [Antigravity「小论文实验」会话补录（A01–A48）](dialogues/20261222-2244-Mac-Antigravity-xiaolunwen.md)。补录 2026-12-14 至 2026-12-22 Mac 端 Antigravity 48 轮完整脱敏科研讨论。
 - 2026-12-22 23:15 UTC+8 · [Mac Codex 双端协作与移动询问判定](dialogues/20261222-2315-Mac-Codex-Q10.md)。补录 22:17–23:15 的问答，区分两端的方案编号、边界反例和确认状态。
 - 2026-12-23 19:00 UTC+8 · [V2.2 三阶段收敛与 R4/R8 决定](dialogues/20261223-1856-Mac-Hermes-v22-converge.md)。Codex 与 Antigravity 三轮盲审-互审-收敛；研究者定 R1/R2/R3/R5/R6/R7，R4 位置通道三臂对照，R8 加入门禁。
+- 2026-12-24 23:49 UTC+8 · [V2.2-E01 先导前冻结判据（1A/2A/3A/4A）](dialogues/20261224-2345-Mac-Hermes-e01-freeze.md)。Codex+Antigravity 两轮独立/互审；Colab T4 工程验收结果；研究者批示 1A/2A/3A/4A，03 quick 待执行，04/05 未启动。
