@@ -1,0 +1,9 @@
+test_invalid (v23_fog.test_boundary.Boundary.test_invalid) ... ok
+test_mirror (v23_fog.test_boundary.Boundary.test_mirror) ... ok
+test_order_and_history (v23_fog.test_boundary.Boundary.test_order_and_history) ... ok
+test_restore (v23_fog.test_boundary.Boundary.test_restore) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

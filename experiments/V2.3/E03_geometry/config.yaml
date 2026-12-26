@@ -1,0 +1,7 @@
+{
+  "frames": 4,
+  "rank": 2,
+  "solver": "lstsq",
+  "assisted": true,
+  "training_steps": 0
+}

@@ -1,5 +1,20 @@
 # 无人机研究接续表 · 全部待审查
 
+最新接续 · 先读 E04_residual/report.md。E05 先比较无噪声单候选和多候选细化，定位镜像解与离散误差。随后比较仅在未采完时延续询问的服务代价，建立与原 D03 分离的无坐标策略环境，检查训练和评估均不输入旧坐标观测、真值目标、距离塑形和审计字段。辅助定位单列。按 GitHub D04 继续做噪声、定位与任务成功率对照，不能把本次定位成绩当作飞行结果。已结束的 V2.2 E06 和 V2.2.1 E05 不重跑或扩批。用户要求持续推进，完成小项后直接接下项，使用本机计算。
+
+
+[D04 直接拟合离线结果，存在尾部大误差](../../experiments/V2.3/E04_residual/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
+
+
+[E03 线性定位合成噪声下失败，接续 E04 直接拟合](../../experiments/V2.3/E03_geometry/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
+
+
+[E02 同图无干扰检查通过，接续 E03 辅助定位诊断](../../experiments/V2.3/E02_signal/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
+
+
+[D04 四项接口测试通过，下一项真实询问事件与重复观测](../../experiments/V2.3/E01_boundary/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
+
+
 [E05 两组完成，无选择性跳过，不扩批，接续 D04 无坐标隔离](../../experiments/V2.2.1/E05_pair/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
 
 

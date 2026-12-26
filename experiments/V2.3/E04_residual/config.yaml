@@ -1,0 +1,10 @@
+{
+  "frames": 4,
+  "pitch_m": [
+    20,
+    2
+  ],
+  "radius_m": 600,
+  "assisted": true,
+  "training_steps": 0
+}

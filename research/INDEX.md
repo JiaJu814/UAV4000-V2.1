@@ -1,5 +1,17 @@
 # 科研讨论逐轮目录
 
+[D04 直接拟合离线结果，存在尾部大误差](../experiments/V2.3/E04_residual/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
+
+
+[E03 线性定位合成噪声下失败，接续 E04 直接拟合](../experiments/V2.3/E03_geometry/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
+
+
+[E02 同图无干扰检查通过，接续 E03 辅助定位诊断](../experiments/V2.3/E02_signal/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
+
+
+[D04 四项接口测试通过，下一项真实询问事件与重复观测](../experiments/V2.3/E01_boundary/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
+
+
 [E05 两组完成，无选择性跳过，不扩批，接续 D04 无坐标隔离](../experiments/V2.2.1/E05_pair/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
 
 
