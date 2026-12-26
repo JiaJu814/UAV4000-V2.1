@@ -1,5 +1,9 @@
 # UAV4000-V2.1 · 无人机数据采集实验
 
+## 2026-12-26 · Windows 协作接入验收
+
+[Windows 接力验收](research/integration/windows/README.md) · [互评与勘误](research/integration/windows/cross_review.md) · [只读检查工具](tools/windows/windows_handoff.py)。独立答卷互评达到建议线，跨机消息往返仍待验证。本次未训练，未更新研究版本。
+
 ## 2026-12-24 · R8 旧回归修复（一行导入，未升级）
 
 Colab 旧版回归发现 `v21_final/training.py` 的 `status()` 使用 `os.getpid()` 但缺少 `import os`（`NameError`），在文件顶部补一行 `import os`；无算法、参数、路径或断点格式变化。Colab T4 重跑 `uav_runtime.test_runtime` 与 `v21_final.test_batched` 9/9 OK（exit 0）；Windows 尚未重跑。原 [云端准备](docs/V22_CLOUD_RUN.md) 见下。

@@ -1,5 +1,9 @@
 # 更新日志 (CHANGELOG)
 
+## 2026-12-26 · Windows 协作接入验收
+
+新增[Windows 接力验收文档](research/integration/windows/README.md)及只读检查工具，核对了九个本机入口和独立 GPU 计算。另一设备的实际消息回执尚缺。未发布设备配置，训练参数、物理模型、目录与断点格式未变。
+
 ## 2026-12-24 · R8 旧版回归
 
 - Colab 旧版回归 9 项中 2 项报错。因缺少 `os` 导入，`status()` 调用 `os.getpid()` 时触发 `NameError`，中断状态写入。在 `v21_final/training.py` 顶部补一行 `import os`，未改算法、逻辑或参数。Colab T4 重跑 `python -m unittest -v uav_runtime.test_runtime v21_final.test_batched`：9 项 OK（exit 0，41.1 s）。Windows 尚未重跑。

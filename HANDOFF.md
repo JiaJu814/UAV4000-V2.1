@@ -1,5 +1,9 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-26 · Windows 协作接入验收
+
+先看[脱敏验收记录](research/integration/windows/acceptance_report.md)。从项目根目录运行 python -B tools/windows/windows_handoff.py --remote 检查本机与远端。只读检查不启动队列。04 先导仍按冻结记录保持暂停，需补核轨迹。跨机验证待对端上线，禁止上传配对配置和密钥。
+
 ## 2026-12-24 · R8 旧回归修复（一行导入）
 
 Colab 发现 `v21_final/training.py` 缺少 `import os`（`status()` 的 `os.getpid()` 触发 NameError；旧 9 项中 2 项 ERROR），Codex 补一行 `import os`。Colab T4 重跑 `python -m unittest -v uav_runtime.test_runtime v21_final.test_batched` 9/9 OK（41.1 s，exit 0），无算法/参数/断点变化，Windows 未重跑。Antigravity 只读审核 PASS；此项不等于完整 R8 验收。另：Colab 已跑 `python -m v22_fog e01_recheck --gae --zip outputs/E01/run01/snapshots.zip` 完成 320 回合（16 成员；GAE 最大实现误差 v21 5.2e-8、v22 7.2e-16，均 <1e-6；截断差见日志），日志在本机执行端，未改仓库数据；`v21_final verify` 因未上传 428 MB 旧档案未在 Colab 完成，留待 Windows 或完整档案环境。
