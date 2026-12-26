@@ -1,0 +1,14 @@
+{
+  "old_queries": 1.0,
+  "new_queries": 4.0,
+  "old_busy": 0.5,
+  "new_busy": 2.0,
+  "old_rx": 24.5,
+  "new_rx": 23.0,
+  "old_done": 8.6,
+  "new_done": 8.18,
+  "repeated_active": 44.46,
+  "extra_energy_j": 0.0,
+  "distance_m": 400.0,
+  "fewer": 21
+}

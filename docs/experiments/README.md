@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[E07 服务代价验证完成，E08 接续隔离环境](../../experiments/V2.3/E07_refresh/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
+
+
 [E06 有噪定位没有稳定改善，接续 E07 停问代价](../../experiments/V2.3/E06_noise/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
 
 

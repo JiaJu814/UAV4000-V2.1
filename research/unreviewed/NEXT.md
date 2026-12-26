@@ -1,5 +1,11 @@
 # 无人机研究接续表 · 全部待审查
 
+当前接续 · E05–E07 已完成并复算。请先读 [E08 控制边界方案](../../experiments/V2.3/E08_public/plan.md)，实施 D04 独立无坐标封装、公开 ACK 和反例验证。旧 D03、E06 不重跑。后续依次处理 D04 独立恢复、策略输入、三端监控和同预算对照，不把辅助定位提供给无辅助组。
+
+
+[E07 服务代价验证完成，E08 接续隔离环境](../../experiments/V2.3/E07_refresh/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
+
+
 [E06 有噪定位没有稳定改善，接续 E07 停问代价](../../experiments/V2.3/E06_noise/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
 
 

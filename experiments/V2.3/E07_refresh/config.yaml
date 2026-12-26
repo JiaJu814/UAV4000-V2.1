@@ -1,0 +1,14 @@
+{
+  "maps": [
+    21000,
+    21049
+  ],
+  "original_steps": 120,
+  "stress_steps": 10,
+  "stress_xy": [
+    100,
+    100
+  ],
+  "light_s": 0.3,
+  "training_steps": 0
+}
