@@ -1,0 +1,2 @@
+﻿arm,seed,step,assistance,n,planned,split,wins,full_n,state,actor_sha,failures,session_ms_step,success,full,collection,discovery,coverage,service,H,blocked_steps,longest_H,walls,wall_rate,outside,early_NE,tail_near,tail_still,loop
+DE,42,40000,model_lookahead,50,50,dev,0,0,paused,d60bd6ab21c5eb8db9854a2e7e91cf4160674ccebb8040350456d4b6cad24e7f,"{""not_found_all"": 50}",2.050874880153404,0.0,0.0,0.39299999999999996,0.395,0.375582625,0.3869733786209275,0.96,207.84,207.84,214.48,0.3574666666666667,0.35580000000000006,1.0,1.0,0.96,0.0

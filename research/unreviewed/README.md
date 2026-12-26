@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[E06 先导与不扩批决定](../../experiments/V2.2/E06_sensing/report.md) · [E07 冻结动作诊断](../../experiments/V2.2/E07_response/report.md) · [后续接力表](NEXT.md)
+
+
 本对话按轮次脱敏整理，以下是摘要，不是逐字引文。起点 main e5ab724。所有结果均待人工审查。参见 [连续日志](JOURNAL.md)、[实验索引](../../docs/experiments/README.md)。原始对话未随仓库上传。
 
 |轮次|研究者意图|处理、结果与待讨论项|

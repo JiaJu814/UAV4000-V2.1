@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+本分支 E06 先导终止，A、DE 绕圈暂停，DE0 完成但 0/50。不扩批、不独测。已完成 E07 只读敏感性诊断。优先看 [下一步](unreviewed/NEXT.md) 与 E07 报告末节，以下旧主线状态仅供追溯。
+
+
 [Windows 未审查分支 · 本次会话从首轮起的决定与证据](unreviewed/README.md) · 以[日志](unreviewed/JOURNAL.md)为准，不代表主线状态。
 
 

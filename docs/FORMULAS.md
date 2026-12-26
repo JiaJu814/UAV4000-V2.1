@@ -1,5 +1,8 @@
 # UAV4000 数学模型与推导
 
+E07 冻结诊断沿用指令速度 v(a)=20a/max(1,‖a‖₂) m/s。报告 mean ‖v(替换)−v(原)‖₂ 与 mean (‖v(替换)‖₂−‖v(原)‖₂)。相反方向等速 1 m/s 分别为 2 和 0。见 v22_fog/e07_response.py，仅同帧敏感性，不改变训练。
+
+
 [项目入口](../README.md) · [实验档案](experiments/README.md) · [运行交接](../HANDOFF.md)
 
 **基准代码 [9a3c22d](https://github.com/JiaJu814/uav_dqn/tree/9a3c22d)，V2.1 尚无目标机验证结果。** 下列 F 编号供报告长期引用。历史、已实现、待验证方案和远期假设分开记录。公式表达仿真假设，不能视作 DJI 实测。

@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[E06 先导 1 完成 2 暂停](../../experiments/V2.2/E06_sensing/report.md) · [E07 零训练诊断](../../experiments/V2.2/E07_response/report.md) · 待审查
+
+
 [E06 三组先导](../../experiments/V2.2/E06_sensing/plan.md) · 只开放种子 42。无辅助 A、DE0 与预测辅助 DE 分表，工程演练独立归档。
 
 
