@@ -1,0 +1,60 @@
+{
+  "states": {
+    "A": {
+      "state": "paused",
+      "steps": 66496,
+      "updates": 3300,
+      "duration": 64.8,
+      "counts": {
+        "no_rx": 238,
+        "circling": 49
+      },
+      "pause": [
+        {
+          "steps": 66496,
+          "kind": "circling",
+          "persistent_lanes": [
+            10,
+            11
+          ],
+          "map_seed": 108265
+        }
+      ],
+      "hash": "03c4c7596cfe7918ab574273550eb27b290459431112ffa31532e1aee915fe55"
+    },
+    "DE0": {
+      "state": "not_started"
+    },
+    "DE": {
+      "state": "not_started"
+    }
+  },
+  "actor_init": [
+    "cbd052ffb2fd9c8505e2382d136394d8c01addf90567921b92b6b3676feb5d17"
+  ],
+  "results": [
+    {
+      "arm": "A",
+      "seed": 42,
+      "step": 40000,
+      "assistance": "none",
+      "n": 50,
+      "success": 0.0,
+      "full": 0.0,
+      "collection": 0.38300000000000006,
+      "discovery": 0.384,
+      "coverage": 0.3756370000000001,
+      "service": 0.38221171307421165,
+      "H": 0.98,
+      "blocked_steps": 211.16,
+      "longest_H": 211.16,
+      "walls": 238.52,
+      "wall_rate": 0.39753333333333335,
+      "outside": 0.3956666666666666,
+      "early_NE": 1.0,
+      "tail_near": 1.0,
+      "tail_still": 0.9978333333333333,
+      "loop": 0.0
+    }
+  ]
+}

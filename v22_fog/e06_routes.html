@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><title>E06 · 开发集轨迹</title>
+<style>body{background:#edf2f6;color:#15314b;font:16px system-ui;max-width:1120px;margin:3% auto;padding:12px}small{color:#47687c}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(278px,1fr));gap:14px}article,header{padding:18px;background:white;border-radius:14px;margin-bottom:14px;box-shadow:0 3px 10px #17293e0a}canvas{width:100%}select,button{padding:8px;border-radius:6px;background:#f6fafc;color:inherit;border:1px solid #bdd0de;font:inherit}b{font-size:22px}input{width:55%}table{width:100%;text-align:right;line-height:2}td:first-child,th:first-child{text-align:left}h1{font-size:26px}p{line-height:1.65}a{color:#176b77}</style>
+<small>UAV4000　 /　 V2.2 · E06　 /　 SEED 42　 /　 待审查</small>
+<h1>从起点到边界，查看无人机的真实轨迹</h1>
+<header>开发图 <select id="map"></select>　训练步 <select id="step"><option>40000</option><option>80000</option><option>160000</option></select>　<button id="prev">上一张</button> <button id="next">下一张</button>
+<p>回合步 <input type="range" min="0" max="600" value="600" id="at"> <output id="num"></output></p>
+<small>每幅 4 km × 4 km，北向上。浅色带距边界 250 m。空心点为起点，实心点为所选位置。数字按完整回合统计，轨迹坐标显示精度 0.1 m。</small></header>
+<section id="charts"></section><header id="data"></header>
+<small>仅开发集。H 表示至少一次命中 40 步贴边无进展窗口。暂停后的检查点留空。单种子无收敛或泛化结论。</small>
+<script>
+const all=PAYLOAD, $=id=>document.getElementById(id),m=$('map'),s=$('step'),t=$('at');
+for(let i=23000;i<23050;i++)m.add(new Option(i,i));
+function draw(){
+$('num').value=t.value+' / 600';$('charts').innerHTML='';$('data').innerHTML='';
+for(const [key,name,color] of [['A','A','#234a78'],['DE0','D+E₀','#087967'],['DE','D+E','#ad4a20']]){
+let aux=key==='DE'?'有辅助规划':'无辅助规划',el=document.createElement('article');$('charts').append(el);
+el.innerHTML='<small>'+aux+'</small><h2 style="color:'+color+'">'+name+'</h2>';
+let g=all[key+s.value];
+if(!g){el.innerHTML+='缺测 · NA';continue}
+let [p,c,h,w]=g.maps[m.value];el.innerHTML+='<canvas width="600" height="600"></canvas><p>采完 <b>'+c+'</b> / 20　触边 '+w+' 步<br>贴边无进展 '+(h?'是':'否')+'</p>';
+let ctx=el.querySelector('canvas').getContext('2d');ctx.fillStyle='#dce6ec';ctx.fillRect(0,0,600,600);ctx.fillStyle='#f4f8fa';ctx.fillRect(37.5,37.5,525,525);
+ctx.strokeStyle=color;ctx.lineWidth=4;ctx.beginPath();let end=Math.min(+t.value,p.length-1);
+for(let i=0;i<=end;i++)ctx.lineTo(3+p[i][0]*.1485,597-p[i][1]*.1485);ctx.stroke();
+for(let i of [0,end]){ctx.beginPath();ctx.arc(3+p[i][0]*.1485,597-p[i][1]*.1485,9,0,7);ctx.fillStyle=i?color:'white';ctx.fill();ctx.stroke()}
+let a=g.stats,pc=x=>(x*100).toFixed(1)+'%';
+$('data').innerHTML+='<p>'+aux+'　<strong>'+name+' · 50 图</strong>　成功 '+a.wins+'　全采 '+a.full_n+'　采集 '+pc(a.collection)+'　覆盖 '+pc(a.coverage)+'　H '+pc(a.H)+'　末段静止 '+pc(a.tail_still)+'</p>'
+}
+if(!$('data').innerHTML)$('data').innerText='该步数没有有效评估。'
+}
+for(let e of [m,s,t])e.oninput=draw;
+$('prev').onclick=()=>{m.selectedIndex=(m.selectedIndex+49)%50;draw()};$('next').onclick=()=>{m.selectedIndex=(m.selectedIndex+1)%50;draw()};draw()
+</script></html>

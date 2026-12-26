@@ -30,6 +30,8 @@ def measure(row):
     bad=np.zeros(len(a),bool)
     for i in indices:
         bad[i-40:i]=True
+    edges=np.flatnonzero(np.diff(np.r_[False,bad,False].astype(int)))
+    longest=max(edges[1::2]-edges[::2],default=0)
     exit_step=0
     if len(indices):
         for k in range(indices[0]+10,len(a)+1):
@@ -48,10 +50,11 @@ def measure(row):
             break
     return dict(success=int(row['success']),full=int(row['full']),collection=row['collected_nodes']/20,
                 discovery=row['discovery'],coverage=row['coverage'],H=int(bool(len(indices))),
-                first_H=int(indices[0]) if len(indices) else 'NA',blocked_steps=int(bad.sum()),
+                first_H=int(indices[0]) if len(indices) else 'NA',blocked_steps=int(bad.sum()),longest_H=int(longest),
                 exit_step=exit_step or 'NA',reentry=int(near[exit_step:exit_step+60].any()) if usable else 'NA',
                 new60=sum(i[5] for i in a[exit_step:exit_step+60]) if usable else 'NA',
                 rx60=sum(i[6] for i in a[exit_step:exit_step+60]) if usable else 'NA',
+                end_x=p[-1,0],end_y=p[-1,1],service=row['service_fraction'],rx_s=row['rx_s'],
                 loop=int(loops),walls=row['walls'],wall_rate=row['walls']/len(a),outside=outside.mean(),
                 early_NE=(v[:120]>0).all(1).mean(),tail_near=near[-120:].mean(),
                 tail_still=(np.linalg.norm(np.diff(p,axis=0),axis=1)[-120:]<1e-6).mean(),
@@ -86,6 +89,11 @@ def assess(out):
                          duration=s['session_s'],counts=Counter(a['kind'] for a in alarms),
                          pause=[{k:a.get(k) for k in ('steps','kind','persistent_lanes','map_seed')} for a in alarms if a['pause']],
                          hash=hashlib.sha256((folder/'resume.pt').read_bytes()).hexdigest())
+        telemetry=[json.loads(z) for z in (root/'logs'/key/'metrics.jsonl').read_bytes().splitlines()]
+        stats=states[arm]
+        stats['steps_per_s']=s['steps']/s['session_s']
+        for field in ('cpu_pct','ram_pct','gpu0_used_mib'):
+            stats['peak_'+field]=max((t[field] for t in telemetry if t.get(field)!=None),default=None)
         for rec in checkpoint['validation']:
             step=rec['steps']
             actor=read_file(folder/f'{step}.pt',job.identity(),'actor')
@@ -97,14 +105,16 @@ def assess(out):
             assert len(block)==50 and [m['map_seed'] for m in block]==list(range(23000,23050))
             groups[arm,step]=block
             raw.extend(block)
-            keys='success full collection discovery coverage H walls outside early_NE tail_near tail_still loop'.split()
-            seeds.append(dict(arm=arm,seed=42,step=step,assistance=job.cfg.world.assistance,n=50,
+            keys='success full collection discovery coverage service H blocked_steps longest_H walls wall_rate outside early_NE tail_near tail_still loop'.split()
+            seeds.append(dict(arm=arm,seed=42,step=step,assistance=job.cfg.world.assistance,n=50,planned=50,split="dev",wins=rec["metrics"]["wins"],full_n=rec["metrics"]["full_count"],
+                              state=s["state"],actor_sha=rec["actor_sha256"],failures=json.dumps(rec["metrics"]["failures"]),
+                              session_ms_step=1000/stats["steps_per_s"],
                               **{k:float(np.mean([r[k] for r in block])) for k in keys}))
     assert len(initial)<=1
     for i,j in [('DE0','A'),('DE','DE0'),('DE','A')]:
         for step in (40000,80000,160000):
             a,b=groups.get((i,step)),groups.get((j,step))
-            row=dict(candidate=i,reference=j,step=step,n=0,win='NA',tie='NA',loss='NA',
+            row=dict(candidate=i,reference=j,step=step,candidate_aux=i=="DE",reference_aux=False,n=0,win='NA',tie='NA',loss='NA',
                      dW_pp='NA',dF_pp='NA',dC_pp='NA',dH_pp='NA')
             if a and b:
                 assert all(x[k]==y[k] for x,y in zip(a,b) for k in ['map_seed','coordinates','demands','combined'])
@@ -116,6 +126,15 @@ def assess(out):
     for tag in ('none','model_lookahead'):
         write_table(out/(tag+'.csv'),[x for x in seeds if x['assistance']==tag])
         write_table(out/(tag+'_maps.csv'),[x for x in raw if x['assistance']==tag])
+    cost=out/'replay_cost.csv'
+    if cost.exists():
+        with cost.open(encoding='utf-8-sig') as f:
+            times={r['arm']:float(r['total_us_step']) for r in csv.DictReader(f)}
+        for row in pairs:
+            row['extra_us_step']=row['time_ratio']='NA'
+            if row['n'] and row['step']==40000:
+                x,y=times[row['candidate']],times[row['reference']]
+                row.update(extra_us_step=x-y,time_ratio=x/y)
     write_table(out/'paired.csv',pairs)
     (out/'pilot.json').write_text(json.dumps(dict(states=states,actor_init=list(initial),results=seeds),
                                indent=2,ensure_ascii=False),encoding='utf8')
