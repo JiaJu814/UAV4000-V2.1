@@ -1,0 +1,21 @@
+{
+  "mode": "fixed_path_engineering",
+  "diagnostics": [
+    21000,
+    21001,
+    21002,
+    21003,
+    21004
+  ],
+  "steps_each": 120,
+  "control": [
+    "original",
+    "always",
+    "skip_after_launch"
+  ],
+  "initial_required": true,
+  "interval_m": 100,
+  "window_s": 0.5,
+  "training_steps": 0,
+  "source": "v221_fog/test_opportunity.py"
+}

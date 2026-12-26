@@ -1,0 +1,10 @@
+test_busy_receiver (v221_fog.test_opportunity.OpportunityTest.test_busy_receiver) ... ok
+test_carry (v221_fog.test_opportunity.OpportunityTest.test_carry) ... ok
+test_control (v221_fog.test_opportunity.OpportunityTest.test_control) ... ok
+test_fixed_paths (v221_fog.test_opportunity.OpportunityTest.test_fixed_paths) ... ok
+test_midstep (v221_fog.test_opportunity.OpportunityTest.test_midstep) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.544s
+
+OK
