@@ -1,0 +1,43 @@
+{
+  "evaluation": [
+    {
+      "seed": 23000,
+      "always": 25,
+      "skip": 25,
+      "learned_skips": 25,
+      "always_s": 13.0,
+      "learned_s": 0.5,
+      "paths_equal": true
+    },
+    {
+      "seed": 23001,
+      "always": 25,
+      "skip": 25,
+      "learned_skips": 25,
+      "always_s": 13.0,
+      "learned_s": 0.5,
+      "paths_equal": true
+    }
+  ],
+  "process": {
+    "source": "resume.pt",
+    "restored_at": 2096,
+    "steps": 4016,
+    "updates": 200,
+    "losses": [
+      3.490425072312355,
+      1.0568850162625312
+    ],
+    "compared": [
+      "motion",
+      "steps",
+      "learner",
+      "flights",
+      "validation",
+      "episodes",
+      "rng",
+      "status"
+    ],
+    "equal_except_log_name": true
+  }
+}

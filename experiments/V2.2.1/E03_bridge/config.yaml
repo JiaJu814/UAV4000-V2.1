@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "device": "cuda",
+  "lanes": 16,
+  "steps": 4016,
+  "split": 2096,
+  "version": "D03/runner/1",
+  "evaluation": [
+    23000,
+    23001
+  ],
+  "bias": -2,
+  "validation_device": "cpu",
+  "assistance": "none"
+}

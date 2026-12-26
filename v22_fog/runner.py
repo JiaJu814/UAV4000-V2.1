@@ -57,6 +57,18 @@ class Job:
             return ()
         return (self.budget,) if self.quick else self.cfg.network.checkpoints
 
+    def components(self):
+        flights = FlightBatch(self.cfg, self.seed, self.lanes)
+        learner = (PPO if self.algo == "PPO" else SAC)(self.cfg, self.seed, self.device, self.lanes)
+        return flights, learner
+
+    def evaluate(self, learner, flights, steps):
+        return _validation(self, learner, flights, steps)
+
+    @property
+    def save_motion(self):
+        return self.cfg.world.obs_dim == 99
+
     def identity(self):
         config = self.cfg.to_json()
         identity = dict(task="fog_world", algo=self.algo, config=config,
@@ -126,8 +138,7 @@ def run_job(job, folder, *, resume=False, until=None, stop_requested=None, obser
     np.random.seed(job.seed)
     if job.device == "cuda":
         torch.cuda.reset_peak_memory_stats()
-    flights = FlightBatch(job.cfg, job.seed, job.lanes)
-    learner = (PPO if job.algo == "PPO" else SAC)(job.cfg, job.seed, job.device, job.lanes)
+    flights, learner = job.components()
     steps, history, rows = 0, [], []
     source = parent = None
     if resume:
@@ -191,7 +202,7 @@ def run_job(job, folder, *, resume=False, until=None, stop_requested=None, obser
             if evaluation_due(job, steps):
                 if observer is not None:
                     observer.phase("validation")
-                record = _validation(job, learner, flights, steps)
+                record = job.evaluate(learner, flights, steps)
                 history.append(record)
                 emit("validation", record=record)
                 packet = _actor_packet(learner, flights, steps, record["metrics"])
@@ -208,7 +219,7 @@ def run_job(job, folder, *, resume=False, until=None, stop_requested=None, obser
             if stop or steps % 10000 == 0:
                 status = "finished" if steps == job.budget else ("paused" if stop else "running")
                 checkpoint.save(folder, identity, dict(
-                    **({"motion":observer.rules.snapshot()} if observer and job.cfg.world.obs_dim==99 else {}),
+                    **({"motion":observer.rules.snapshot()} if observer and job.save_motion else {}),
                     steps=steps, learner=learner.snapshot(), flights=flights.snapshot(),
                     validation=history, episodes=rows, rng=checkpoint.rng_state(),
                     status=status, log=log.name))

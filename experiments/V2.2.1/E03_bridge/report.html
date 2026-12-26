@@ -1,0 +1,50 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>D03 · 跨进程复核</title><style>body{max-width:820px;margin:6% auto;background:#edf3f6;color:#16354a;font:17px system-ui;padding:12px}article{padding:25px;background:white;border-radius:15px;margin:18px 0}b{font-size:25px;color:#006d69}p{line-height:1.7}button,select{padding:8px;font:inherit}div{border-radius:4px;background:#d9e4ec;margin:8px 0 16px}i{display:block;background:#177d77;height:14px;border-radius:4px}</style>
+<small>UAV4000 · V2.2.1 / E03　未审查　无辅助</small><h1>跨进程恢复与询问选择</h1>
+<article id="recovery"></article><select id="map"><option>23000</option><option>23001</option></select>　<button id="save">导出证据</button>
+<article id="result"></article><small>固定速度网络，负偏置用于检查开关是否生效。两图仅作接口验证，未用于模型选择。</small>
+<script>const d={
+  "evaluation": [
+    {
+      "seed": 23000,
+      "always": 25,
+      "skip": 25,
+      "learned_skips": 25,
+      "always_s": 13.0,
+      "learned_s": 0.5,
+      "paths_equal": true
+    },
+    {
+      "seed": 23001,
+      "always": 25,
+      "skip": 25,
+      "learned_skips": 25,
+      "always_s": 13.0,
+      "learned_s": 0.5,
+      "paths_equal": true
+    }
+  ],
+  "process": {
+    "source": "resume.pt",
+    "restored_at": 2096,
+    "steps": 4016,
+    "updates": 200,
+    "losses": [
+      3.490425072312355,
+      1.0568850162625312
+    ],
+    "compared": [
+      "motion",
+      "steps",
+      "learner",
+      "flights",
+      "validation",
+      "episodes",
+      "rng",
+      "status"
+    ],
+    "equal_except_log_name": true
+  }
+},$=id=>document.getElementById(id),p=d.process;
+$('recovery').innerHTML='<b>'+p.restored_at+' → '+p.steps+' 步</b><p>恢复来源 '+p.source+'　更新 '+p.updates+' 次<br>两批损失 '+p.losses.map(x=>x.toFixed(6)).join(' / ')+'<br>排除日志名后状态'+(p.equal_except_log_name?'一致':'异常')+'</p>';
+function show(){let r=d.evaluation[$('map').selectedIndex];$('result').innerHTML='<b>地图 '+r.seed+'</b><p>首次询问固定开启，之后跳过 '+r.learned_skips+' 次。两对轨迹'+(r.paths_equal?'均匹配':'不匹配')+'。</p>'+[['必问',r.always_s],['负偏置',r.learned_s]].map(([k,v])=>k+'占用 '+v+' 秒<div><i style="width:'+v/r.always_s*100+'%"></i></div>').join('')}
+$('map').onchange=show;$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)]));a.download='check.json';a.click()};show()</script></html>

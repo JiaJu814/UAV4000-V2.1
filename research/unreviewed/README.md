@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[E03 运行器跨进程与选择验证通过。下一步 E04 真实监控和安全恢复演练](../../experiments/V2.2.1/E03_bridge/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
+
+
 [E02 断点与选择通过设备内一致性检查，下一项接入验证和运行器](../../experiments/V2.2.1/E02_policy/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
 
 
