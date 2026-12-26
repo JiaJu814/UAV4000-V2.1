@@ -34,7 +34,7 @@ def snapshot_env(env):
     poll["q_start"] = None if env.poll.q_start is None else env.poll.q_start.tolist()
     if math.isinf(poll["next_trigger_m"]):
         poll["next_trigger_m"] = None
-    return dict(seed=env.map_seed, poll=poll, fields={k: getattr(env, k) for k in _FIELDS},
+    return dict(seed=env.map_seed, poll=poll, blocked=env.blocked.copy(), fields={k: getattr(env, k) for k in _FIELDS},
                 cov400=np.packbits(env.cov400), stats=vars(env.stats).copy())
 
 
@@ -43,6 +43,8 @@ def restore_env(env, state):
     env.reset(seed=state["seed"])
     for key in _FIELDS:
         setattr(env, key, state["fields"][key])
+    if env.sense:
+        env.blocked = np.array(state["blocked"], dtype=float)
     poll = state["poll"].copy()
     if poll["q_start"] is not None:
         poll["q_start"] = np.asarray(poll["q_start"], dtype=float)

@@ -35,6 +35,8 @@ class FogEnv:
             raise PermissionError("sealed test maps require independent evaluation")
         seed_range(split)  # validate before the first reset
         self.config = config
+        self.obs_dim = config.world.obs_dim
+        self.sense = getattr(config, "observation", None)
         self.spec = get_spec(config.drone)
         self.split = split
         self.registry = registry if registry is not None else MapRegistry()
@@ -59,6 +61,7 @@ class FogEnv:
         self.cov400 = np.zeros((WORLD.fine, WORLD.fine), dtype=bool)
         self.cov40 = np.zeros((WORLD.grid, WORLD.grid), dtype=np.uint8)
         self.covered_cells = 0
+        self.blocked = np.zeros(2)
         self.steps = 0
         self.rx_s = self.query_s = self.hover_s = 0.
         self.ep_cov_r = self.ep_nf_r = 0.
@@ -84,6 +87,10 @@ class FogEnv:
     def _frame(self, nodes):
         vec = encode(self.config, self.pos, self.vel, self.remaining, self.spec,
                      self.steps, nodes, self.poll)
+        if self.sense:
+            from .sense import extend
+            vec = extend(self.sense, vec, self.pos, self.vel, self.blocked, self.cov40,
+                         self.poll, self.config.horizon-self.steps, nodes.found == WORLD.n)
         return Frame(vec, self.cov40.copy())
 
     def _info(self, nodes):
@@ -182,6 +189,9 @@ class FogEnv:
         speeds = lengths / durations
         flight = flight_cost(self.spec, speeds, durations)
         rx, query, answered, cells, found = self._link(times, path, lengths)
+        if self.sense in ("DE0", "DE"):
+            from .sense import blocked
+            self.blocked = blocked(self.pos, self.vel, action, path[-1]) if wall else np.zeros(2)
         self.pos = path[-1].copy()
         self.vel = velocity
         self.steps += 1

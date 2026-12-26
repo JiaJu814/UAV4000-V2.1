@@ -86,8 +86,8 @@ def encode(cfg, pos, vel, remaining, spec, steps, nodes, poll):
 
 def mlp_input(vec):
     """Call once at forward time on raw torch frames. Never scale replay in place."""
-    if vec.shape[-1] != OBS_DIM:
-        raise ValueError("expected raw 85-column vector")
+    if vec.shape[-1] not in (OBS_DIM, 99):
+        raise ValueError("expected 85 or 99 columns")
     out = vec.clone()
     out[..., 4:64] *= 1. / math.sqrt(WORLD.n)
     return out

@@ -27,6 +27,8 @@ def _evaluate(actor, envs, frames, hashes, intervention, *, trace=False):
     variance = np.zeros(2)
     active_frames = 0
     paths = [[e.pos.tolist()] for e in envs] if trace else None
+    audit = trace and envs[0].obs_dim == 99
+    decisions = [[] for _ in envs] if audit else None
     while any(row is None for row in rows):
         vec, cov = stack_frames(frames)
         action = actor(vec, cov, intervention)
@@ -44,11 +46,18 @@ def _evaluate(actor, envs, frames, hashes, intervention, *, trace=False):
             if intervention != "normal":
                 delta[i] += change[i]
             frames[i], _, term, trunc, info = env.step(action[i].numpy())
+            if audit:
+                decisions[i].append([*action[i].tolist(),int(info["hit_wall"]),
+                                     info["phase_start"],info["new_cells"],info["new_found"],
+                                     info["dt_rx_s"],int(info["query_completed"]),
+                                     *vec[i,85:].tolist()])
             if trace:
                 paths[i].append(env.pos.tolist())
             if term or trunc:
                 rows[i] = dict(env.stats.finish(info), map_hashes=hashes[env.map_seed]._asdict(),
                                action_delta=float(delta[i] / env.steps))
+                if audit:
+                    rows[i]["decisions"] = decisions[i]
                 if trace:
                     rows[i].update(path_m=paths[i], radius_m=env.config.radius_m,
                                    horizon=env.config.horizon)

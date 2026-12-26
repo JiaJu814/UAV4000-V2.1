@@ -73,7 +73,7 @@ def record(job):
     return dict(status="waiting", steps=0, budget=job.budget, attempt=0, algo=job.algo,
                 mode=job.cfg.mode, drone=job.cfg.drone, radius_m=job.cfg.radius_m,
                 horizon=job.cfg.horizon,
-                seed=job.seed, device=job.device, lanes=job.lanes, assistance="none",
+                seed=job.seed, device=job.device, lanes=job.lanes, assistance=job.cfg.world.assistance,
                 replay="cpu" if job.algo == "SAC" else "NA · PPO", loss=None, reward=None,
                 win=None, full=None, validation_step=None, checkpoint=None)
 
@@ -215,6 +215,11 @@ class Observer:
                          reward_step=row["steps"])
             elif key == "validation":
                 self.display([row["record"]])
+                if self.state.get("experiment","").startswith("V2.2-E06-"):
+                    if self.rules.best is not None and self.rules.best-j["win"] >= .16-1e-12:
+                        self.rules.warn("e06_regression",j["win"],True)
+                    if j["full"]>=.5 and j["full"]-j["win"]>=.30-1e-12:
+                        self.rules.warn("e06_return_gap",j["full"]-j["win"],True)
                 self.rules.validation(j["win"])
                 j["validation_time"] = timestamp()
             elif key == "checkpoint":
@@ -253,6 +258,10 @@ class Observer:
             monitor.append(self.logs / "console.jsonl", line)
 
     def stopping(self):
+        if (self.state.get("experiment","").startswith("V2.2-E06-")
+                and self.state["experiment"].endswith("_split")
+                and self.job["attempt"] == 1 and self.job["steps"] >= 8000):
+            return True
         return (self.rules.pause or self.error is not None
                 or monitor.read(self.root / "stop.json") == self.state["session"])
 

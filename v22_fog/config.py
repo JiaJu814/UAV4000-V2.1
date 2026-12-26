@@ -131,6 +131,9 @@ class FogConfig:
     def from_json(cls, text):
         """Require a complete snapshot, including unchanged fixed fields."""
         data = json.loads(text)
+        if cls is FogConfig and isinstance(data, dict) and "observation" in data:
+            from .sense import SenseConfig
+            return SenseConfig.from_json(text)
         if cls is FogConfig and isinstance(data, dict) and "arm" in data:
             return PilotConfig.from_json(text)
         if not isinstance(data, dict) or set(data) != {f.name for f in fields(cls)}:

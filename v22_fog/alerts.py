@@ -68,6 +68,17 @@ class Alerts:
             self.warn("dev_drop_pp", 100 * (self.best - win))
         self.best = max(win, self.best or 0.)
 
+    def snapshot(self):
+        return dict(lanes=[(i,w.rx_s,list(w.path),w.hits) for i,w in self.lanes.items()],
+                    previous=sorted(self.previous_episode), losses=list(self.losses), best=self.best)
+
+    def restore(self, state):
+        self.lanes = {i:MotionWindow(rx,deque(path,maxlen=WINDOW+1),hits)
+                      for i,rx,path,hits in state["lanes"]}
+        self.previous_episode = set(state["previous"])
+        self.losses = deque(state["losses"],maxlen=20)
+        self.best = state["best"]
+
     def motion(self, i, env, global_steps, warmup=0):
         # FlightBatch resets a terminated lane before the observer sees it.
         lane = self.lanes.get(i)

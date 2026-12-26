@@ -33,6 +33,8 @@ class Job:
     quick: bool = False
 
     def __post_init__(self):
+        if self.cfg.world.obs_dim == 99 and self.algo != "PPO":
+            raise ValueError("E06 only supports PPO")
         if self.quick and (self.smoke or self.diagnostics):
             raise ValueError("quick runs one normal dev evaluation only")
         if self.algo not in ("PPO", "SAC") or self.device not in ("cuda", "cpu"):
@@ -60,7 +62,7 @@ class Job:
         identity = dict(task="fog_world", algo=self.algo, config=config,
                         config_sha256=sha256(config.encode()).hexdigest(),
                         seed=self.seed, device=self.device, lanes=self.lanes, budget=self.budget,
-                        diagnostics=self.diagnostics, smoke=self.smoke, assistance="none")
+                        diagnostics=self.diagnostics, smoke=self.smoke, assistance=self.cfg.world.assistance)
         if self.quick:  # Preserve the existing formal and benchmark identities.
             identity["quick"] = True
         return identity
@@ -92,7 +94,7 @@ def _actor_packet(learner, flights, steps, metrics):
 def _validation(job, learner, flights, steps):
     actor = learner.actor
     result = validate(actor, seed_range("dev"), registry=flights.registry,
-                      trace=job.quick or job.diagnostics)
+                      trace=job.quick or job.diagnostics or job.cfg.world.obs_dim==99)
     result["steps"] = steps
     if job.diagnostics:
         for key in ("zero", "shuffle"):
@@ -140,6 +142,8 @@ def run_job(job, folder, *, resume=False, until=None, stop_requested=None, obser
         parent = state["log"]
         flights.restore(state["flights"])
         learner.restore(state["learner"], steps)
+        if observer and "motion" in state:
+            observer.rules.restore(state["motion"])
         checkpoint.restore_rng(state["rng"])
         del state
         if history:
@@ -169,6 +173,10 @@ def run_job(job, folder, *, resume=False, until=None, stop_requested=None, obser
         while steps < limit:
             loss, finished = flights.tick(learner, steps)
             steps += job.lanes
+            if job.quick and job.cfg.world.obs_dim==99 and steps==8016:
+                probe = [sha256(t.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+                         for t in (*learner.pending[0],*flights.frame)]
+                (folder/'tick8016.json').write_text(json.dumps(probe),encoding='utf8')
             if observer is not None:
                 observer.tick(steps, flights.envs)
             if learner.updates != expected_updates(steps, job.algo, learner.cfg):
@@ -200,6 +208,7 @@ def run_job(job, folder, *, resume=False, until=None, stop_requested=None, obser
             if stop or steps % 10000 == 0:
                 status = "finished" if steps == job.budget else ("paused" if stop else "running")
                 checkpoint.save(folder, identity, dict(
+                    **({"motion":observer.rules.snapshot()} if observer and job.cfg.world.obs_dim==99 else {}),
                     steps=steps, learner=learner.snapshot(), flights=flights.snapshot(),
                     validation=history, episodes=rows, rng=checkpoint.rng_state(),
                     status=status, log=log.name))

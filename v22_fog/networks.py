@@ -20,7 +20,7 @@ def weight_hash(module):
 
 
 def channel_input(vec, cov, cfg, intervention="normal"):
-    image = cnn_input(vec, cov, cfg)
+    image = cnn_input(vec[..., :85], cov, cfg)
     if intervention == "zero":
         image[:, 1].zero_()
     elif intervention == "shuffle":
@@ -43,13 +43,17 @@ class Encoder(nn.Module):
             nn.Conv2d(16, 16, 3, 2, 1), nn.ReLU(),
             nn.Flatten(), nn.Linear(400, 64), nn.ReLU())
         self.mlp = nn.Sequential(nn.Linear(85, 128), nn.ReLU())
+        if cfg.world.obs_dim == 99:
+            layer = self.mlp[0]
+            layer.weight = nn.Parameter(F.pad(layer.weight.detach(), (0,14)))
+            layer.in_features = 99
         self.fusion = nn.Sequential(nn.Linear(194 if with_action else 192, 256), nn.ReLU())
 
     def forward(self, vec, cov, action=None, intervention="normal"):
         shape = vec.shape[:-1]
-        if vec.shape[-1] != 85 or cov.shape != (*shape, 40, 40):
+        if vec.shape[-1] != self.cfg.world.obs_dim or cov.shape != (*shape, 40, 40):
             raise ValueError("mismatched vector and coverage axes")
-        flat = vec.reshape(-1, 85)
+        flat = vec.reshape(-1, self.cfg.world.obs_dim)
         image = channel_input(flat, cov.reshape(-1, 40, 40), self.cfg, intervention)
         features = [self.mlp(mlp_input(flat)), self.cnn(image)]
         if self.with_action:
@@ -67,7 +71,7 @@ class Encoder(nn.Module):
 
     @torch.no_grad()
     def activation_variance(self, vec, cov):
-        image = cnn_input(vec, cov, self.cfg)
+        image = cnn_input(vec[..., :85], cov, self.cfg)
         layer = self.cnn[0]
         return [F.conv2d(image[:, i:i+1], layer.weight[:, i:i+1],
                          stride=2, padding=1).var(unbiased=False).item() for i in (0, 1)]
