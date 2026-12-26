@@ -51,7 +51,10 @@ def csv_bytes(rows, keys):
 def evidence(root):
     status = monitor.read(root / "logs/status.json", {})
     quick = status.get("experiment") == "V22-quick" or root.name == "quick"
-    if status.get("experiment","").startswith("V2.2-E06-"):
+    if status.get("experiment")=="V2.2.1-E04":
+        from v221_fog.live import plan
+        jobs,digest=plan()
+    elif status.get("experiment","").startswith("V2.2-E06-"):
         from .e06 import plan
         jobs,digest = plan(status["experiment"].split("-")[-1])
     elif status.get("experiment") in ("V2.2-E03", "V2.2-E04", "V2.2-E05"):
