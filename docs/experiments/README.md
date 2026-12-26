@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[E10 告警复查完成](../../experiments/V2.2/E10_pause/report.md)。通道 11 与 10 在两张图上各自连续触发。先导不扩批。下一项推进 V2.2.1 固定机会的隔离接口和必问等价测试，先保存计划。保留 E09 方向校准候选，后续独立验证。
+
+
 [E08 冻结尺度响应](../../experiments/V2.2/E08_scale/report.md) · [E09 有界编码](../../experiments/V2.2/E09_bounded/report.md) · [交互汇总](../../experiments/V2.2/E09_bounded/comparison.html)。不扩批。下一步优先复核两次暂停的关联。
 
 
