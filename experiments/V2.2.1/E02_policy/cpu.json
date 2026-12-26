@@ -1,0 +1,21 @@
+{
+  "device": "cpu",
+  "steps": 4016,
+  "split": 2176,
+  "remaining_s": 0.4252614803524697,
+  "compared_steps": 1840,
+  "updates": 200,
+  "realized": 389,
+  "asked": 195,
+  "skipped": 194,
+  "losses": [
+    3.7264003694057464,
+    1.3140095561742782
+  ],
+  "actor": "28161b03301a672c40822f42aa24695f2ce64f01ac4109fcfdfb5aa444349b4f",
+  "joint_head": "d553b42fe18553dbc853cce4aac48ca317f4897435b36def5ef7668984381a04",
+  "torch": "2.9.1+cu128",
+  "hardware": "CPU",
+  "equal_trace": true,
+  "equal_state": true
+}

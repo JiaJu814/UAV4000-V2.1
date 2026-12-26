@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "lanes": 16,
+  "devices": [
+    "cpu",
+    "cuda"
+  ],
+  "steps": 4016,
+  "mode": "learned",
+  "assistance": "none",
+  "initial_required": true,
+  "loss_mask": "actual_opportunity",
+  "version": "D03/1"
+}

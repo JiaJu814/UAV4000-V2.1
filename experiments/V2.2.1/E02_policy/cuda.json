@@ -1,0 +1,21 @@
+{
+  "device": "cuda",
+  "steps": 4016,
+  "split": 2096,
+  "remaining_s": 0.22780163617345917,
+  "compared_steps": 1920,
+  "updates": 200,
+  "realized": 398,
+  "asked": 194,
+  "skipped": 204,
+  "losses": [
+    3.490425072312355,
+    1.0568850162625312
+  ],
+  "actor": "ce320d3fd65698855302f366538d3a8a9d62ebb28af89fbf3e10b75f9ebc5a73",
+  "joint_head": "2e840331c43ae1280da2578e91b6ac2683f07f692f9d35aad16630203a03e5ae",
+  "torch": "2.9.1+cu128",
+  "hardware": "NVIDIA GeForce RTX 5060 Ti",
+  "equal_trace": true,
+  "equal_state": true
+}

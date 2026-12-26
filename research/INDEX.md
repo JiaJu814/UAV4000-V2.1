@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[E02 断点与选择通过设备内一致性检查，下一项接入验证和运行器](../experiments/V2.2.1/E02_policy/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
+
+
 [Windows 未审查分支 · 本次会话从首轮起的决定与证据](unreviewed/README.md) · 以[日志](unreviewed/JOURNAL.md)为准，不代表主线状态。
 
 

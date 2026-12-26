@@ -1,5 +1,8 @@
 # 无人机研究接续表 · 全部待审查
 
+[E02 断点与选择通过设备内一致性检查，下一项接入验证和运行器](../../experiments/V2.2.1/E02_policy/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
+
+
 [V2.2.1-E01 隔离接口验证 5/5](../../experiments/V2.2.1/E01_opportunity/report.md)。尚未训练。下一项先做独立版本化存取，验证握手跨步和选择掩码，保持 E06 暂停与不扩批。
 
 
