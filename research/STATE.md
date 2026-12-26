@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[Windows 未审查分支 · 本次会话从首轮起的决定与证据](unreviewed/README.md) · 以[日志](unreviewed/JOURNAL.md)为准，不代表主线状态。
+
+
 **当前实现 · 2026-12-22**　[批量训练入口](dialogues/20261222-2216-Mac-Codex-batched.md)已替换 V2.1 的 PPO/SAC 默认训练路径。默认 CUDA 16/8 路。下方为前序分析，先做质量对照的提案已暂缓。新入口尚未经过 Windows 验收。
 
 **V2.2-E01 冻结判据 · 2026-12-24 23:49**　[本轮问答](dialogues/20261224-2345-Mac-Hermes-e01-freeze.md)与[冻结记录](../experiments/V2.2/E01_position_channel/freeze/20261224-2349-freeze.md)。研究者批示 `1A, 2A, 3A, 4A，然后继续`：1A 先导扩批（主通道 W160k≥20%，10–20% 需进步+F≥25%+collection≥60%）；2A ③⑤双过线后⑤再对③满足完整 6pp 规则；3A R800 容差（均值≥−2pp、≥2/3 种子≥0、最差≥−4pp、best≥−2pp、D600+D800≥+6pp，失败全局回退禁分半径混用）；4A 确认 Colab T4 正式执行端、03 quick 前置、8/16 路异常触发（同机复用+16 万步/异机 32 万步、追加另行授权）。云端已完成 check、77 单测、P0 8 组、smoke 6/6、旧回归 9/9、R8 320 回合+GAE；`03 quick` 已于 Colab 完成（12k、6k stop→resume、monitor/TensorBoard HTTP200、report）；04 先导 attempt1 于 2026-12-25 00:03 在 66,592/160,000 步因 `circling`（lanes 10/11）自动 paused（40k 开发 win/full=0/50，8 作业 waiting，未扩批），已备份并生成 HTML/ZIP，待 c/agy 复核与研究者裁决；正式训练仍 NO-GO。代码基线 `4f9ad2b`。

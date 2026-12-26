@@ -1,0 +1,1 @@
+{"experiment": "V2.2-E05", "state": "paused", "jobs": {"C-bilinear-42": {"status": "paused", "steps": 105040, "attempt": 1, "best_step": 80000, "validation_steps": [40000, 80000]}}, "expected": 150, "config_sha256": "91db4d1f3f1d9bcd3fbd597dcc31b77826c98da9a95a6567521f8c89eb3d723e", "actual": 100}

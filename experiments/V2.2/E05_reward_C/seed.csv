@@ -1,0 +1,3 @@
+﻿job,mode,seed,algo,drone,radius_m,split,steps,win,collection,full,service,delivered_per_mj,approach_mps,n,wins,full_count,best,failures,reasons,shuffle_pp,zero_pp
+C-bilinear-42,bilinear,42,PPO,DJI M3E,600.0,dev,40000,0.0,0.375,0.0,0.37318453089613857,0.0,2.503134186868327,50,0,0,False,"{""not_found_all"": 50}","{""timeout"": 50}",0.0,0.0
+C-bilinear-42,bilinear,42,PPO,DJI M3E,600.0,dev,80000,0.0,0.378,0.0,0.375745866096977,0.0,2.6345082663721437,50,0,0,True,"{""not_found_all"": 50}","{""timeout"": 50}",0.0,0.0

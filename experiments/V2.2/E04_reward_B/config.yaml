@@ -1,0 +1,179 @@
+{
+  "algo": "PPO",
+  "assistance": "none",
+  "budget": 160000,
+  "config": {
+    "arm": "B",
+    "drone": "DJI M3E",
+    "horizon": 600,
+    "maps": {
+      "demand_stream": 210,
+      "dev": [
+        23000,
+        23049
+      ],
+      "diagnostic": [
+        21000,
+        21049
+      ],
+      "permutation_stream": 2200,
+      "test": [
+        26000,
+        26099
+      ],
+      "train": [
+        100000,
+        109999
+      ]
+    },
+    "mode": "bilinear",
+    "network": {
+      "activation": "relu",
+      "checkpoints": [
+        40000,
+        80000,
+        160000
+      ],
+      "cnn_projection": [
+        400,
+        64
+      ],
+      "conv_channels": [
+        2,
+        8,
+        16,
+        16
+      ],
+      "fusion_width": 256,
+      "kernel_stride_padding": [
+        3,
+        2,
+        1
+      ],
+      "mlp_projection": [
+        85,
+        128
+      ],
+      "ppo_clamp": [
+        -3.0,
+        1.0
+      ],
+      "ppo_lanes": 16,
+      "ppo_log_std": -1.2,
+      "ppo_mean": "tanh",
+      "sac_auto_temperature": true,
+      "sac_clamp": [
+        -5.0,
+        2.0
+      ],
+      "sac_lanes": 8,
+      "sac_q_projection": [
+        194,
+        256,
+        1
+      ],
+      "schedule": {
+        "a2c_rollout_size": 200,
+        "actor_lr": 0.0003,
+        "alpha_lr": 0.0003,
+        "batch_size": 256,
+        "buffer_size": 100000,
+        "clip_range": 0.2,
+        "critic_lr": 0.0003,
+        "decay_steps": 200000,
+        "discrete_dirs": 8,
+        "ent_coef": 0.01,
+        "epsilon_end": 0.05,
+        "epsilon_start": 1.0,
+        "eval_every": 40000,
+        "expl_noise": 0.1,
+        "gae_lambda": 0.95,
+        "gamma": 0.99,
+        "grad_norm": 10.0,
+        "mini_batch_size": 100,
+        "noise_clip": 0.5,
+        "policy_delay": 2,
+        "policy_noise": 0.2,
+        "ppo_grad_norm": 0.5,
+        "ppo_lr": 0.0003,
+        "q_batch_size": 1024,
+        "q_lr": 0.0001,
+        "q_persistence": 8,
+        "q_train_freq": 4,
+        "rollout_size": 2000,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "steps": 160000,
+        "target_every": 1000,
+        "tau": 0.005,
+        "train_freq": 2,
+        "update_epochs": 5,
+        "vf_coef": 0.5,
+        "warmup": 10000
+      }
+    },
+    "query_w": 0.5,
+    "radius_m": 600.0,
+    "rewards": {
+      "collect": 20.0,
+      "coverage": 8.0,
+      "discovery": 0.4,
+      "discovery_cap": 8.0,
+      "energy": 0.001,
+      "eval_scale": 0.1,
+      "eval_shaping": 1.0,
+      "failure": -100.0,
+      "rx_per_s": 1.2,
+      "shaping": 0.2,
+      "step": -0.2,
+      "success": 150.0,
+      "train_shaping": 4.9,
+      "unit_m": 50.0,
+      "wall": -2.0
+    },
+    "rx_w": 0.5,
+    "use_explore_bonus": true,
+    "world": {
+      "accel": 2.0,
+      "action_dim": 2,
+      "assistance": "none",
+      "dt_s": 2.5,
+      "fine": 400,
+      "grid": 40,
+      "interval_m": 100.0,
+      "landing_m": 20.0,
+      "n": 20,
+      "obs_dim": 85,
+      "physics_s": 0.1,
+      "reserve_ratio": 0.2,
+      "service_s": [
+        2.0,
+        5.0
+      ],
+      "sigma_m": 200.0,
+      "span_m": 4000.0,
+      "vmax": 20.0,
+      "window_s": 0.5
+    }
+  },
+  "config_sha256": "01c94555fc21e20e37bcd1bc99e41fe90c9ca5f01c5f8636dd6987195d9497bf",
+  "coverage_cap": 8.0,
+  "device": "cuda",
+  "diagnostics": true,
+  "distance": "gap_collect_only",
+  "experiment": "V2.2-E04",
+  "lanes": 16,
+  "motion_window": 120,
+  "seed": 42,
+  "smoke": false,
+  "task": "fog_world",
+  "validation_steps": [
+    40000,
+    80000,
+    160000
+  ],
+  "warmup": 40000
+}

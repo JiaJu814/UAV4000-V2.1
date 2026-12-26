@@ -305,7 +305,7 @@ def restore_job(folder, job, entry):
     return None
 
 
-def dispatch(root, jobs, digest, *, resume, expand, quick, writer_cls, urls):
+def dispatch(root, jobs, digest, *, resume, expand, quick, writer_cls, urls, experiment="V2.2-E01"):
     path = root / "logs/status.json"
     state = monitor.read(path)
     if resume:
@@ -331,7 +331,7 @@ def dispatch(root, jobs, digest, *, resume, expand, quick, writer_cls, urls):
     else:
         if state is not None or (root / "checkpoints").exists() or expand:
             raise FileExistsError("禁止覆盖或跳过先导，请检查队列")
-        state = dict(experiment="V22-quick" if quick else "V2.2-E01", digest=digest,
+        state = dict(experiment="V22-quick" if quick else experiment, digest=digest,
                      jobs={key: record(job) for key, job in jobs.items()})
     state.update(state="running", session=uuid.uuid4().hex, pid=os.getpid(),
                  started=time.time(), initial_steps=sum(j["steps"] for j in state["jobs"].values()),

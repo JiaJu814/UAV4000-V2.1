@@ -51,10 +51,14 @@ def csv_bytes(rows, keys):
 def evidence(root):
     status = monitor.read(root / "logs/status.json", {})
     quick = status.get("experiment") == "V22-quick" or root.name == "quick"
-    jobs, digest = quick_plan() if quick else e01()
+    if status.get("experiment") in ("V2.2-E03", "V2.2-E04", "V2.2-E05"):
+        from .reward_pilot import plan
+        jobs, digest = plan(status["experiment"])
+    else:
+        jobs, digest = quick_plan() if quick else e01()
     if status and status.get("digest") != digest:
         raise ValueError("当前配置与证据摘要不同")
-    meta = dict(experiment="V22-quick" if quick else "V2.2-E01",
+    meta = dict(experiment="V22-quick" if quick else status.get("experiment", "V2.2-E01"),
                 state=status.get("state", "未执行"), jobs={},
                 expected=sum(len(job.validation_steps) * 50 for job in jobs.values()),
                 config_sha256=digest)

@@ -1,0 +1,13 @@
+﻿组别,辅助模式,种子,划分,模型步数,计划图数,实测图数,全采数,全采安全返航数,W百分比,F百分比,C百分比,H百分比,推理P95毫秒,失败原因,权重摘要,状态
+DE,model_lookahead,42,开发,40000,50,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,未测
+DE,model_lookahead,42,开发,80000,50,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,未测
+DE,model_lookahead,42,开发,160000,50,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,未测
+DE,model_lookahead,42,封存,160000,100,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,未测
+DE,model_lookahead,43,开发,40000,50,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,未测
+DE,model_lookahead,43,开发,80000,50,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,未测
+DE,model_lookahead,43,开发,160000,50,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,未测
+DE,model_lookahead,43,封存,160000,100,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,未测
+DE,model_lookahead,44,开发,40000,50,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,未测
+DE,model_lookahead,44,开发,80000,50,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,未测
+DE,model_lookahead,44,开发,160000,50,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,未测
+DE,model_lookahead,44,封存,160000,100,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,未测

@@ -1,0 +1,147 @@
+[
+  {
+    "file": ".mpl/fontlist-v390.json",
+    "bytes": 118745,
+    "sha256": "c45b672f344d871a70b36115c530aad0f4f08ccb2906c454c3b5e2f4aeadad68"
+  },
+  {
+    "file": "A40.npz",
+    "bytes": 1349887,
+    "sha256": "ca7ab201ad3cd93bdfce5c40fa80f7adffe6891b5356fcdc8c7984d7bab5fd94"
+  },
+  {
+    "file": "A40_return.npy",
+    "bytes": 402128,
+    "sha256": "6c76b2c467314718f125f5d76084214b26298045fde3e5b2a9e6d36e493aae84"
+  },
+  {
+    "file": "ABC_diagnosis.zip",
+    "bytes": 14281844,
+    "sha256": "50cd5e9d4947ad211ded041ea12a01e4f3bd69ea13524bfd5db46282a5e38426"
+  },
+  {
+    "file": "B160.npz",
+    "bytes": 1722927,
+    "sha256": "b9d746b0593f24b71caafedaa3b40384dc39b66dfb298d6f94070aa6d6753f5c"
+  },
+  {
+    "file": "B160_return.npy",
+    "bytes": 402128,
+    "sha256": "7be90a6e8fedcf06c0f860fd9ea7dbef5255996d0387ed0c36c617dbcc0bbc93"
+  },
+  {
+    "file": "B40.npz",
+    "bytes": 1564171,
+    "sha256": "44de561de7989ad8aae2dd7a6ca364766d0989a83bae6a6bc56ea1d11dfccc5e"
+  },
+  {
+    "file": "B40_return.npy",
+    "bytes": 402128,
+    "sha256": "a141c16972e70c1053e12047349ea85247d7d063791d829de611cabf7b44e678"
+  },
+  {
+    "file": "B80.npz",
+    "bytes": 1647630,
+    "sha256": "1932a668a8d089fc15653b65992f931de8fad0535edabdb8ae6f4ea1a82a3c65"
+  },
+  {
+    "file": "B80_return.npy",
+    "bytes": 402128,
+    "sha256": "204d5712586fc8283bc905dd55bdcf3e7341881a71a0140a5d84bd2ad74211a4"
+  },
+  {
+    "file": "C40.npz",
+    "bytes": 1485198,
+    "sha256": "dc31e47550635d053539482606b4332f4bb51036fba4b53440a0555348c63d01"
+  },
+  {
+    "file": "C40_return.npy",
+    "bytes": 402128,
+    "sha256": "31d598a9911ecc5af5f336e9fac8f6725188089dcda0f3db8c0132bde7bbf233"
+  },
+  {
+    "file": "C80.npz",
+    "bytes": 1488229,
+    "sha256": "d8fea6cf00a7a40f4e5af51d1e2d9dd948d67a56add9e7adf2a13e0ef7a926df"
+  },
+  {
+    "file": "C80_return.npy",
+    "bytes": 402128,
+    "sha256": "f828f1b45d957dd97566c3b9dff6a98ce68b11f893c0066983e5bc49ccb54893"
+  },
+  {
+    "file": "diagnosis.html",
+    "bytes": 12698849,
+    "sha256": "0d0acb242083c2101b773c50fce7b2569e5547064cd142891f5bf4c7c8301b95"
+  },
+  {
+    "file": "E06_proposal/E03_reference_only.json",
+    "bytes": 3748,
+    "sha256": "68bdb6e28b7843b9c38022e9341844513930182e184907343803efb49987b49f"
+  },
+  {
+    "file": "E06_proposal/plan.html",
+    "bytes": 29173,
+    "sha256": "58e629f2aa3ad6ac8526d8b2f823357e46cc42f4d3882e1ec495ed39f2b29b3c"
+  },
+  {
+    "file": "E06_proposal.zip",
+    "bytes": 27305,
+    "sha256": "0dff7d896e0f862007092f534f786077866db10743736e1b6f4e6a4f1558ee03"
+  },
+  {
+    "file": "E06_three_groups/assisted.csv",
+    "bytes": 1123,
+    "sha256": "80a550d8f1b972b8c8c128739d9398ab7d3cd8616d41275d7ba145422d5dcacb"
+  },
+  {
+    "file": "E06_three_groups/E03_reference_only.json",
+    "bytes": 3748,
+    "sha256": "68bdb6e28b7843b9c38022e9341844513930182e184907343803efb49987b49f"
+  },
+  {
+    "file": "E06_three_groups/job_plan.csv",
+    "bytes": 701,
+    "sha256": "4700c4af3600768f3c5e76f00c40ed492db82501e6e446f3ae74e738dbfed848"
+  },
+  {
+    "file": "E06_three_groups/paired.csv",
+    "bytes": 2791,
+    "sha256": "337aa864027f4aef7ab6831233b89909681661f4960158acb861843cd09c025e"
+  },
+  {
+    "file": "E06_three_groups/plan.html",
+    "bytes": 37076,
+    "sha256": "a31d0caa267341079b73b7d17e7fcd4a1e2e2b29205116cd7fae0309bc194ec9"
+  },
+  {
+    "file": "E06_three_groups/unassisted.csv",
+    "bytes": 1780,
+    "sha256": "fecd513d6b3d43015ee348014c08c7429dc5b2deece20d424b761124450a0e8e"
+  },
+  {
+    "file": "E06_three_groups.zip",
+    "bytes": 34347,
+    "sha256": "0d1fb236710a76e22a24a5b963931a64b6986fb14a751df817b4af70d2e114d4"
+  },
+  {
+    "file": "evidence.csv",
+    "bytes": 33401,
+    "sha256": "3434ce13c7746d154234cf2ba0ca7240bd2201754048d116779eb283381e5274"
+  },
+  {
+    "file": "routes.png",
+    "bytes": 222709,
+    "sha256": "b917e99a20d9be7646a7d4c577b89d7152e9c9c8dac624e56c46996f8be44d2d"
+  },
+  {
+    "file": "scan.json",
+    "bytes": 1506514,
+    "sha256": "c6f584626336103fc6ce34e3b7a2fdba2807fc46dccb3e9d5e64823d54441bb1"
+  },
+  {
+    "file": "windows.json",
+    "bytes": 631600,
+    "sha256": "7473a18419ee61c31ffc9d04129282dd4f54955ba3f9367f297692223d88477b"
+  }
+]

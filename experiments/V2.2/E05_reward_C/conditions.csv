@@ -1,0 +1,3 @@
+﻿mode,steps,seeds,mean_win,sd_win,worst_seed,worst_win
+bilinear,40000,1,0.0,NA,NA,NA
+bilinear,80000,1,0.0,NA,NA,NA

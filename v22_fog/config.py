@@ -131,9 +131,23 @@ class FogConfig:
     def from_json(cls, text):
         """Require a complete snapshot, including unchanged fixed fields."""
         data = json.loads(text)
+        if cls is FogConfig and isinstance(data, dict) and "arm" in data:
+            return PilotConfig.from_json(text)
         if not isinstance(data, dict) or set(data) != {f.name for f in fields(cls)}:
             raise ValueError("expected a complete configuration snapshot")
         cfg = cls(**{f.name: data[f.name] for f in fields(cls) if f.init})
         if data != json.loads(cfg.to_json()):
             raise ValueError("incompatible or unknown frozen configuration fields")
         return cfg
+
+
+@dataclass(frozen=True)
+class PilotConfig(FogConfig):
+    arm: str = "A"
+
+    def __post_init__(self):
+        super().__post_init__()
+        if self.arm not in ("A", "B", "C"):
+            raise ValueError("unknown reward pilot")
+        if self.arm == "C":
+            object.__setattr__(self, "rewards", Rewards(coverage=4.))

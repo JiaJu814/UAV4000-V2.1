@@ -13,13 +13,14 @@ from .config import WORLD, REWARDS
 class StepGoal:
     target: Optional[np.ndarray]
     distance: float
+    collecting: bool = False
 
     @classmethod
     def lock(cls, pos, nodes):
         goal = nodes.goal
         if goal is None:
             return cls(None, 0.)
-        return cls(goal.copy(), float(np.hypot(*(goal - pos))))
+        return cls(goal.copy(), float(np.hypot(*(goal - pos))), nodes.phase == "collect")
 
     def shaping(self, pos):
         if self.target is None:
@@ -53,5 +54,11 @@ def rewards(cfg, goal, pos, *, k_done, step_energy_j, hit_wall, terminal,
               + r.eval_shaping * shaping + r.wall * float(hit_wall) + terminal)
     r_train = (r.eval_scale * r_eval + r.train_shaping * shaping
                + r.rx_per_s * dt_rx_s + r.step + cov + nf)
+    if getattr(cfg, "arm", None) == "B" and goal.collecting:
+        end = float(np.hypot(*(goal.target - pos)))
+        gap = max(0., goal.distance - cfg.radius_m) - max(0., end - cfg.radius_m)
+        # Replace the entire training contribution, including the scaled evaluation term.
+        weight = r.train_shaping + r.eval_scale * r.eval_shaping
+        r_train += weight * (r.shaping * gap / r.unit_m - shaping)
     return dict(r_eval=r_eval, r_train=r_train, shaping=shaping, terminal=terminal,
                 coverage_bonus=cov, discovery_bonus=nf)

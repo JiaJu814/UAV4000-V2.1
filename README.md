@@ -1,5 +1,23 @@
 # UAV4000-V2.1 · 无人机数据采集实验
 
+## 2026-12-27 01:59 UTC+8 · 未审查 · 01 · 会话追溯与 E03–E05 证据
+
+从本对话起点补录 ABC 实验、诊断、两版方案及决策。审查入口 research/unreviewed/README.md。E06 仅批准种子 42 先导和必要工程验收，扩批看结果。历史 IDE 绑定不随分支提交。
+
+
+## Windows 奖励先导结果 · 2026-12-27 00:31
+
+三组均已结束本次尝试，训练锁释放。E03 A 在 66,704 步因 10/11 路绕圈暂停。E04 B 跑满 160,000 步，末次开发集安全成功及全采均为 0/50，采集率 35.8%。E05 C 在 105,040 步因 1/15 路绕圈暂停。共同 40k 采集率依次为 38.7%、37.3%、37.5%。无组获准扩批。断点可读，独立测试未执行。三组对照见 outputs/V22/ABC_windows.html 和 ABC_windows.zip，详细报告在对应实验目录 report.md。下次优先复核贴边行为及动作，不自动恢复或修改奖励。
+
+
+## Windows 奖励先导 · 2026-12-27 启动
+
+研究者决定在 Windows 重新训练，不迁移 Colab 断点。E01 在 66,592 步的暂停记录保留，E02 仍留给主矩阵。
+新入口 `ABC V22 Windows` 在 PyCharm 运行 `v22_fog.reward_pilot start all`，提示框需本轮授权参数。2026-12-27 00:23:55 北京时间启动 E03。使用 `ABC V22 Stop` 安全停止，指定组续训用 `ABC V22 Resume`，输入如 `V2.2-E03 --authorized`，须先复核暂停原因。各组断点含 arm 字段，不混用。不要重复启动。
+三组独立先导均为 PPO、M3E、R600、双线性、16 路、seed 42、每组最多 160k 步，验证点 40/80/160k。A 沿用原奖励，B 只改采集训练距离，C 覆盖上限从 8 降至 4（具体幅度为执行选择）。绕圈导致该组暂停并保留报告，下一组独立从零开始。手动停止或工程故障不自动接续。
+配置见 experiments/V2.2/E03_reward_A、E04_reward_B、E05_reward_C。进度以 outputs/V22/E03、E04、E05 内 logs/status.json 为准，reports 下保存 HTML/ZIP。网页默认 127.0.0.1:8765，TensorBoard 地址逐组见状态文件。Windows 79 项测试及旧回归 9 项通过，quick 在 8k 暂停并续至 12k。当前仅单种子诊断，尚未验证跨种子或独立测试表现。
+
+
 ## 2026-12-26 · Windows 协作接入验收
 
 [Windows 接力验收](research/integration/windows/README.md) · [互评与勘误](research/integration/windows/cross_review.md) · [只读检查工具](tools/windows/windows_handoff.py)。独立答卷互评达到建议线，跨机消息往返仍待验证。本次未训练，未更新研究版本。

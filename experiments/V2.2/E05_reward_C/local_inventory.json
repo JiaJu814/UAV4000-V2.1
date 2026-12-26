@@ -1,0 +1,132 @@
+[
+  {
+    "file": "checkpoints/C-bilinear-42/40000.pt",
+    "bytes": 358505,
+    "sha256": "ed6aeecad825788fbe2fb363bc6acd4f187d9b0a8a7f65219c5f93d7a7ef5f13"
+  },
+  {
+    "file": "checkpoints/C-bilinear-42/80000.pt",
+    "bytes": 367273,
+    "sha256": "e72d12d2ed22356f1cf3c60d5c9e1008c3f57ce19cdecb04f19f146ef543b021"
+  },
+  {
+    "file": "checkpoints/C-bilinear-42/attempt-1798302519098840300.jsonl",
+    "bytes": 2639163,
+    "sha256": "b876d99fd86dd2944c97caa2ae1d3922ef89e824f68262b3b3268fc0dac5b79e"
+  },
+  {
+    "file": "checkpoints/C-bilinear-42/best.pt",
+    "bytes": 367273,
+    "sha256": "e72d12d2ed22356f1cf3c60d5c9e1008c3f57ce19cdecb04f19f146ef543b021"
+  },
+  {
+    "file": "checkpoints/C-bilinear-42/config.json",
+    "bytes": 2801,
+    "sha256": "47c8b36c2dfaf02cdc3d2d8e67cb8477dfaea4f786d88d0f1f06c186380cdc31"
+  },
+  {
+    "file": "checkpoints/C-bilinear-42/identity.json",
+    "bytes": 3464,
+    "sha256": "d64e35218a75e75a2ee29b5c2e44083bd8bf1ac2bf6c064f2b526f59541b0ae9"
+  },
+  {
+    "file": "checkpoints/C-bilinear-42/previous.pt",
+    "bytes": 2618473,
+    "sha256": "ec28e513073e6174514a6d0ffec124a63ba9fabed02c6c7d296ef0c6978eb115"
+  },
+  {
+    "file": "checkpoints/C-bilinear-42/resume.pt",
+    "bytes": 2811561,
+    "sha256": "421098eb4a539ee2a920e1ac81067cd149e718eb563d141e26142dd241f83e40"
+  },
+  {
+    "file": "logs/C-bilinear-42/alerts.jsonl",
+    "bytes": 2024707,
+    "sha256": "72c796ecdadccfa96b23863632bbb7b6fc505d2dbf9bbf69061be15a44f17f32"
+  },
+  {
+    "file": "logs/C-bilinear-42/console.jsonl",
+    "bytes": 28489,
+    "sha256": "9517c091ae22c97bbde754fa00ef041a5341dec9223e0918e93a2c00609d5009"
+  },
+  {
+    "file": "logs/C-bilinear-42/dev.json",
+    "bytes": 2423145,
+    "sha256": "fe512424ce67ad544c208607cd478617961f51ce4b86b3bab433cfc9fadee2bc"
+  },
+  {
+    "file": "logs/C-bilinear-42/events.jsonl",
+    "bytes": 2483,
+    "sha256": "7c66a20d9ec22512a50a89169f8cca0f90dc27386d2d854cd59691930f924463"
+  },
+  {
+    "file": "logs/C-bilinear-42/latest.json",
+    "bytes": 1027987,
+    "sha256": "275d450ef401a678dbd82aaf17c825e6e8fe422c498c11ad481937fcb45a3890"
+  },
+  {
+    "file": "logs/C-bilinear-42/metrics.jsonl",
+    "bytes": 21061,
+    "sha256": "e28fbb7a57c58a8c6af5770d526c00640edb41db37f3c058eb9c4b5826642c30"
+  },
+  {
+    "file": "logs/queue.jsonl",
+    "bytes": 236,
+    "sha256": "f12a6eacf86dde997a8616eff31c0382ae7ca67653436b5bee3114dc9f4e5968"
+  },
+  {
+    "file": "logs/status.json",
+    "bytes": 1512,
+    "sha256": "a8f7f2d8107f874890aecfd9dddac75b5e61cc36dab87717cc08ce7458bf59bd"
+  },
+  {
+    "file": "reports/V2.2-E05_20261226T163051438462Z/conditions.csv",
+    "bytes": 120,
+    "sha256": "2230c32253b64fbf805d674cbdcddc2372a8405c858a52c83928573dfbb46508"
+  },
+  {
+    "file": "reports/V2.2-E05_20261226T163051438462Z/curves.csv",
+    "bytes": 3261,
+    "sha256": "c02aa31667051258dfe7b7fffd0a529981fc068d8266610e2aebc1157bd0cd97"
+  },
+  {
+    "file": "reports/V2.2-E05_20261226T163051438462Z/paths.json",
+    "bytes": 2071536,
+    "sha256": "f05169cf5b1864503b67ef3b86ef486f45b780bc399c95411626debd09a905ca"
+  },
+  {
+    "file": "reports/V2.2-E05_20261226T163051438462Z/report.html",
+    "bytes": 2169170,
+    "sha256": "8a29d9c5eb947724255f1514335067b508b363f44b1e65fca103cbe2e584c248"
+  },
+  {
+    "file": "reports/V2.2-E05_20261226T163051438462Z/seed.csv",
+    "bytes": 521,
+    "sha256": "aed121551ebd5c34823b5324eb554482d5d61888a3afa11e36f7fea76920a497"
+  },
+  {
+    "file": "reports/V2.2-E05_20261226T163051438462Z/status.json",
+    "bytes": 298,
+    "sha256": "bbe93cbff27948eb618055a531f8eea322fc0f21c15749576edbc8e92c9aa429"
+  },
+  {
+    "file": "reports/V2.2-E05_20261226T163051438462Z/success.png",
+    "bytes": 80605,
+    "sha256": "ae86203fcf14f62d7230e3afb0d66280b5bfefbb8d5e0badfa6bde1e627f3d1b"
+  },
+  {
+    "file": "reports/V2.2-E05_20261226T163051438462Z/success.svg",
+    "bytes": 33534,
+    "sha256": "5cb19efcadffc0b6c73be95b5fcbd73ba46ace69bb75ce1d747e1f6cffb73d8b"
+  },
+  {
+    "file": "reports/V2.2-E05_20261226T163051438462Z/V2.2-E05_20261226T163051438462Z.zip",
+    "bytes": 1753772,
+    "sha256": "c387bc6e39f8c5c3824edcab81435964412e15fbf53b18e9307f2080d410a15f"
+  },
+  {
+    "file": "reports/V2.2-E05_20261226T163051438462Z/Y_raw.csv",
+    "bytes": 47556,
+    "sha256": "5c2c8a943f00ed9945cb81db7f01fbc94e2ad0b923a7a2f1ef5d38a3bd8f3c67"
+  }
+]

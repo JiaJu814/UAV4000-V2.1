@@ -1,5 +1,8 @@
 # 方案为什么这样选
 
+[Windows 未审查分支 · 本次会话从首轮起的决定与证据](unreviewed/README.md) · 以[日志](unreviewed/JOURNAL.md)为准，不代表主线状态。
+
+
 **训练入口**　2026-12-22，研究者选择直接替换 PPO/SAC 默认训练入口。[批量训练入口](dialogues/20261222-2216-Mac-Codex-batched.md)记录默认路数的依据、保留的复现方式及未验证项。以下为前序选择。
 
 [当前状态](STATE.md) · [逐轮原文](INDEX.md) · [已有研究点子](../docs/RESEARCH_IDEAS.md) · [公式](../docs/FORMULAS.md)

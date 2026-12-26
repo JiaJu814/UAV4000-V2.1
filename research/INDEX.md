@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[Windows 未审查分支 · 本次会话从首轮起的决定与证据](unreviewed/README.md) · 以[日志](unreviewed/JOURNAL.md)为准，不代表主线状态。
+
+
 最新接力 · 2026-12-23 19:00 UTC+8 · [V2.2 三阶段收敛与 R4/R8 决定](dialogues/20261223-1856-Mac-Hermes-v22-converge.md)。Codex 与 Antigravity 三轮盲审-互审-收敛，研究者定 R1/R2/R3/R5/R6/R7，R4 三臂对照，R8 加入门禁。
 
 [当前状态](STATE.md) · [方案选择与分歧](DECISIONS.md) · [如何追加](README.md)
