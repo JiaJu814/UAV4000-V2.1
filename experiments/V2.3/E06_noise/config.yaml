@@ -1,0 +1,12 @@
+{
+  "maps": [
+    21000,
+    21049
+  ],
+  "sigma_db": [
+    2,
+    5
+  ],
+  "source": "E05",
+  "training_steps": 0
+}

@@ -51,14 +51,14 @@ def search(xy,rx):
     return results,seeds
 
 
-def replay(seed,prior):
+def replay(seed,prior,sigma=0):
     env=SignalProbe(CFG)
     env.reset(seed=seed)
     seen=set()
     for j in range(120):
         theta=.35+j*.025
         env.step(.84*np.array([np.cos(theta),np.sin(theta)]))
-        for i,h in enumerate(env.radio[0].history):
+        for i,h in enumerate(env.radio[sigma].history):
             if i in seen or len(h)!=4:
                 continue
             seen.add(i)

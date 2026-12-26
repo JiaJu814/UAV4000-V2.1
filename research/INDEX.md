@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[E06 有噪定位没有稳定改善，接续 E07 停问代价](../experiments/V2.3/E06_noise/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
+
+
 [E05 多起点挽回 45 个无噪大误差，待带噪复核](../experiments/V2.3/E05_multistart/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
 
 
