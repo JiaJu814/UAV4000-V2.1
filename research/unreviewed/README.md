@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[E05 两组完成，无选择性跳过，不扩批，接续 D04 无坐标隔离](../../experiments/V2.2.1/E05_pair/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
+
+
 [E04 12k 完成，需补验第 2 次在线监控](../../experiments/V2.2.1/E04_live/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
 
 

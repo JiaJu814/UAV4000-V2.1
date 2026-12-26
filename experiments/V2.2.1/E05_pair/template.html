@@ -1,0 +1,13 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>V2.2.1 · 固定机会对照</title>
+<style>body{font:16px system-ui;color:#153652;background:#f1f6f9;max-width:920px;margin:4% auto;padding:15px}article,header{background:white;border-radius:16px;padding:20px;margin:12px 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}button,select{font:inherit;padding:7px}svg{width:100%}b{font-size:20px}input{width:60%}p{line-height:1.8}</style>
+<small>V2.2.1 / E05　无辅助规划 · 同图配对 · 种子 42 · 待审查</small>
+<h1>每次都问，还是由策略选择？</h1>
+<header>开发图 <select id="map"></select>　<button id="next">下一图</button> <button id="out">导出同图数据</button>
+<p>回合步 <input type="range" min="0" max="600" value="600" id="t"> <output id="n"></output></p>每幅 4 km × 4 km，北向上。圆点为所选时刻，指标按完整回合统计。</header>
+<section id="box"></section><p>每组 40,000 个环境步。共同起飞询问不计入后续选择机会。路径随学习不同，询问次数差也受路程影响。显示坐标保留 0.1 m。</p>
+<script>const [rows,paths]=PAYLOAD,$=s=>document.getElementById(s),m=$('map'),t=$('t');
+rows.forEach((r,i)=>m.add(new Option(r.map_seed,i)));
+function draw(){let i=m.selectedIndex,r=rows[i];$('n').value=t.value;
+$('box').innerHTML=['always','learned'].map((key,j)=>{let g=k=>r[key+'_'+k],p=paths[i][j].slice(0,+t.value+1).map(([x,y])=>[8+x*.096,392-y*.096]),col=j?'#008673':'#285590';
+return '<article><b>'+(j?'自主询问':'每次必问')+'</b><svg viewBox="0 0 400 400"><rect x="8" y="8" width="384" height="384" fill="#f1f5f7" stroke="#b3c9d7"/><polyline points="'+p.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2"/><circle cx="'+p.at(-1)[0]+'" cy="'+p.at(-1)[1]+'" r="5" fill="'+col+'"/></svg><p>发现 '+g('found_nodes')+'　采完 '+g('collected_nodes')+' / 20<br>后续机会 '+g('opportunities')+'　跳过 '+g('skipped')+'<br>询问占用 '+g('query_busy_s').toFixed(2)+' 秒<br>同路径接收损失 '+g('rx_loss_same_path_s').toFixed(2)+' 秒</p></article>'}).join('')}
+$('next').onclick=()=>{m.selectedIndex=(m.selectedIndex+1)%rows.length;draw()};m.onchange=t.oninput=draw;$('out').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(rows[m.selectedIndex])]));a.download='paired.json';a.click()};draw()</script></html>

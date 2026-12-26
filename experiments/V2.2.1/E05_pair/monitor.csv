@@ -1,0 +1,5 @@
+﻿code,attempt,step,loss,web,tensorboard,run,state,time,matched,offline
+E04b,1,4000,0.9946186542510986,200,200,always-42\1,running,2026-12-26T22:01:50+00:00,True,False
+E04b,2,12000,1.714465856552124,200,200,always-42\2,running,2026-12-26T22:02:03+00:00,True,False
+E05_always,1,6000,1.3208194971084595,200,200,always-42\1,running,2026-12-26T22:02:10+00:00,True,False
+E05_learned,1,6000,1.1478430032730103,200,200,learned-42\1,running,2026-12-26T22:02:53+00:00,True,False

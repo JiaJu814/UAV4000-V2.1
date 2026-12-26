@@ -1,0 +1,2 @@
+﻿job,mode,seed,algo,drone,radius_m,split,steps,win,collection,full,service,delivered_per_mj,approach_mps,n,wins,full_count,best,failures,reasons,shuffle_pp,zero_pp
+always-42,bilinear,42,PPO,DJI M3E,600.0,dev,40000,0.0,0.379,0.0,0.37688358721339443,0.0,2.6212745019476356,50,0,0,True,"{""not_found_all"": 50}","{""timeout"": 50}",NA,NA
