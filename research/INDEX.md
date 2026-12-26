@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[E04 12k 完成，需补验第 2 次在线监控](../experiments/V2.2.1/E04_live/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
+
+
 [E03 运行器跨进程与选择验证通过。下一步 E04 真实监控和安全恢复演练](../experiments/V2.2.1/E03_bridge/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
 
 

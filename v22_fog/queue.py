@@ -258,7 +258,7 @@ class Observer:
             monitor.append(self.logs / "console.jsonl", line)
 
     def stopping(self):
-        if (self.state.get("experiment")=="V2.2.1-E04"
+        if (self.state.get("experiment") in ("V2.2.1-E04","V2.2.1-E04b")
                 and self.job["attempt"]==1 and self.job["steps"]>=8000):
             return True
         if (self.state.get("experiment","").startswith("V2.2-E06-")
