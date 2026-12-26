@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[E08 冻结尺度响应](../../experiments/V2.2/E08_scale/report.md) · [E09 有界编码](../../experiments/V2.2/E09_bounded/report.md) · [交互汇总](../../experiments/V2.2/E09_bounded/comparison.html)。不扩批。下一步优先复核两次暂停的关联。
+
+
 [E06 先导与不扩批决定](../../experiments/V2.2/E06_sensing/report.md) · [E07 冻结动作诊断](../../experiments/V2.2/E07_response/report.md) · [后续接力表](NEXT.md)
 
 

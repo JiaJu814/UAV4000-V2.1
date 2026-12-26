@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[E08 冻结尺度响应](../../experiments/V2.2/E08_scale/report.md) · [E09 有界编码](../../experiments/V2.2/E09_bounded/report.md) · [交互汇总](../../experiments/V2.2/E09_bounded/comparison.html)。不扩批。下一步优先复核两次暂停的关联。
+
+
 [E06 先导 1 完成 2 暂停](../../experiments/V2.2/E06_sensing/report.md) · [E07 零训练诊断](../../experiments/V2.2/E07_response/report.md) · 待审查
 
 

@@ -16,7 +16,7 @@ def velocity(a):
 
 
 @torch.no_grad()
-def probe(arm,ref):
+def samples(arm,ref):
     key,job=next(iter(plan(arm+'_pilot')[0].items()))
     k=ref['steps']
     packet=read_file(BASE/(arm+'_pilot')/'checkpoints'/key/f'{k}.pt',job.identity(),'actor')
@@ -42,6 +42,12 @@ def probe(arm,ref):
     a=model(x,c)
     diff=torch.max(torch.abs(a-torch.tensor(actions))).item()
     assert diff<.0001
+    return model,x,c,a,index,err,diff
+
+
+@torch.no_grad()
+def probe(arm,ref):
+    model,x,c,a,index,err,diff=samples(arm,ref)
     v=velocity(a)
     rows=[]
     for tag in ('flat','opposite','center','time'):

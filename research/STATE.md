@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[E08 冻结尺度响应](../experiments/V2.2/E08_scale/report.md) · [E09 有界编码](../experiments/V2.2/E09_bounded/report.md) · [交互汇总](../experiments/V2.2/E09_bounded/comparison.html)。不扩批。下一步优先复核两次暂停的关联。
+
+
 本分支 E06 先导终止，A、DE 绕圈暂停，DE0 完成但 0/50。不扩批、不独测。已完成 E07 只读敏感性诊断。优先看 [下一步](unreviewed/NEXT.md) 与 E07 报告末节，以下旧主线状态仅供追溯。
 
 
