@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[E05 多起点挽回 45 个无噪大误差，待带噪复核](../experiments/V2.3/E05_multistart/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
+
+
 [D04 直接拟合离线结果，存在尾部大误差](../experiments/V2.3/E04_residual/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
 
 

@@ -1,0 +1,16 @@
+{
+  "maps": [
+    21000,
+    21049
+  ],
+  "sigma_db": 0,
+  "spacing_m": [
+    20,
+    2,
+    0.2
+  ],
+  "separation_m": 60,
+  "max_starts": 4,
+  "mirror_tolerance_m": 50,
+  "training_steps": 0
+}
