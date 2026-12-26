@@ -1,0 +1,14 @@
+{
+  "maps": [
+    21000,
+    21049
+  ],
+  "steps": 120,
+  "noise": [
+    0,
+    2,
+    5
+  ],
+  "training_steps": 0,
+  "assistance": "none"
+}

@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[E08 公开接口 18000 步核验通过，接续 E09 环境恢复](../experiments/V2.3/E08_public/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
+
+
 [E07 服务代价验证完成，E08 接续隔离环境](../experiments/V2.3/E07_refresh/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
 
 
