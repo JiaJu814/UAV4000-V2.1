@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[96 · E23 策略项主导局部外向变化](../../experiments/V2.3/E23_gradient/report.md) · 当前接续 [E24_credit](../../experiments/V2.3/E24_credit/plan.md)。
+
+
 [94 · E22 末次更新增强外向指令](../../experiments/V2.3/E22_shift/report.md) · 当前接续 [E23_gradient](../../experiments/V2.3/E23_gradient/plan.md)。
 
 

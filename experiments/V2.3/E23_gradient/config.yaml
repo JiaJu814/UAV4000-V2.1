@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "training": false,
+  "checkpoint": 10000,
+  "steps": 2000,
+  "dev": [
+    23000,
+    23049
+  ],
+  "tolerance": [
+    1e-05,
+    0.0001
+  ]
+}
