@@ -1,5 +1,8 @@
 # 无人机研究接续表 · 全部待审查
 
+[177 · E81 归一化消除饱和，角点动作仍朝外](../../experiments/V2.3/E81_norm/report.md) · 当前接续 [E82_norm_check](../../experiments/V2.3/E82_norm_check/plan.md)。
+
+
 [176 · E80 两个动作头在持续组角点同时朝外](../../experiments/V2.3/E80_endpoint/report.md) · 当前接续 [E81_norm](../../experiments/V2.3/E81_norm/plan.md)。
 
 

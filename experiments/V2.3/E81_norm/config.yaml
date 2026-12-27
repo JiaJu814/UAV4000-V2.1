@@ -1,0 +1,19 @@
+{
+  "source": [
+    "E65",
+    "E73"
+  ],
+  "seed": 42,
+  "ticks": [
+    0,
+    120,
+    300,
+    480,
+    599
+  ],
+  "threshold": 0.1,
+  "min_maps": 25,
+  "train": 0,
+  "response_ratio": 10,
+  "eps": 1e-05
+}
