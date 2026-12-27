@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[192 · E96 实际接收积分证实公开 ACK 无法严格验收](../../experiments/V2.3/E96_semantics/report.md) · 当前接续 [E97_home](../../experiments/V2.3/E97_home/plan.md)。
+
+
 [191 · E95 公开 ACK 存在舍入歧义，未接入控制](../../experiments/V2.3/E95_release/report.md) · 当前接续 [E96_semantics](../../experiments/V2.3/E96_semantics/plan.md)。
 
 
