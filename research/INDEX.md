@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[160 · E65 完成两组训练，任务失败，在线恢复缺项](../experiments/V2.3/E65_axis_pilot/report.md) · 当前接续 [E66_restore](../experiments/V2.3/E66_restore/plan.md)。
+
+
 ## 2026-12-28 01:45 UTC+8 · 未审查 · 158 · E65 真实环境预检通过
 
 两组本机 CUDA 16 路采样 16 步保存到临时目录，恢复至 32 步与连续采样一致，零参数更新。40 项测试通过。实验配置与计划摘要按 UTF-8 LF。独立目录与状态格式，PyCharm V23 E65 04 Start、05 Resume、08 Status、09 Stop。只运行已登记的种子 42 两个短作业。结果待验。

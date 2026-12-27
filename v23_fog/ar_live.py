@@ -17,7 +17,7 @@ def make_job(arm):
 
 
 def planned(state,entry,blocked):
-    return (not blocked and state["experiment"] in ("V2.3-E37-independent","V2.3-E57-independent")
+    return (not blocked and state["experiment"] in ("V2.3-E37-independent","V2.3-E57-independent","V2.3-E65-independent")
             and entry["attempt"]==1 and entry["steps"]==2016)
 
 
@@ -108,6 +108,8 @@ def main(action,base=BASE,factory=make_job):
         return
     if action not in ("start","resume") or not torch.cuda.is_available():
         raise ValueError(action)
+    if not planned(dict(experiment=f"V2.3-{base.name}-independent"),dict(attempt=1,steps=2016),False):
+        raise ValueError("unregistered planned pause")
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     monitor.PAGE=monitor.PAGE.replace("V22",f"V2.3 D04 {base.name}")

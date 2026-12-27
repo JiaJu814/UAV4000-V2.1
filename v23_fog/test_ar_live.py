@@ -6,7 +6,11 @@ class PlanTests(unittest.TestCase):
     def test_pause(self):
         entry=dict(attempt=1,steps=2016,checkpoint=2016,planned_session="a")
         state=dict(jobs={"j":entry},session="a",state="paused",experiment="V2.3-E37-independent")
-        self.assertTrue(resumable(state,"j",False))
+        for exp in ("E37","E57","E65"):
+            case=dict(state,experiment=f"V2.3-{exp}-independent")
+            self.assertTrue(resumable(case,"j",False))
+            self.assertFalse(resumable(case,"j",True))
+            self.assertFalse(resumable(dict(case,experiment=f"V2.3-{exp}-persistent"),"j",False))
         self.assertFalse(resumable(state,"j",True))
         for change in (dict(blocked=True),dict(checkpoint=2000),dict(attempt=2),
                        dict(planned_session="b"),dict(steps=2032)):
