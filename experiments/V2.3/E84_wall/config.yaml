@@ -1,0 +1,11 @@
+{
+  "source": [
+    "E73",
+    "E83"
+  ],
+  "seed": 42,
+  "window": 120,
+  "band_m": 5,
+  "exit_m": 100,
+  "train": 0
+}
