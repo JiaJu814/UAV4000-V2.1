@@ -1,5 +1,8 @@
 # 无人机研究接续表 · 全部待审查
 
+[99 · E24 接收与采完项的局部方向](../../experiments/V2.3/E24_credit/report.md) · 当前接续 [E25_lanes](../../experiments/V2.3/E25_lanes/plan.md)。
+
+
 [96 · E23 策略项主导局部外向变化](../../experiments/V2.3/E23_gradient/report.md) · 当前接续 [E24_credit](../../experiments/V2.3/E24_credit/plan.md)。
 
 
