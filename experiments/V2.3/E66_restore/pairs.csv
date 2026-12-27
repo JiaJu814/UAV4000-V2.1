@@ -1,0 +1,5 @@
+﻿seed,arm,step,matched,updates,pending
+42,independent,10016,1,500,1
+42,independent,10032,1,500,2
+42,persistent,10016,1,500,1
+42,persistent,10032,1,500,2

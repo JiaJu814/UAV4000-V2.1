@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[161 · E66 离线恢复补查通过，原在线缺项保留](../../experiments/V2.3/E66_restore/report.md) · 当前接续 [E67_trunk](../../experiments/V2.3/E67_trunk/plan.md)。
+
+
 [160 · E65 完成两组训练，任务失败，在线恢复缺项](../../experiments/V2.3/E65_axis_pilot/report.md) · 当前接续 [E66_restore](../../experiments/V2.3/E66_restore/plan.md)。
 
 
