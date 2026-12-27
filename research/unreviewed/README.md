@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[164 · E69 持续组在北界出现向内的策略增量](../../experiments/V2.3/E69_center/report.md) · 当前接续 [E70_closed](../../experiments/V2.3/E70_closed/plan.md)。
+
+
 [163 · E68 两组北向偏置的来源不同](../../experiments/V2.3/E68_factor/report.md) · 当前接续 [E69_center](../../experiments/V2.3/E69_center/plan.md)。
 
 
