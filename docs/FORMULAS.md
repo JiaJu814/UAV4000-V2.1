@@ -1,5 +1,8 @@
 # UAV4000 数学模型与推导
 
+D04 E12 · v23_fog/update.py 中 m=1−I(终止或超时)，δ=r+0.99mV′−V，A=δ+0.99×0.95mA′。批尾 A′=0，非终止保留末值。整批标准化优势，PPO 比率裁剪到 [0.8,1.2]，熵取潜变量高斯。双通道手算见 test_update.py。
+
+
 D04 E11 · v23_fog/policy.py 用 u=tanh(z)，log π(u)=Σ[log N(z;μ,σ²)−2(log 2−z−softplus(−2z))]。由 1−tanh²(z) 的雅可比得到，避免饱和反解。仅指送入环境的二维动作，后续物理限幅不参与密度。test_policy 与普通区间直接公式核对。
 
 

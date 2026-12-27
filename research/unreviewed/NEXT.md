@@ -1,5 +1,8 @@
 # 无人机研究接续表 · 全部待审查
 
+[E12 合成更新恢复通过](../../experiments/V2.3/E12_update/report.md) · 当前接续 [E13 单包跨进程](../../experiments/V2.3/E13_bundle/plan.md)。正式训练尚待三端与联合恢复核验。
+
+
 当前接续 · [E12_update](../../experiments/V2.3/E12_update/plan.md)。360 步摘要一致，18 项单测通过，6 行网页复核。按 E12 先用合成批次验证优化器恢复，不扩批或启封。
 
 

@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "threads": 1,
+  "samples": 8,
+  "batch": 4,
+  "epochs": 2,
+  "cut": 1,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip": 0.2,
+  "lr": 0.0003,
+  "grad_norm": 0.5,
+  "entropy": 0.01,
+  "value": 0.5
+}

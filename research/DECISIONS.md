@@ -1,5 +1,8 @@
 # 方案为什么这样选
 
+[E12 合成更新恢复通过](../experiments/V2.3/E12_update/report.md) · 当前接续 [E13 单包跨进程](../experiments/V2.3/E13_bundle/plan.md)。正式训练尚待三端与联合恢复核验。
+
+
 [72 · E11 跨进程重放通过，接续 E12_update](../experiments/V2.3/E11_replay/report.md) · [本轮讨论与决策](../research/unreviewed/JOURNAL.md)。
 
 
