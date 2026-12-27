@@ -1,0 +1,15 @@
+{
+  "source": "E83",
+  "seed": 42,
+  "sigmas": [
+    0,
+    2,
+    5
+  ],
+  "dev": [
+    23000,
+    23049
+  ],
+  "train": 0,
+  "assistance": "none"
+}
