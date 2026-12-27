@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[92 · E21 最后一批未触边](../experiments/V2.3/E21_exposure/report.md) · 当前接续 [E22_shift](../experiments/V2.3/E22_shift/plan.md)。
+
+
 [90 · E20 触边后每步均触发惩罚](../experiments/V2.3/E20_reward/report.md) · 当前接续 [E21_exposure](../experiments/V2.3/E21_exposure/plan.md)。
 
 
