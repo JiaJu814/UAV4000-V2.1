@@ -1,0 +1,8 @@
+{
+  "source": "E37",
+  "training": false,
+  "seed": 42,
+  "device": "cuda",
+  "split": "train",
+  "inference_steps": 38400
+}

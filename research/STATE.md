@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[147 · E55 末轮采样减少近边步，仍未成功](../experiments/V2.3/E55_train_gap/report.md) · 当前接续 [E56_edge_head](../experiments/V2.3/E56_edge_head/plan.md)。
+
+
 [146 · E54 两次未完成均无并发接收竞争](../experiments/V2.3/E54_budget/report.md) · 当前接续 [E55_train_gap](../experiments/V2.3/E55_train_gap/plan.md)。
 
 
