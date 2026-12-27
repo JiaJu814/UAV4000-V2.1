@@ -1,5 +1,8 @@
 # 无人机研究接续表 · 全部待审查
 
+[176 · E80 两个动作头在持续组角点同时朝外](../../experiments/V2.3/E80_endpoint/report.md) · 当前接续 [E81_norm](../../experiments/V2.3/E81_norm/plan.md)。
+
+
 [175 · E79 扣掉空白编码仍有 45 图双轴朝外](../../experiments/V2.3/E79_direction/report.md) · 当前接续 [E80_endpoint](../../experiments/V2.3/E80_endpoint/plan.md)。
 
 
