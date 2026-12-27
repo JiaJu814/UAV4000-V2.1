@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[154 · E61 公开未完成目标稀少，部分应答已陈旧](../experiments/V2.3/E61_public_contact/report.md) · 当前接续 [E62_stale](../experiments/V2.3/E62_stale/plan.md)。
+
+
 [153 · E60 北界部分接收机会稀少](../experiments/V2.3/E60_opportunity/report.md) · 当前接续 [E61_public_contact](../experiments/V2.3/E61_public_contact/plan.md)。
 
 

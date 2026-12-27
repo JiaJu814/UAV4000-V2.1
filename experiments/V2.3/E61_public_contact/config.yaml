@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "source": [
+    "E37",
+    "E57"
+  ],
+  "eps_s": 1e-08,
+  "north_m": 5,
+  "training": 0,
+  "frames": 120000,
+  "observation": "radio[:,0] and service"
+}
