@@ -1,5 +1,8 @@
 # 无人机研究接续表 · 全部待审查
 
+[88 · E19 末层偏置不能单独解释贴边](../../experiments/V2.3/E19_heading/report.md) · 当前接续 [E20_reward](../../experiments/V2.3/E20_reward/plan.md)。
+
+
 [86 · E18 逐级信号噪声闭环](../../experiments/V2.3/E18_noise_flight/report.md) · 当前接续 [E19_heading](../../experiments/V2.3/E19_heading/plan.md)。
 
 
