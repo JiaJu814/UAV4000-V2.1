@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[128 · E37 持续探索仍贴边](../../experiments/V2.3/E37_pilot/report.md) · 当前接续 [E38_residence](../../experiments/V2.3/E38_residence/plan.md)。
+
+
 [125 · E36 CUDA 合成更新通过](../../experiments/V2.3/E36_preflight/report.md) · 当前接续 [E37_pilot](../../experiments/V2.3/E37_pilot/plan.md)。
 
 
