@@ -1,5 +1,8 @@
 # 方案为什么这样选
 
+[182 · E86 六种条件均有超过 99% 的漏采节点未进入范围](../experiments/V2.3/E86_misses/report.md) · 当前接续 [E87_windows](../experiments/V2.3/E87_windows/plan.md)。
+
+
 [181 · E85 四次应答到齐当步末已采完，噪声大幅放大定位误差](../experiments/V2.3/E85_signal/report.md) · 当前接续 [E86_misses](../experiments/V2.3/E86_misses/plan.md)。
 
 
