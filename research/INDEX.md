@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[84 · E17 首触边法向动作](../experiments/V2.3/E17_ablation/report.md) · 当前接续 [E18_noise_flight](../experiments/V2.3/E18_noise_flight/plan.md)。
+
+
 [E16 初值与末轮配对](../experiments/V2.3/E16_bias/report.md) · 当前接续 [E17 同帧敏感性](../experiments/V2.3/E17_ablation/plan.md)。
 
 
