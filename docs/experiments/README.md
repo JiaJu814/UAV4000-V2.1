@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[191 · E95 公开 ACK 存在舍入歧义，未接入控制](../../experiments/V2.3/E95_release/report.md) · 当前接续 [E96_semantics](../../experiments/V2.3/E96_semantics/plan.md)。
+
+
 [190 · E94 全程提前反射将阻断角点返航](../../experiments/V2.3/E94_return/report.md) · 当前接续 [E95_release](../../experiments/V2.3/E95_release/plan.md)。
 
 

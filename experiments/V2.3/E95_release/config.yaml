@@ -1,0 +1,7 @@
+{
+  "source": "E91",
+  "dtype": "float32",
+  "train": 0,
+  "synthetic_residue_s": 5e-08,
+  "release": "offline only"
+}
