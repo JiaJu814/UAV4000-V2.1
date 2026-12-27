@@ -1,0 +1,7 @@
+{
+  "seed": 42,
+  "lanes": 16,
+  "frames": 125,
+  "training": false,
+  "tolerance": 0.0001
+}

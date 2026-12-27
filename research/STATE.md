@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[101 · E25 逐一剔除仍为外向](../experiments/V2.3/E25_lanes/report.md) · 当前接续 [E26_escape](../experiments/V2.3/E26_escape/plan.md)。
+
+
 [99 · E24 接收与采完项的局部方向](../experiments/V2.3/E24_credit/report.md) · 当前接续 [E25_lanes](../experiments/V2.3/E25_lanes/plan.md)。
 
 
