@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "rho": [
+    0,
+    0.85
+  ],
+  "length": 8,
+  "reset": [
+    0,
+    5
+  ],
+  "cut": 3,
+  "tolerance": 1e-08,
+  "device": "cpu"
+}

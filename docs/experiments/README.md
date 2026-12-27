@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[111 · E30 条件似然与梯度核验](../../experiments/V2.3/E30_likelihood/report.md) · 当前接续 [E31_context](../../experiments/V2.3/E31_context/plan.md)。
+
+
 [109 · E29 带噪整程对照](../../experiments/V2.3/E29_noise_pair/report.md) · 当前接续 [E30_likelihood](../../experiments/V2.3/E30_likelihood/plan.md)。
 
 
