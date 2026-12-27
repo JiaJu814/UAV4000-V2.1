@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[169 · E73 零均值持续组有采集增益，独立组搜索退化](../../experiments/V2.3/E73_zero_pilot/report.md) · 当前接续 [E74_slow](../../experiments/V2.3/E74_slow/plan.md)。
+
+
 ## 2026-12-28 06:12 UTC+8 · 168 · E73 启动前核验
 
 独立组 2016 步切点已登记，持续组与外部停止均拒绝自动恢复。42 项测试通过，两组各 16 路采样恢复到 32 步与连续一致，零参数更新。共享入口继承项目解释器，本机另选已注册 GPU SDK。预检 python -B -m v23_fog.zero_live preflight。原 E65 不重跑。接续仅 PyCharm V23 E73 04 Start，05 Resume 只续接，08 Status 查看，09 Stop 停止。

@@ -1,0 +1,215 @@
+{
+  "independent": {
+    "live": {
+      "attempt": 2,
+      "step": 4000,
+      "loss": 0.9311795234680176,
+      "web": 200,
+      "tensorboard": 200,
+      "run": "D04-independent-42\\2",
+      "state": "running",
+      "time": "2026-12-27T22:13:36+00:00",
+      "matched": true,
+      "offline": false
+    },
+    "updates": 600,
+    "episodes": 16,
+    "actor": "cd128679ce3341cf433ee449822c6952d3c519951fc4b24d5eb039d14feba617",
+    "exposure": {
+      "105472": 1,
+      "103701": 1,
+      "102059": 1,
+      "102726": 1,
+      "101708": 1,
+      "107988": 1,
+      "109316": 1,
+      "104332": 1,
+      "109600": 1,
+      "105784": 1,
+      "106052": 1,
+      "102584": 1,
+      "100573": 1,
+      "100253": 1,
+      "103147": 1,
+      "108343": 1,
+      "107411": 1,
+      "105985": 1,
+      "100233": 1,
+      "106544": 1,
+      "107230": 1,
+      "103011": 1,
+      "104339": 1,
+      "107306": 1,
+      "101259": 1,
+      "105875": 1,
+      "106587": 1,
+      "105185": 1,
+      "106112": 1,
+      "105863": 1,
+      "105475": 1,
+      "107545": 1
+    },
+    "alerts": {
+      "no_rx": 56,
+      "circling": 16
+    },
+    "events": [
+      {
+        "experiment": "V2.3-E73-independent",
+        "job": "D04-independent-42",
+        "attempt": 1,
+        "steps": 0,
+        "time": "2026-12-27T22:13:34+00:00",
+        "event": "start",
+        "source": null,
+        "status": null
+      },
+      {
+        "experiment": "V2.3-E73-independent",
+        "job": "D04-independent-42",
+        "attempt": 1,
+        "steps": 2016,
+        "time": "2026-12-27T22:13:36+00:00",
+        "event": "checkpoint",
+        "source": null,
+        "status": "paused"
+      },
+      {
+        "experiment": "V2.3-E73-independent",
+        "job": "D04-independent-42",
+        "attempt": 2,
+        "steps": 2016,
+        "time": "2026-12-27T22:13:36+00:00",
+        "event": "start",
+        "source": "resume.pt",
+        "status": null
+      },
+      {
+        "experiment": "V2.3-E73-independent",
+        "job": "D04-independent-42",
+        "attempt": 2,
+        "steps": 10000,
+        "time": "2026-12-27T22:13:43+00:00",
+        "event": "checkpoint",
+        "source": null,
+        "status": "running"
+      },
+      {
+        "experiment": "V2.3-E73-independent",
+        "job": "D04-independent-42",
+        "attempt": 2,
+        "steps": 12000,
+        "time": "2026-12-27T22:13:50+00:00",
+        "event": "validation",
+        "source": null,
+        "status": null
+      },
+      {
+        "experiment": "V2.3-E73-independent",
+        "job": "D04-independent-42",
+        "attempt": 2,
+        "steps": 12000,
+        "time": "2026-12-27T22:13:50+00:00",
+        "event": "checkpoint",
+        "source": null,
+        "status": "finished"
+      }
+    ]
+  },
+  "persistent": {
+    "live": {
+      "attempt": 1,
+      "step": 4000,
+      "loss": 3.18220853805542,
+      "web": 200,
+      "tensorboard": 200,
+      "run": "D04-persistent-42\\1",
+      "state": "running",
+      "time": "2026-12-27T22:13:50+00:00",
+      "matched": true,
+      "offline": false
+    },
+    "updates": 600,
+    "episodes": 16,
+    "actor": "20cb0e9c3fc255ce0ab0d88810e2f14c595199b702c3447fcb8553eaa05ecd3c",
+    "exposure": {
+      "105472": 1,
+      "103701": 1,
+      "102059": 1,
+      "102726": 1,
+      "101708": 1,
+      "107988": 1,
+      "109316": 1,
+      "104332": 1,
+      "109600": 1,
+      "105784": 1,
+      "106052": 1,
+      "102584": 1,
+      "100573": 1,
+      "100253": 1,
+      "103147": 1,
+      "108343": 1,
+      "107411": 1,
+      "105985": 1,
+      "100233": 1,
+      "106544": 1,
+      "107230": 1,
+      "103011": 1,
+      "104339": 1,
+      "107306": 1,
+      "101259": 1,
+      "105875": 1,
+      "106587": 1,
+      "105185": 1,
+      "106112": 1,
+      "105863": 1,
+      "105475": 1,
+      "107545": 1
+    },
+    "alerts": {
+      "no_rx": 35
+    },
+    "events": [
+      {
+        "experiment": "V2.3-E73-persistent",
+        "job": "D04-persistent-42",
+        "attempt": 1,
+        "steps": 0,
+        "time": "2026-12-27T22:13:51+00:00",
+        "event": "start",
+        "source": null,
+        "status": null
+      },
+      {
+        "experiment": "V2.3-E73-persistent",
+        "job": "D04-persistent-42",
+        "attempt": 1,
+        "steps": 10000,
+        "time": "2026-12-27T22:13:59+00:00",
+        "event": "checkpoint",
+        "source": null,
+        "status": "running"
+      },
+      {
+        "experiment": "V2.3-E73-persistent",
+        "job": "D04-persistent-42",
+        "attempt": 1,
+        "steps": 12000,
+        "time": "2026-12-27T22:14:09+00:00",
+        "event": "validation",
+        "source": null,
+        "status": null
+      },
+      {
+        "experiment": "V2.3-E73-persistent",
+        "job": "D04-persistent-42",
+        "attempt": 1,
+        "steps": 12000,
+        "time": "2026-12-27T22:14:09+00:00",
+        "event": "checkpoint",
+        "source": null,
+        "status": "finished"
+      }
+    ]
+  }
+}
