@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[175 · E79 扣掉空白编码仍有 45 图双轴朝外](../experiments/V2.3/E79_direction/report.md) · 当前接续 [E80_endpoint](../experiments/V2.3/E80_endpoint/plan.md)。
+
+
 [174 · E78 空白覆盖图编码足以维持独立组饱和](../experiments/V2.3/E78_blank/report.md) · 当前接续 [E79_direction](../experiments/V2.3/E79_direction/plan.md)。
 
 
