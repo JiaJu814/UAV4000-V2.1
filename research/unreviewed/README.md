@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[150 · E57 边界特征先导结束，贴边加重](../../experiments/V2.3/E57_edge_pilot/report.md) · 当前接续 [E58_edge_terms](../../experiments/V2.3/E58_edge_terms/plan.md)。
+
+
 [148 · E56 可学习边界支路合成恢复通过](../../experiments/V2.3/E56_edge_head/report.md) · 当前接续 [E57_edge_pilot](../../experiments/V2.3/E57_edge_pilot/plan.md)。
 
 
