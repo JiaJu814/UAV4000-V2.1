@@ -1,4 +1,4 @@
-"""PyCharm entry point. Only the E37 control can receive one planned pause."""
+"""PyCharm entry point. Only the independent control can receive one planned pause."""
 import hashlib
 import sys
 import threading
@@ -17,7 +17,7 @@ def make_job(arm):
 
 
 def planned(state,entry,blocked):
-    return (not blocked and state["experiment"]=="V2.3-E37-independent"
+    return (not blocked and state["experiment"] in ("V2.3-E37-independent","V2.3-E57-independent")
             and entry["attempt"]==1 and entry["steps"]==2016)
 
 
@@ -25,7 +25,7 @@ class Observer(queue.Observer):
     token=None
 
     def stopping(self):
-        if super().stopping() or monitor.read(BASE/"stop.json")==self.token:
+        if super().stopping() or monitor.read(self.root.parent/"stop.json")==self.token:
             self.job["blocked"]=True
             return True
         if planned(self.state,self.job,False):
@@ -41,16 +41,16 @@ def resumable(state,key,blocked):
             and entry["checkpoint"]==2016)
 
 
-def run_arm(arm,token,services):
-    root=BASE/arm
+def run_arm(arm,token,services,base=BASE,factory=make_job):
+    root=base/arm
     key="D04-"+arm+"-42"
-    exp="V2.3-E37-"+arm
-    job=make_job(arm)
+    exp=f"V2.3-{base.name}-{arm}"
+    job=factory(arm)
     status=root/"logs/status.json"
     identity=job.identity()
     digest=hashlib.sha256(monitor.encode(identity).encode()).hexdigest()
     def stopped():
-        return monitor.read(BASE/"stop.json")==token
+        return monitor.read(base/"stop.json")==token
     state=monitor.read(status)
     if state:
         if state["digest"]!=digest:
@@ -94,39 +94,39 @@ def run_arm(arm,token,services):
     return False
 
 
-def main(action):
+def main(action,base=BASE,factory=make_job):
     if action=="status":
         for arm in ARMS:
-            print(arm,monitor.read(BASE/arm/"logs/status.json"))
+            print(arm,monitor.read(base/arm/"logs/status.json"))
         return
     if action=="stop":
-        token=monitor.read(BASE/"active.json")
+        token=monitor.read(base/"active.json")
         if not token:
-            raise ValueError("no active E37")
-        monitor.atomic(BASE/"stop.json",token)
-        print("E37 stop requested",flush=True)
+            raise ValueError(f"no active {base.name}")
+        monitor.atomic(base/"stop.json",token)
+        print(f"{base.name} stop requested",flush=True)
         return
     if action not in ("start","resume") or not torch.cuda.is_available():
         raise ValueError(action)
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
-    monitor.PAGE=monitor.PAGE.replace("V22","V2.3 D04 E37")
+    monitor.PAGE=monitor.PAGE.replace("V22",f"V2.3 D04 {base.name}")
     with ExitStack() as services:
         with queue.exclusive():
-            exists=any((BASE/a/"logs/status.json").exists() for a in ARMS)
+            exists=any((base/a/"logs/status.json").exists() for a in ARMS)
             if exists!=(action=="resume"):
                 raise ValueError("wrong start/resume choice")
             Observer.token=uuid.uuid4().hex
-            monitor.atomic(BASE/"active.json",Observer.token)
+            monitor.atomic(base/"active.json",Observer.token)
             try:
                 check()
                 for arm in ARMS:
-                    if not run_arm(arm,Observer.token,services):
-                        print("E37 stopped",arm,flush=True)
+                    if not run_arm(arm,Observer.token,services,base,factory):
+                        print(f"{base.name} stopped",arm,flush=True)
                         return
             finally:
-                monitor.atomic(BASE/"active.json",None)
-        print("E37 finished. Read-only review for 15 minutes.",flush=True)
+                monitor.atomic(base/"active.json",None)
+        print(f"{base.name} finished. Read-only review for 15 minutes.",flush=True)
         time.sleep(900)
 
 
