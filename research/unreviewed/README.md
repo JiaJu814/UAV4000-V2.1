@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[129 · E38 两组触北后均未脱离](../../experiments/V2.3/E38_residence/report.md) · 当前接续 [E39_tangent](../../experiments/V2.3/E39_tangent/plan.md)。
+
+
 [128 · E37 持续探索仍贴边](../../experiments/V2.3/E37_pilot/report.md) · 当前接续 [E38_residence](../../experiments/V2.3/E38_residence/plan.md)。
 
 

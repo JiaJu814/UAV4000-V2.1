@@ -1,0 +1,6 @@
+{
+  "source": "V2.3-E37",
+  "threshold_m": 5,
+  "steps": 600,
+  "training": false
+}
