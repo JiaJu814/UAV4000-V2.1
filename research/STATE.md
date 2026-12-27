@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[131 · E39 持续组全部停在东北角区](../experiments/V2.3/E39_tangent/report.md) · 当前接续 [E40_commands](../experiments/V2.3/E40_commands/plan.md)。
+
+
 [129 · E38 两组触北后均未脱离](../experiments/V2.3/E38_residence/report.md) · 当前接续 [E39_tangent](../experiments/V2.3/E39_tangent/plan.md)。
 
 

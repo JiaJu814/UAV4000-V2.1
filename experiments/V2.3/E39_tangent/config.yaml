@@ -1,0 +1,6 @@
+{
+  "source": "E37",
+  "threshold_m": 5,
+  "tail_transitions": 120,
+  "training": false
+}
