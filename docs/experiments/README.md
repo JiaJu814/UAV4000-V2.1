@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[118 · E33 乱序小批条件概率通过](../../experiments/V2.3/E33_shuffle/report.md) · 当前接续 [E34_update](../../experiments/V2.3/E34_update/plan.md)。
+
+
 [116 · E32 价值输入的合成反例](../../experiments/V2.3/E32_history_value/report.md) · 当前接续 [E33_shuffle](../../experiments/V2.3/E33_shuffle/plan.md)。
 
 

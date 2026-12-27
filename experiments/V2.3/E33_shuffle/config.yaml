@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "lanes": 2,
+  "length": 12,
+  "start": 5,
+  "batch": 4,
+  "rho": [
+    0,
+    0.85
+  ],
+  "tolerance": 0.0001
+}
