@@ -1,0 +1,1 @@
+{"arm": "unassisted", "maps": [21000, 21004], "sigma": [0, 2, 5], "steps": 120, "seed": 42, "trajectory": "E08", "device": "cpu", "tolerance": 1e-06}

@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[E10 倒序误差通过，接续 E11 独立进程重放](../../experiments/V2.3/E10_encoder/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
+
+
 [E09 环境恢复 15/15，接续 E10_encoder/plan.md](../../experiments/V2.3/E09_restore/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
 
 

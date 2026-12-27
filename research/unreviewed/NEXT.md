@@ -1,5 +1,11 @@
 # 无人机研究接续表 · 全部待审查
 
+当前接续 · [E11 重放方案](../../experiments/V2.3/E11_replay/plan.md)。E08–E10 已完成。先验策略进程恢复，再验学习器、三端监控与同预算对照。禁止重跑旧 E06 或把辅助定位混入无辅助组。
+
+
+[E10 倒序误差通过，接续 E11 独立进程重放](../../experiments/V2.3/E10_encoder/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
+
+
 [E09 环境恢复 15/15，接续 E10_encoder/plan.md](../../experiments/V2.3/E09_restore/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
 
 
