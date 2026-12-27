@@ -1,0 +1,11 @@
+{
+  "source": "E61",
+  "thresholds_s": [
+    30,
+    60,
+    120
+  ],
+  "north_m": 5,
+  "radius": 600,
+  "training": 0
+}
