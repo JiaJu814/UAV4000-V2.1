@@ -1,0 +1,8 @@
+{
+  "source": "E91",
+  "seed": 42,
+  "sigma": 0,
+  "train": 0,
+  "margin_m": 600,
+  "threshold": 0.5
+}
