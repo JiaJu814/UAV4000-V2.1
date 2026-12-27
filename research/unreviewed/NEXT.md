@@ -1,5 +1,8 @@
 # 无人机研究接续表 · 全部待审查
 
+[173 · E77 覆盖图编码主导独立组饱和](../../experiments/V2.3/E77_parts/report.md) · 当前接续 [E78_blank](../../experiments/V2.3/E78_blank/plan.md)。
+
+
 [172 · E76 独立组隐藏层饱和与节点响应衰减](../../experiments/V2.3/E76_swap/report.md) · 当前接续 [E77_parts](../../experiments/V2.3/E77_parts/plan.md)。
 
 
