@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[113 · E31 两路历史恢复一致](../experiments/V2.3/E31_context/report.md) · 当前接续 [E32_history_value](../experiments/V2.3/E32_history_value/plan.md)。
+
+
 [111 · E30 条件似然与梯度核验](../experiments/V2.3/E30_likelihood/report.md) · 当前接续 [E31_context](../experiments/V2.3/E31_context/plan.md)。
 
 
