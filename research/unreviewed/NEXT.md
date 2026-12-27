@@ -1,5 +1,8 @@
 # 无人机研究接续表 · 全部待审查
 
+[140 · E48 保持反射扩大访问范围，粗网格漏掉局部往返](../../experiments/V2.3/E48_revisit/report.md) · 当前接续 [E49_reversal](../../experiments/V2.3/E49_reversal/plan.md)。
+
+
 [139 · E47 保持反射改善采集，瞬时反射引发局部往返](../../experiments/V2.3/E47_reflection/report.md) · 当前接续 [E48_revisit](../../experiments/V2.3/E48_revisit/plan.md)。
 
 
