@@ -1,5 +1,8 @@
 # 无人机研究接续表 · 全部待审查
 
+[E09 环境恢复 15/15，接续 E10_encoder/plan.md](../../experiments/V2.3/E09_restore/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
+
+
 [E08 公开接口 18000 步核验通过，接续 E09 环境恢复](../../experiments/V2.3/E08_public/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
 
 

@@ -1,0 +1,17 @@
+test_invalid (v23_fog.test_boundary.Boundary.test_invalid) ... ok
+test_mirror (v23_fog.test_boundary.Boundary.test_mirror) ... ok
+test_order_and_history (v23_fog.test_boundary.Boundary.test_order_and_history) ... ok
+test_restore (v23_fog.test_boundary.Boundary.test_restore) ... ok
+test_foreign (v23_fog.test_checkpoint.Recovery.test_foreign) ... ok
+test_invalid (v23_fog.test_checkpoint.Recovery.test_invalid) ... ok
+test_job (v23_fog.test_checkpoint.Recovery.test_job) ... ok
+test_previous (v23_fog.test_checkpoint.Recovery.test_previous) ... ok
+test_public_equivalence (v23_fog.test_public.PublicBoundary.test_public_equivalence) ... ok
+test_reset_and_handshake (v23_fog.test_public.PublicBoundary.test_reset_and_handshake) ... ok
+test_split_and_shape (v23_fog.test_public.PublicBoundary.test_split_and_shape) ... ok
+test_terminal (v23_fog.test_public.PublicBoundary.test_terminal) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.093s
+
+OK
