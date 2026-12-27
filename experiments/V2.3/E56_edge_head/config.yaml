@@ -1,0 +1,11 @@
+{
+  "source": "E36",
+  "training": "synthetic",
+  "seed": 42,
+  "device": "cuda",
+  "rho": [
+    0,
+    0.85
+  ],
+  "width_m": 600
+}

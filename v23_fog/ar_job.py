@@ -10,13 +10,14 @@ from .update import gae
 
 
 class ARLearner:
+    update_cls=ARUpdate
     parts=("actor",)
 
     def __init__(self,job):
         self.job=job
         self.cfg=job.cfg.network.schedule
         torch.manual_seed(job.seed)
-        self.u=ARUpdate(job.seed,job.rho,job.device)
+        self.u=self.update_cls(job.seed,job.rho,job.device)
         self.actor=self.u.model
         self.ctx=Context(job.rho,job.seed,job.device)
         self.pending=[]

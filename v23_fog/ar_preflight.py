@@ -10,9 +10,9 @@ from .ablation import save
 from v22_fog.networks import weight_hash
 
 
-def build(rho):
+def build(rho,update_cls=ARUpdate):
     torch.manual_seed(42)
-    u=ARUpdate(42,rho,"cuda")
+    u=update_cls(42,rho,"cuda")
     h=weight_hash(u.model)
     ctx=Context(rho,42,"cuda")
     g=torch.Generator(device="cuda").manual_seed(42)
@@ -31,14 +31,14 @@ def build(rho):
     return u,ctx,h,x
 
 
-def audit(rho):
-    u,c,h,x=build(rho)
+def audit(rho,update_cls=ARUpdate):
+    u,c,h,x=build(rho,update_cls)
     u.step()
     with TemporaryDirectory() as tmp:
-        job=dict(schema="D04/preflight/1",rho=rho,seed=42)
+        job=dict(schema=update_cls.schema,rho=rho,seed=42)
         cp.save(tmp,job,dict(update=u.snapshot(),context=c.snapshot()))
         state,_=cp.restore(tmp,job)
-    b=ARUpdate.restore(state["update"],rho=rho,device="cuda")
+    b=update_cls.restore(state["update"],rho=rho,device="cuda")
     other=Context(rho,999,"cuda")
     other.restore(state["context"],16)
     rows=[]
@@ -54,6 +54,8 @@ def audit(rho):
             or not equal(c.sample(u.model,x,reset),other.sample(b.model,x,reset))
             or not equal(c.snapshot(),other.snapshot())):
         raise ValueError("end state")
+    if hasattr(u.model,"edge"):
+        assert u.model.edge.detach().abs().sum()>0
     return h,rows
 
 

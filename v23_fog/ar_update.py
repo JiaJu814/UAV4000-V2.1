@@ -20,11 +20,14 @@ class ARPolicy(Policy):
 
 
 class ARUpdate(Update):
+    policy_cls=ARPolicy
+    schema="D04/ar-update/1"
+
     def __init__(self,seed,rho,device="cpu"):
         if not 0<=rho<1:
             raise ValueError("bad correlation")
         self.rho=rho
-        self.model=ARPolicy().to(device)
+        self.model=self.policy_cls().to(device)
         self.opt=torch.optim.Adam(self.model.parameters(),lr=.0003)
         self.rng=torch.Generator().manual_seed(seed)
         self.cursor=0
@@ -59,11 +62,11 @@ class ARUpdate(Update):
         return float(loss.detach()),float(norm)
 
     def snapshot(self):
-        return dict(super().snapshot(),schema="D04/ar-update/1",rho=self.rho)
+        return dict(super().snapshot(),schema=self.schema,rho=self.rho)
 
     @classmethod
     def restore(cls,s,*,rho,device="cpu"):
-        if s["schema"]!="D04/ar-update/1" or rho!=s["rho"]:
+        if s["schema"]!=cls.schema or rho!=s["rho"]:
             raise ValueError("wrong AR update")
         order,data=s["order"],s["data"]
         if (len(data)!=12 or order.ndim!=2 or not order.numel() or order.dtype!=torch.long

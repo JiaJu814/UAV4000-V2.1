@@ -1,5 +1,8 @@
 # 方案为什么这样选
 
+[148 · E56 可学习边界支路合成恢复通过](../experiments/V2.3/E56_edge_head/report.md) · 当前接续 [E57_edge_pilot](../experiments/V2.3/E57_edge_pilot/plan.md)。
+
+
 [147 · E55 末轮采样减少近边步，仍未成功](../experiments/V2.3/E55_train_gap/report.md) · 当前接续 [E56_edge_head](../experiments/V2.3/E56_edge_head/plan.md)。
 
 
