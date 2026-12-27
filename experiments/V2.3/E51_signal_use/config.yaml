@@ -1,0 +1,8 @@
+{
+  "source": "E47",
+  "training": false,
+  "sigma_db": 0,
+  "constant_dbm": -90,
+  "seed": 42,
+  "device": "cuda"
+}

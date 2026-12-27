@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[143 · E51 首次应答后动作改变，强度收益未证实](../experiments/V2.3/E51_signal_use/report.md) · 当前接续 [E52_node_pairs](../experiments/V2.3/E52_node_pairs/plan.md)。
+
+
 [142 · E50 测量噪声下保持反射仍提高采集，未实现全采](../experiments/V2.3/E50_closed_noise/report.md) · 当前接续 [E51_signal_use](../experiments/V2.3/E51_signal_use/plan.md)。
 
 

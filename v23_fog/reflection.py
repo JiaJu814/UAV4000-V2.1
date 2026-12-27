@@ -34,7 +34,9 @@ class Reflect:
 
 
 @torch.no_grad()
-def run(arm,mode,*,sigma=0,capture=None):
+def run(arm,mode,*,sigma=0,capture=None,constant=None):
+    if constant is not None and sigma:
+        raise ValueError("incompatible controls")
     if sigma not in (0,2,5) or bool(sigma)!=(capture is not None):
         raise ValueError("unregistered replay")
     job=make_job(arm)
@@ -61,7 +63,8 @@ def run(arm,mode,*,sigma=0,capture=None):
     for t in range(600):
         if not active:
             break
-        raw=model.act(pack([frames[i] for i in active],"cuda"))[0].cpu().numpy()
+        inputs=[frames[i] if constant is None else constant(i,t,frames[i]) for i in active]
+        raw=model.act(pack(inputs,"cuda"))[0].cpu().numpy()
         following=[]
         for i,a in zip(active,raw,strict=True):
             u=controllers[i](frames[i].own[:2],a)
@@ -85,7 +88,7 @@ def run(arm,mode,*,sigma=0,capture=None):
         n=int(steps[i])
         p=pos[i,:n+1]
         assert r["map_seed"]==orig["map_seed"]==23000+i and r["map_hashes"]==orig["map_hashes"]
-        if mode=="none" and not sigma:
+        if mode=="none" and not sigma and constant is None:
             assert np.array_equal(p,orig["path_m"]) and r["r_train"]==orig["r_train"]
         assert np.isclose(1-left[i,n].sum()/left[i,0].sum(),r["service_fraction"],atol=1e-7,rtol=0)
         dist,seconds=approach(p,nodes[i],left[i,:n+1])
@@ -102,6 +105,8 @@ def run(arm,mode,*,sigma=0,capture=None):
                          flips=controllers[i].events,meters=dist,seconds=seconds))
     assert weight_hash(model)==dev["actor_sha256"]
     dest=BASE.parent/"E50"/str(sigma) if sigma else BASE.parent/"E47"
+    if constant is not None:
+        dest=BASE.parent/"E51"
     dest.mkdir(parents=True,exist_ok=True)
     np.savez_compressed(dest/f"{arm}-{mode}.npz",pos=pos,left=left,nodes=nodes,steps=steps,actions=actions)
     return rows
