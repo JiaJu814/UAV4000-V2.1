@@ -1,0 +1,11 @@
+{
+  "source": [
+    "E65",
+    "E70"
+  ],
+  "arm": "persistent",
+  "seed": 42,
+  "train": 0,
+  "east_m": 5,
+  "retreat_m": 100
+}

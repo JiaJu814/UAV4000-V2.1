@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[166 · E71 两种策略到达东界后几乎不再采集](../experiments/V2.3/E71_east/report.md) · 当前接续 [E72_zero](../experiments/V2.3/E72_zero/plan.md)。
+
+
 [165 · E70 北界停滞消失，东界仍占约半程](../experiments/V2.3/E70_closed/report.md) · 当前接续 [E71_east](../experiments/V2.3/E71_east/plan.md)。
 
 
