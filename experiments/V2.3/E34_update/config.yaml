@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "rho": [
+    0,
+    0.85
+  ],
+  "lanes": 2,
+  "steps": 12,
+  "batch": 4,
+  "epochs": 2,
+  "cut": 1
+}

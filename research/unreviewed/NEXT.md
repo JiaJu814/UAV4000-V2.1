@@ -1,5 +1,8 @@
 # 无人机研究接续表 · 全部待审查
 
+[120 · E34 条件更新断点一致](../../experiments/V2.3/E34_update/report.md) · 当前接续 [E35_bridge](../../experiments/V2.3/E35_bridge/plan.md)。
+
+
 [118 · E33 乱序小批条件概率通过](../../experiments/V2.3/E33_shuffle/report.md) · 当前接续 [E34_update](../../experiments/V2.3/E34_update/plan.md)。
 
 
