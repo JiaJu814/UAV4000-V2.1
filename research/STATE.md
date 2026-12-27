@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[139 · E47 保持反射改善采集，瞬时反射引发局部往返](../experiments/V2.3/E47_reflection/report.md) · 当前接续 [E48_revisit](../experiments/V2.3/E48_revisit/plan.md)。
+
+
 [138 · E46 触北后新增覆盖骤降](../experiments/V2.3/E46_yield/report.md) · 当前接续 [E47_reflection](../experiments/V2.3/E47_reflection/plan.md)。
 
 
