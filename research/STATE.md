@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[186 · E90 独立组全部完整询问都靠近边界](../experiments/V2.3/E90_departure/report.md) · 当前接续 [E91_margin](../experiments/V2.3/E91_margin/plan.md)。
+
+
 [185 · E89 独立组近半询问足迹位于图外](../experiments/V2.3/E89_outside/report.md) · 当前接续 [E90_departure](../experiments/V2.3/E90_departure/plan.md)。
 
 
