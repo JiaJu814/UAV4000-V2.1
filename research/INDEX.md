@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[151 · E58 新支路减小向北动作，未改方向](../experiments/V2.3/E58_edge_terms/report.md) · 当前接续 [E59_slide](../experiments/V2.3/E59_slide/plan.md)。
+
+
 [150 · E57 边界特征先导结束，贴边加重](../experiments/V2.3/E57_edge_pilot/report.md) · 当前接续 [E58_edge_terms](../experiments/V2.3/E58_edge_terms/plan.md)。
 
 
