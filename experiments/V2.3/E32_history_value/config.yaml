@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "rho": [
+    0,
+    0.85
+  ],
+  "order": [
+    64,
+    128
+  ],
+  "tolerance": 1e-08
+}

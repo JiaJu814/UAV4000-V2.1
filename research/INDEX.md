@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[116 · E32 价值输入的合成反例](../experiments/V2.3/E32_history_value/report.md) · 当前接续 [E33_shuffle](../experiments/V2.3/E33_shuffle/plan.md)。
+
+
 [113 · E31 两路历史恢复一致](../experiments/V2.3/E31_context/report.md) · 当前接续 [E32_history_value](../experiments/V2.3/E32_history_value/plan.md)。
 
 
