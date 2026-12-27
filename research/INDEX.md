@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[167 · E72 零均值双头通过合成预检](../experiments/V2.3/E72_zero/report.md) · 当前接续 [E73_zero_pilot](../experiments/V2.3/E73_zero_pilot/plan.md)。
+
+
 [166 · E71 两种策略到达东界后几乎不再采集](../experiments/V2.3/E71_east/report.md) · 当前接续 [E72_zero](../experiments/V2.3/E72_zero/plan.md)。
 
 

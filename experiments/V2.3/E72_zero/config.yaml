@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "lanes": 16,
+  "ticks": 125,
+  "rho": [
+    0,
+    0.85
+  ],
+  "batch": 100,
+  "epochs": 5,
+  "training_flights": 0
+}
