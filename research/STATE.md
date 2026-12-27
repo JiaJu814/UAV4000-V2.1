@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[184 · E88 持续组仅 42 图越过半覆盖必要路程](../experiments/V2.3/E88_area/report.md) · 当前接续 [E89_outside](../experiments/V2.3/E89_outside/plan.md)。
+
+
 [183 · E87 六次入圈落在最后一次询问之后](../experiments/V2.3/E87_windows/report.md) · 当前接续 [E88_area](../experiments/V2.3/E88_area/plan.md)。
 
 
