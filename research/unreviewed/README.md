@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[144 · E52 采完数相同的配对没有更换节点](../../experiments/V2.3/E52_node_pairs/report.md) · 当前接续 [E53_contact](../../experiments/V2.3/E53_contact/plan.md)。
+
+
 [143 · E51 首次应答后动作改变，强度收益未证实](../../experiments/V2.3/E51_signal_use/report.md) · 当前接续 [E52_node_pairs](../../experiments/V2.3/E52_node_pairs/plan.md)。
 
 
