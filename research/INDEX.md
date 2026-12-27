@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[90 · E20 触边后每步均触发惩罚](../experiments/V2.3/E20_reward/report.md) · 当前接续 [E21_exposure](../experiments/V2.3/E21_exposure/plan.md)。
+
+
 [88 · E19 末层偏置不能单独解释贴边](../experiments/V2.3/E19_heading/report.md) · 当前接续 [E20_reward](../experiments/V2.3/E20_reward/plan.md)。
 
 
