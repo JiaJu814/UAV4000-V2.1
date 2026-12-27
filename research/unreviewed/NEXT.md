@@ -1,5 +1,11 @@
 # 无人机研究接续表 · 全部待审查
 
+当前接续 · [E12_update](../../experiments/V2.3/E12_update/plan.md)。360 步摘要一致，18 项单测通过，6 行网页复核。按 E12 先用合成批次验证优化器恢复，不扩批或启封。
+
+
+[72 · E11 跨进程重放通过，接续 E12_update](../../experiments/V2.3/E11_replay/report.md) · [本轮讨论与决策](../../research/unreviewed/JOURNAL.md)。
+
+
 当前接续 · [E11 重放方案](../../experiments/V2.3/E11_replay/plan.md)。E08–E10 已完成。先验策略进程恢复，再验学习器、三端监控与同预算对照。禁止重跑旧 E06 或把辅助定位混入无辅助组。
 
 

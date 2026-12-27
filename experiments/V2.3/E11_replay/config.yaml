@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "child_seed": 999,
+  "maps": [
+    21000,
+    21003
+  ],
+  "sigma": [
+    0,
+    2,
+    5
+  ],
+  "steps": 120,
+  "cut": 60,
+  "device": "cpu",
+  "threads": 1
+}

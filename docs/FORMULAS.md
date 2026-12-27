@@ -1,5 +1,8 @@
 # UAV4000 数学模型与推导
 
+D04 E11 · v23_fog/policy.py 用 u=tanh(z)，log π(u)=Σ[log N(z;μ,σ²)−2(log 2−z−softplus(−2z))]。由 1−tanh²(z) 的雅可比得到，避免饱和反解。仅指送入环境的二维动作，后续物理限幅不参与密度。test_policy 与普通区间直接公式核对。
+
+
 D04 E10 · h = concat(own, Σᵢ 1[dᵢ>0] φ(serviceᵢ, masked_historyᵢ)/20, CNN(coverage/100))。φ 共享，历史保留包有效位，d 为已公开需求。输出 11+64+64 维。
 
 
