@@ -1,5 +1,8 @@
 # 无人机研究接续表 · 全部待审查
 
+[134 · E42 四次应答时均已采完](../../experiments/V2.3/E42_radio/report.md) · 当前接续 [E43_radio_noise](../../experiments/V2.3/E43_radio_noise/plan.md)。
+
+
 [133 · E41 严格角点 22362 步全被裁剪](../../experiments/V2.3/E41_clip/report.md) · 当前接续 [E42_radio](../../experiments/V2.3/E42_radio/plan.md)。
 
 
