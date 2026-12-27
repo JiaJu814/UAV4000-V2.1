@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[109 · E29 带噪整程对照](../../experiments/V2.3/E29_noise_pair/report.md) · 当前接续 [E30_likelihood](../../experiments/V2.3/E30_likelihood/plan.md)。
+
+
 [107 · E28 整程覆盖增加但任务仍失败](../../experiments/V2.3/E28_mission/report.md) · 当前接续 [E29_noise_pair](../../experiments/V2.3/E29_noise_pair/plan.md)。
 
 
