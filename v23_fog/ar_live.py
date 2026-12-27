@@ -17,7 +17,7 @@ def make_job(arm):
 
 
 def planned(state,entry,blocked):
-    return (not blocked and state["experiment"] in ("V2.3-E37-independent","V2.3-E57-independent","V2.3-E65-independent")
+    return (not blocked and state["experiment"] in ("V2.3-E37-independent","V2.3-E57-independent","V2.3-E65-independent","V2.3-E73-independent")
             and entry["attempt"]==1 and entry["steps"]==2016)
 
 
