@@ -1,0 +1,8 @@
+{
+  "source": "E40",
+  "sigma_db": [
+    2,
+    5
+  ],
+  "training": false
+}
