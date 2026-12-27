@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[107 · E28 整程覆盖增加但任务仍失败](../../experiments/V2.3/E28_mission/report.md) · 当前接续 [E29_noise_pair](../../experiments/V2.3/E29_noise_pair/plan.md)。
+
+
 [105 · E27 连续探索短时脱边](../../experiments/V2.3/E27_persistence/report.md) · 当前接续 [E28_mission](../../experiments/V2.3/E28_mission/plan.md)。
 
 
