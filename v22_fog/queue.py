@@ -317,7 +317,7 @@ def restore_job(folder, job, entry):
     return None
 
 
-def dispatch(root, jobs, digest, *, resume, expand, quick, writer_cls, urls, experiment="V2.2-E01"):
+def dispatch(root, jobs, digest, *, resume, expand, quick, writer_cls, urls, experiment="V2.2-E01", observer_cls=Observer):
     path = root / "logs/status.json"
     state = monitor.read(path)
     if resume:
@@ -390,7 +390,7 @@ def dispatch(root, jobs, digest, *, resume, expand, quick, writer_cls, urls, exp
             publish(root, state)
             tb = root / "tensorboard" / key / str(entry["attempt"])
             with writer_cls(log_dir=str(tb)) as writer:
-                observer = Observer(root, state, writer)
+                observer = observer_cls(root, state, writer)
                 entry["status"] = observer.run(job, folder, folder.exists())
                 if entry["status"] != "finished" or observer.stopping():
                     state["state"] = "paused"
