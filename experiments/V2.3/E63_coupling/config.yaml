@@ -1,0 +1,10 @@
+{
+  "source": [
+    "E37",
+    "E57"
+  ],
+  "seed": 42,
+  "north_m": 5,
+  "train": 0,
+  "frames": 120000
+}
