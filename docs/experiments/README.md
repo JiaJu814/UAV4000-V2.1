@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[94 · E22 末次更新增强外向指令](../../experiments/V2.3/E22_shift/report.md) · 当前接续 [E23_gradient](../../experiments/V2.3/E23_gradient/plan.md)。
+
+
 [92 · E21 最后一批未触边](../../experiments/V2.3/E21_exposure/report.md) · 当前接续 [E22_shift](../../experiments/V2.3/E22_shift/plan.md)。
 
 
