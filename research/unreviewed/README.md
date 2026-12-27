@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[178 · E82 归一化模型的采样与更新恢复通过](../../experiments/V2.3/E82_norm_check/report.md) · 当前接续 [E83_norm_pilot](../../experiments/V2.3/E83_norm_pilot/plan.md)。
+
+
 [177 · E81 归一化消除饱和，角点动作仍朝外](../../experiments/V2.3/E81_norm/report.md) · 当前接续 [E82_norm_check](../../experiments/V2.3/E82_norm_check/plan.md)。
 
 
