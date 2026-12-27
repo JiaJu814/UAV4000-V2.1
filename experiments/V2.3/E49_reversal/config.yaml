@@ -1,0 +1,10 @@
+{
+  "source": "E47",
+  "training": false,
+  "threshold_cm": [
+    1,
+    10,
+    100
+  ],
+  "tail": 120
+}

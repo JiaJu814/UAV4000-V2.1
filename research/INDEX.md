@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[141 · E49 瞬时反射反复掉头，保持反射减少往返](../experiments/V2.3/E49_reversal/report.md) · 当前接续 [E50_closed_noise](../experiments/V2.3/E50_closed_noise/plan.md)。
+
+
 [140 · E48 保持反射扩大访问范围，粗网格漏掉局部往返](../experiments/V2.3/E48_revisit/report.md) · 当前接续 [E49_reversal](../experiments/V2.3/E49_reversal/plan.md)。
 
 
