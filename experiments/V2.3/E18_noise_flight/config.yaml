@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "maps": [
+    23000,
+    23049
+  ],
+  "sigma": [
+    0,
+    2,
+    5
+  ],
+  "steps": 600,
+  "baseline": "E15",
+  "training": false
+}
