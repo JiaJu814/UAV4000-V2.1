@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="zh"><meta charset="utf-8"><title>北界之后 · V2.3 E37–41</title>
+<style>body{margin:auto;padding:3%;max-width:1160px;font:16px/1.6 system-ui;background:#f6f7f1;color:#172e42}section,article{background:white;border:1px solid #d8dfdf;border-radius:12px;padding:18px;margin:16px 0}button,select,input{font:inherit;margin:5px;padding:4px;accent-color:#087678}button{background:#153956;color:white;border-radius:6px;border:none;padding:6px 10px}canvas,img{width:100%;height:auto}table{border-collapse:collapse;width:100%}td,th{padding:6px;text-align:right;border-bottom:1px solid #ddd}main{display:grid;grid-template-columns:3fr 2fr;gap:20px}section{overflow:auto}small{color:#556676}@media(max-width:790px){main{display:block}}</style>
+<small>UAV4000 / V2.3 · E37–41　未审查　无辅助规划</small>
+<h1>到达东北角后，策略仍在向外推</h1>
+<p>两组总计 22,362 次从严格东北角出发，实际动作全部被边界裁剪，整步静止。相同状态下单步反向均可移动。没有验证改策略后的任务收益。</p>
+<section>DJI M3E · 600 m · PPO · 种子 42 · 固定询问 · 0 dB 测量噪声 · 各训练 12,000 步，末轮开发图配对评估。下表只有一个训练种子，亦为最差种子，标准差不可估。全部超时，未评测独立测试集。
+<table><tr><th>探索</th><th>成功</th><th>全采</th><th>采集率</th><th>服务</th><th>交付节点/MJ</th><th>接近 m/s</th><th>均耗 kJ</th></tr>
+<tr><td>独立</td><td>0/50</td><td>0/50</td><td>38.5%</td><td>38.44%</td><td>0</td><td>1.33447</td><td>164.38</td></tr>
+<tr><td>持续</td><td>0/50</td><td>0/50</td><td>39.0%</td><td>38.89%</td><td>0</td><td>1.33453</td><td>168.26</td></tr></table>
+<small>接近速度只用于离线诊断。每步固定起点最近的未采完节点，距离大于 100 米才计入，净接近距离之和除以相应总秒数。仅一个开发点，不能判定收敛。</small></section>
+<section><h2>同图回放</h2>
+<label>开发图 <select id="map"></select></label><label>服务状态取自 <select id="arm"><option>独立</option><option>持续</option></select></label><label><input id="zoom" type="checkbox">东北角放大</label>
+<main><div><canvas id="plot" width="850" height="850" aria-label="配对飞行路径和节点接收状态"></canvas>
+<button id="play">播放</button><button id="end">终点</button><button id="save">保存 PNG</button>
+<input id="tick" aria-label="步号" type="range" min="0" max="600" value="600" style="width:95%"></div>
+<div><b style="color:#146ba4">蓝线 独立</b>　<b style="color:#c34210">橙线 持续</b><p>方块为基地，实心圆为当前位置，虚线为所选组通信圆。灰色节点未接收，紫色部分接收，绿色采完。节点真值只供审查，策略看不到节点坐标。</p>
+<div id="info"></div><details><summary>各节点剩余接收需求（秒）</summary><div id="needs"></div></details><p>时间为仿真时间。滑动至第 0 步查看起点，初始显示终点。</p><button id="export">导出当前地图 CSV</button></div></main></section>
+<section><h2>训练与末轮评估</h2><img src="data:image/png;base64,IMAGE_DATA" alt="训练损失、奖励、末轮成功率及严格角点静止步数分布"><p>奖励仅在 9600 步有一次回合汇总。E40 加载末轮权重推理，E41 仅离线改变单步动作。原始检查点留在本机。</p></section>
+<script>
+const data=TRACE_DATA, $=id=>document.getElementById(id), cv=$('plot'),ctx=cv.getContext('2d'),tick=$('tick'),sel=$('map');
+for(let i=0;i<50;i++)sel.add(new Option(23000+i,i))
+let timer;
+function draw(){
+const t=+tick.value,j=+sel.value,a=$('arm').selectedIndex,z=$('zoom').checked,scale=z?1.5:.19,low=z?3500:0,X=x=>45+(x-low)*scale,Y=y=>805-(y-low)*scale;
+ctx.fillStyle='white';ctx.fillRect(0,0,850,850);ctx.strokeStyle='#899dab';ctx.strokeRect(45,Y(4000),X(4000)-45,805-Y(4000));ctx.font='18px sans-serif';ctx.fillStyle='#1a3345';ctx.fillText(z?'东北角 · 500 m × 500 m':'北 ↑     4 km × 4 km',45,30);ctx.fillRect(45,829,(z?100:500)*scale,3);ctx.fillText(z?'100 m':'500 m',220,835);if(!z)ctx.fillRect(36,796,18,18);
+const r=data[a][j],left=r.need.slice();
+for(const [step,i,n] of r.events){if(step>t)break;left[i]=n}
+ctx.save();ctx.beginPath();ctx.rect(45,Y(4000),X(4000)-45,805-Y(4000));ctx.clip();
+const circle=(p,radius,fill)=>{ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),radius,0,Math.PI*2);fill?ctx.fill():ctx.stroke()};
+ctx.setLineDash([8,6]);ctx.lineWidth=2;circle(r.pos[t],600*scale,false);ctx.setLineDash([]);
+for(let i=0;i<20;i++){ctx.fillStyle=left[i]<=1e-8?'#058755':left[i]<r.need[i]?'#8343bd':'#939ba8';circle(r.nodes[i],7,true);ctx.fillText(i+1,X(r.nodes[i][0])+8,Y(r.nodes[i][1]))}
+for(let b of [1-a,a]){ctx.lineWidth=b==a?4:3;ctx.strokeStyle=ctx.fillStyle=b?'#c34210':'#146ba4';ctx.beginPath();data[b][j].pos.slice(0,t+1).forEach(([x,y])=>ctx.lineTo(X(x),Y(y)));ctx.stroke();circle(data[b][j].pos[t],b==a?9:13,true)}
+ctx.restore();const sum=x=>x.reduce((s,v)=>s+v,0);
+$('info').textContent='第 '+t+' / 600 步 · 已用 '+2.5*t+' 秒 · 剩余 '+2.5*(600-t)+' 秒 · 服务 '+(100*(1-sum(left)/sum(r.need))).toFixed(2)+'% · 采完 '+left.filter(v=>v<=1e-8).length+'/20 · 位置 '+r.pos[t].join(', ')+' m';
+$('needs').textContent=left.map((v,i)=>(i+1)+' 号 '+v.toFixed(2)).join(' / ');
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+$('play').onclick=()=>{if(timer)return pause();if(+tick.value===600)tick.value=0;$('play').textContent='暂停';timer=setInterval(()=>{tick.value=+tick.value+1;draw();if(+tick.value===600)pause()},40)};
+$('end').onclick=()=>{pause();tick.value=600;draw()};for(const id of ['tick','map','arm','zoom'])$(id).oninput=()=>{pause();draw()};
+function download(url,ext){const link=document.createElement('a');link.href=url;link.download='E41-'+(23000+Number(sel.value))+ext;link.click()}
+$('save').onclick=()=>download(cv.toDataURL(),'.png');
+$('export').onclick=()=>{const out=['map,arm,step,x_m,y_m'];data.forEach((arr,i)=>arr[+sel.value].pos.forEach((p,t)=>out.push([23000+Number(sel.value),i,t,...p].join(','))));download('data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+out.join('\n')),'.csv')};draw()
+</script></html>

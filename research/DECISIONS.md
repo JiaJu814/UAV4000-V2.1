@@ -1,5 +1,8 @@
 # 方案为什么这样选
 
+[133 · E41 严格角点 22362 步全被裁剪](../experiments/V2.3/E41_clip/report.md) · 当前接续 [E42_radio](../experiments/V2.3/E42_radio/plan.md)。
+
+
 [132 · E40 北带动作全部朝外](../experiments/V2.3/E40_commands/report.md) · 当前接续 [E41_clip](../experiments/V2.3/E41_clip/plan.md)。
 
 

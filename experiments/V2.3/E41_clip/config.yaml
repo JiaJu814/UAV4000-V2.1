@@ -1,0 +1,9 @@
+{
+  "source": "E40",
+  "training": false,
+  "dt_s": 2.5,
+  "corner_m": [
+    4000,
+    4000
+  ]
+}
