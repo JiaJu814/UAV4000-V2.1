@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[145 · E53 两例均有有效应答，入圈时长不能代替可服务时长](../experiments/V2.3/E53_contact/report.md) · 当前接续 [E54_budget](../experiments/V2.3/E54_budget/plan.md)。
+
+
 [144 · E52 采完数相同的配对没有更换节点](../experiments/V2.3/E52_node_pairs/report.md) · 当前接续 [E53_contact](../experiments/V2.3/E53_contact/plan.md)。
 
 
