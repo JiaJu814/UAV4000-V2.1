@@ -1,0 +1,10 @@
+{
+  "source": "E91",
+  "margin_m": 600,
+  "landing_m": 20,
+  "dt_s": 2.5,
+  "vmax": 20,
+  "amax": 2,
+  "stress": 202,
+  "train": 0
+}

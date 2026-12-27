@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[190 · E94 全程提前反射将阻断角点返航](../experiments/V2.3/E94_return/report.md) · 当前接续 [E95_release](../experiments/V2.3/E95_release/plan.md)。
+
+
 [189 · E93 独立组路程增加依赖闭环策略反馈](../experiments/V2.3/E93_feedback/report.md) · 当前接续 [E94_return](../experiments/V2.3/E94_return/plan.md)。
 
 
