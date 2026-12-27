@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[188 · E92 两组辅助覆盖增量来源不同](../experiments/V2.3/E92_prefix/report.md) · 当前接续 [E93_feedback](../experiments/V2.3/E93_feedback/plan.md)。
+
+
 [187 · E91 提前保持反射增加采完数，仍无全采返航](../experiments/V2.3/E91_margin/report.md) · 当前接续 [E92_prefix](../experiments/V2.3/E92_prefix/plan.md)。
 
 

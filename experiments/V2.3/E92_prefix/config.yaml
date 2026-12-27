@@ -1,0 +1,10 @@
+{
+  "source": "E91",
+  "modes": [
+    "latched",
+    "margin"
+  ],
+  "trigger_m": 100,
+  "seed": 42,
+  "train": 0
+}
