@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[103 · E26 随机采样未脱离 100 米](../../experiments/V2.3/E26_escape/report.md) · 当前接续 [E27_persistence](../../experiments/V2.3/E27_persistence/plan.md)。
+
+
 [101 · E25 逐一剔除仍为外向](../../experiments/V2.3/E25_lanes/report.md) · 当前接续 [E26_escape](../../experiments/V2.3/E26_escape/plan.md)。
 
 

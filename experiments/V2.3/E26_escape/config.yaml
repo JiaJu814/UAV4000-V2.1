@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "steps": 120,
+  "threshold_m": 100,
+  "maps": [
+    23000,
+    23049
+  ],
+  "training": false
+}
