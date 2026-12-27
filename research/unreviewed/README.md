@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[138 · E46 触北后新增覆盖骤降](../../experiments/V2.3/E46_yield/report.md) · 当前接续 [E47_reflection](../../experiments/V2.3/E47_reflection/plan.md)。
+
+
 [137 · E45 未发现节点全部在航线范围外](../../experiments/V2.3/E45_missed/report.md) · 当前接续 [E46_yield](../../experiments/V2.3/E46_yield/plan.md)。
 
 
