@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[170 · E74 独立组末段低速且无服务](../experiments/V2.3/E74_slow/report.md) · 当前接续 [E75_spread](../experiments/V2.3/E75_spread/plan.md)。
+
+
 [169 · E73 零均值持续组有采集增益，独立组搜索退化](../experiments/V2.3/E73_zero_pilot/report.md) · 当前接续 [E74_slow](../experiments/V2.3/E74_slow/plan.md)。
 
 
