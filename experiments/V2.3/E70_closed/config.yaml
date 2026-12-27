@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "model": "E65",
+  "arm": "persistent",
+  "steps": 30000,
+  "training": false,
+  "sigma": 0
+}

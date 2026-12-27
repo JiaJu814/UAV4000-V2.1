@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[165 · E70 北界停滞消失，东界仍占约半程](../experiments/V2.3/E70_closed/report.md) · 当前接续 [E71_east](../experiments/V2.3/E71_east/plan.md)。
+
+
 [164 · E69 持续组在北界出现向内的策略增量](../experiments/V2.3/E69_center/report.md) · 当前接续 [E70_closed](../experiments/V2.3/E70_closed/plan.md)。
 
 
