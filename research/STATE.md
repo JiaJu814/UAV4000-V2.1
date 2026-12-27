@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[174 · E78 空白覆盖图编码足以维持独立组饱和](../experiments/V2.3/E78_blank/report.md) · 当前接续 [E79_direction](../experiments/V2.3/E79_direction/plan.md)。
+
+
 [173 · E77 覆盖图编码主导独立组饱和](../experiments/V2.3/E77_parts/report.md) · 当前接续 [E78_blank](../experiments/V2.3/E78_blank/plan.md)。
 
 
