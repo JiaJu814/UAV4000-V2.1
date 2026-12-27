@@ -1,0 +1,7 @@
+{
+  "source": "E86",
+  "cases": 7,
+  "train": 0,
+  "interval_m": 100,
+  "window_s": 0.5
+}
