@@ -1,0 +1,16 @@
+{
+  "source": "E83",
+  "seed": 42,
+  "dev": [
+    23000,
+    23049
+  ],
+  "sigma": 0,
+  "train": 0,
+  "modes": [
+    "none",
+    "latched",
+    "margin"
+  ],
+  "margin_m": 600
+}
