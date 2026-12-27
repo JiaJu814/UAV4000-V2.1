@@ -1,0 +1,10 @@
+{
+  "source": [
+    "E65",
+    "E73"
+  ],
+  "seed": 42,
+  "window": 120,
+  "threshold": 0.0001,
+  "train": 0
+}
