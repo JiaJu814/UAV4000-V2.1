@@ -1,5 +1,8 @@
 # 方案为什么这样选
 
+[162 · E67 双头近正交，整网同向程度很弱](../experiments/V2.3/E67_trunk/report.md) · 当前接续 [E68_factor](../experiments/V2.3/E68_factor/plan.md)。
+
+
 [161 · E66 离线恢复补查通过，原在线缺项保留](../experiments/V2.3/E66_restore/report.md) · 当前接续 [E67_trunk](../experiments/V2.3/E67_trunk/plan.md)。
 
 
