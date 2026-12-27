@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[125 · E36 CUDA 合成更新通过](../../experiments/V2.3/E36_preflight/report.md) · 当前接续 [E37_pilot](../../experiments/V2.3/E37_pilot/plan.md)。
+
+
 [123 · E35 CUDA 跨回合重置通过](../../experiments/V2.3/E35_bridge/report.md) · 当前接续 [E36_preflight](../../experiments/V2.3/E36_preflight/plan.md)。
 
 

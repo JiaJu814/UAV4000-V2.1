@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "device": "cuda",
+  "rho": [
+    0,
+    0.85
+  ],
+  "lanes": 16,
+  "steps": 125,
+  "batch": 100,
+  "epochs": 5,
+  "cut": 1
+}
