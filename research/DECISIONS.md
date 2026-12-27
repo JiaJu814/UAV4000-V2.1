@@ -1,5 +1,8 @@
 # 方案为什么这样选
 
+[163 · E68 两组北向偏置的来源不同](../experiments/V2.3/E68_factor/report.md) · 当前接续 [E69_center](../experiments/V2.3/E69_center/plan.md)。
+
+
 [162 · E67 双头近正交，整网同向程度很弱](../experiments/V2.3/E67_trunk/report.md) · 当前接续 [E68_factor](../experiments/V2.3/E68_factor/plan.md)。
 
 
