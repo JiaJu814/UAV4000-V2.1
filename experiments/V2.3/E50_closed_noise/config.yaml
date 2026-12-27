@@ -1,0 +1,14 @@
+{
+  "source": "E37",
+  "training": false,
+  "sigma_db": [
+    2,
+    5
+  ],
+  "seed": 42,
+  "device": "cuda",
+  "modes": [
+    "none",
+    "latched"
+  ]
+}

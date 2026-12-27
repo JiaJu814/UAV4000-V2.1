@@ -34,7 +34,9 @@ class Reflect:
 
 
 @torch.no_grad()
-def run(arm,mode):
+def run(arm,mode,*,sigma=0,capture=None):
+    if sigma not in (0,2,5) or bool(sigma)!=(capture is not None):
+        raise ValueError("unregistered replay")
     job=make_job(arm)
     key=f"D04-{arm}-42"
     root=BASE/arm
@@ -45,7 +47,7 @@ def run(arm,mode):
     learner.restore(state["learner"],12000)
     model=learner.actor.eval()
     assert weight_hash(model)==dev["actor_sha256"]
-    envs=[PublicEnv(split="dev") for _ in range(50)]
+    envs=[PublicEnv(split="dev",sigma=sigma) for _ in range(50)]
     frames=[e.reset(seed=23000+i) for i,e in enumerate(envs)]
     controllers=[Reflect(mode) for _ in envs]
     pos=np.zeros((50,601,2))
@@ -68,6 +70,8 @@ def run(arm,mode):
             r=envs[i]._plant
             pos[i,t+1]=r.pos
             left[i,t+1]=np.where(r.discovered,r.left_s,r._required_s)
+            if capture is not None:
+                capture(i,t+1,tuple(tuple(h) for h in r.radio.history))
             rewards[i]+=reward
             steps[i]+=1
             if not (term or trunc):
@@ -81,7 +85,7 @@ def run(arm,mode):
         n=int(steps[i])
         p=pos[i,:n+1]
         assert r["map_seed"]==orig["map_seed"]==23000+i and r["map_hashes"]==orig["map_hashes"]
-        if mode=="none":
+        if mode=="none" and not sigma:
             assert np.array_equal(p,orig["path_m"]) and r["r_train"]==orig["r_train"]
         assert np.isclose(1-left[i,n].sum()/left[i,0].sum(),r["service_fraction"],atol=1e-7,rtol=0)
         dist,seconds=approach(p,nodes[i],left[i,:n+1])
@@ -97,8 +101,8 @@ def run(arm,mode):
                          loop=int(span<=250 and arc>=max(300,3*span)) if n>=120 else "",
                          flips=controllers[i].events,meters=dist,seconds=seconds))
     assert weight_hash(model)==dev["actor_sha256"]
-    dest=BASE.parent/"E47"
-    dest.mkdir(exist_ok=True)
+    dest=BASE.parent/"E50"/str(sigma) if sigma else BASE.parent/"E47"
+    dest.mkdir(parents=True,exist_ok=True)
     np.savez_compressed(dest/f"{arm}-{mode}.npz",pos=pos,left=left,nodes=nodes,steps=steps,actions=actions)
     return rows
 

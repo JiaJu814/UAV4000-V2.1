@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[142 · E50 测量噪声下保持反射仍提高采集，未实现全采](../../experiments/V2.3/E50_closed_noise/report.md) · 当前接续 [E51_signal_use](../../experiments/V2.3/E51_signal_use/plan.md)。
+
+
 [141 · E49 瞬时反射反复掉头，保持反射减少往返](../../experiments/V2.3/E49_reversal/report.md) · 当前接续 [E50_closed_noise](../../experiments/V2.3/E50_closed_noise/plan.md)。
 
 
