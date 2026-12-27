@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[153 · E60 北界部分接收机会稀少](../../experiments/V2.3/E60_opportunity/report.md) · 当前接续 [E61_public_contact](../../experiments/V2.3/E61_public_contact/plan.md)。
+
+
 [152 · E59 少停滞的 21 图全部沿墙移动](../../experiments/V2.3/E59_slide/report.md) · 当前接续 [E60_opportunity](../../experiments/V2.3/E60_opportunity/plan.md)。
 
 
