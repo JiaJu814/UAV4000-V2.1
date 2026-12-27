@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "device": "cuda",
+  "lanes": 16,
+  "cut": 599,
+  "length": 625,
+  "rho": 0.85,
+  "optimize": false
+}

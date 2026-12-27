@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[123 · E35 CUDA 跨回合重置通过](../../experiments/V2.3/E35_bridge/report.md) · 当前接续 [E36_preflight](../../experiments/V2.3/E36_preflight/plan.md)。
+
+
 [120 · E34 条件更新断点一致](../../experiments/V2.3/E34_update/report.md) · 当前接续 [E35_bridge](../../experiments/V2.3/E35_bridge/plan.md)。
 
 
