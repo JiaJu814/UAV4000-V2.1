@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "rho": [
+    0,
+    0.85
+  ],
+  "steps": 12000,
+  "lanes": 16,
+  "algo": "PPO",
+  "sigma": 0,
+  "assistance": "none",
+  "dev": [
+    23000,
+    23049
+  ],
+  "eps": 1e-05
+}

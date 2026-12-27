@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[179 · E83 归一化先导完成，全部超时](../../experiments/V2.3/E83_norm_pilot/report.md) · 当前接续 [E84_wall](../../experiments/V2.3/E84_wall/plan.md)。
+
+
 [178 · E82 归一化模型的采样与更新恢复通过](../../experiments/V2.3/E82_norm_check/report.md) · 当前接续 [E83_norm_pilot](../../experiments/V2.3/E83_norm_pilot/plan.md)。
 
 
