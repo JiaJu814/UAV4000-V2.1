@@ -1,0 +1,12 @@
+{
+  "source": [
+    "E73",
+    "E83"
+  ],
+  "seed": 42,
+  "grid_m": 10,
+  "radius_m": 600,
+  "threshold": 50,
+  "train": 0,
+  "extension_cells": 60
+}

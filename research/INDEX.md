@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[185 · E89 独立组近半询问足迹位于图外](../experiments/V2.3/E89_outside/report.md) · 当前接续 [E90_departure](../experiments/V2.3/E90_departure/plan.md)。
+
+
 [184 · E88 持续组仅 42 图越过半覆盖必要路程](../experiments/V2.3/E88_area/report.md) · 当前接续 [E89_outside](../experiments/V2.3/E89_outside/plan.md)。
 
 
