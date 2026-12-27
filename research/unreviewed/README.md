@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[132 · E40 北带动作全部朝外](../../experiments/V2.3/E40_commands/report.md) · 当前接续 [E41_clip](../../experiments/V2.3/E41_clip/plan.md)。
+
+
 [131 · E39 持续组全部停在东北角区](../../experiments/V2.3/E39_tangent/report.md) · 当前接续 [E40_commands](../../experiments/V2.3/E40_commands/plan.md)。
 
 

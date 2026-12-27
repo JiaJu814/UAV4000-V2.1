@@ -1,0 +1,6 @@
+{
+  "source": "E37",
+  "device": "cuda",
+  "training": false,
+  "steps": 600
+}
