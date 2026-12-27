@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[146 · E54 两次未完成均无并发接收竞争](../experiments/V2.3/E54_budget/report.md) · 当前接续 [E55_train_gap](../experiments/V2.3/E55_train_gap/plan.md)。
+
+
 [145 · E53 两例均有有效应答，入圈时长不能代替可服务时长](../experiments/V2.3/E53_contact/report.md) · 当前接续 [E54_budget](../experiments/V2.3/E54_budget/plan.md)。
 
 
