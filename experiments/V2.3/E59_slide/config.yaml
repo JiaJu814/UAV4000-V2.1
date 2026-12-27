@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "source": [
+    "E37",
+    "E57"
+  ],
+  "tail": 120,
+  "north_m": 5,
+  "retreat_m": 100,
+  "training": 0
+}
