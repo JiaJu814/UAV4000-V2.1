@@ -1,5 +1,8 @@
 # 方案为什么这样选
 
+[E14 三端](../experiments/V2.3/E14_monitor/report.md) · [E15 训练完成，开发成功 0/50](../experiments/V2.3/E15_train/report.md) · 当前接续 [E16 偏向复核](../experiments/V2.3/E16_bias/plan.md)。
+
+
 [E13 联合恢复通过](../experiments/V2.3/E13_bundle/report.md) · 当前接续 [E14 三端监控检查](../experiments/V2.3/E14_monitor/plan.md)。
 
 

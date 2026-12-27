@@ -1,0 +1,9 @@
+{
+  "simulated": true,
+  "steps": [
+    0,
+    1,
+    2
+  ],
+  "fault": "nonfinite_loss"
+}
