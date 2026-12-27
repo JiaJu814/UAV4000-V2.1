@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[172 · E76 独立组隐藏层饱和与节点响应衰减](../experiments/V2.3/E76_swap/report.md) · 当前接续 [E77_parts](../experiments/V2.3/E77_parts/plan.md)。
+
+
 [171 · E75 独立组跨图轨迹几乎重合](../experiments/V2.3/E75_spread/report.md) · 当前接续 [E76_swap](../experiments/V2.3/E76_swap/plan.md)。
 
 
