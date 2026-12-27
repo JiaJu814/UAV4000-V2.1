@@ -1,5 +1,8 @@
 # 方案为什么这样选
 
+[105 · E27 连续探索短时脱边](../experiments/V2.3/E27_persistence/report.md) · 当前接续 [E28_mission](../experiments/V2.3/E28_mission/plan.md)。
+
+
 [103 · E26 随机采样未脱离 100 米](../experiments/V2.3/E26_escape/report.md) · 当前接续 [E27_persistence](../experiments/V2.3/E27_persistence/plan.md)。
 
 
