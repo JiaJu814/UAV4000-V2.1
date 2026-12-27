@@ -1,0 +1,58 @@
+{
+  "initial": {
+    "action": [
+      -0.02522333525121212,
+      0.14787988364696503
+    ],
+    "metrics": {
+      "n": 50,
+      "wins": 0,
+      "full_count": 0,
+      "win": 0.0,
+      "full": 0.0,
+      "collection": 0.189,
+      "service": 0.18967072046170336,
+      "delivered_per_mj": 0.0,
+      "approach_mps": null,
+      "failures": {
+        "not_found_all": 50
+      },
+      "reasons": {
+        "timeout": 50
+      },
+      "discovery": 0.18900000000000003,
+      "coverage": 0.19233599999999995,
+      "steps": 600.0,
+      "total_energy_j": 175141.06869918545
+    },
+    "actor": "2b1c76366ff7044476ad0282c1f67d8acd23eb7f148ce85283fe7fa2948409da"
+  },
+  "final": {
+    "action": [
+      0.22354808449745178,
+      0.22897587716579437
+    ],
+    "metrics": {
+      "n": 50,
+      "wins": 0,
+      "full_count": 0,
+      "win": 0.0,
+      "full": 0.0,
+      "collection": 0.4,
+      "service": 0.39860167501574906,
+      "delivered_per_mj": 0.0,
+      "approach_mps": null,
+      "failures": {
+        "not_found_all": 50
+      },
+      "reasons": {
+        "timeout": 50
+      },
+      "discovery": 0.40100000000000025,
+      "coverage": 0.37055825,
+      "steps": 600.0,
+      "total_energy_j": 163545.1565267713
+    },
+    "actor": "22d3fea363c6b9ae0d539953cdbb18879bc1a27de8da054170d047727e3f0d0c"
+  }
+}

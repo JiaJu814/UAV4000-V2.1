@@ -1,0 +1,1 @@
+{"seed": 42, "device": "cuda", "maps": [23000, 23049], "sigma": 0, "steps": [0, 12000], "training": false}
