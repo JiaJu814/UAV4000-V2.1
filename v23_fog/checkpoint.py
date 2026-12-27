@@ -47,6 +47,11 @@ def restore(folder,*,seed,split="diagnostic",sigma=0):
     env.reset(seed=seed)
     e=env._plant
     s,source=cp.restore(folder,identity(e))
+    return _hydrate(env,s,source)
+
+
+def _hydrate(env,s,source):
+    e=env._plant
     if set(s)!=set(snapshot(env)) or set(s["fields"])!=set(_FIELDS):
         raise ValueError("incomplete state")
     for k,v in s["fields"].items():

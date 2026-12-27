@@ -1,0 +1,1 @@
+{"seed": 42, "map": 21000, "sigma": 2, "cut": 9, "steps": 120, "batch_cut": 1, "device": "cpu", "threads": 1}

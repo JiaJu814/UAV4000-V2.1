@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[E13 联合恢复通过](../../experiments/V2.3/E13_bundle/report.md) · 当前接续 [E14 三端监控检查](../../experiments/V2.3/E14_monitor/plan.md)。
+
+
 [E12 合成更新恢复通过](../../experiments/V2.3/E12_update/report.md) · 当前接续 [E13 单包跨进程](../../experiments/V2.3/E13_bundle/plan.md)。正式训练尚待三端与联合恢复核验。
 
 

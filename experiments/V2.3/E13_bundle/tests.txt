@@ -1,0 +1,26 @@
+test_invalid (v23_fog.test_boundary.Boundary.test_invalid) ... ok
+test_mirror (v23_fog.test_boundary.Boundary.test_mirror) ... ok
+test_order_and_history (v23_fog.test_boundary.Boundary.test_order_and_history) ... ok
+test_restore (v23_fog.test_boundary.Boundary.test_restore) ... ok
+test_foreign (v23_fog.test_checkpoint.Recovery.test_foreign) ... ok
+test_invalid (v23_fog.test_checkpoint.Recovery.test_invalid) ... ok
+test_job (v23_fog.test_checkpoint.Recovery.test_job) ... ok
+test_previous (v23_fog.test_checkpoint.Recovery.test_previous) ... ok
+test_equal_public (v23_fog.test_encoder.Inputs.test_equal_public) ... ok
+test_grad (v23_fog.test_encoder.Inputs.test_grad) ... ok
+test_invalid (v23_fog.test_encoder.Inputs.test_invalid) ... ok
+test_padding (v23_fog.test_encoder.Inputs.test_padding) ... ok
+test_eval (v23_fog.test_policy.PolicyTests.test_eval) ... ok
+test_jacobian (v23_fog.test_policy.PolicyTests.test_jacobian) ... ok
+test_public_equivalence (v23_fog.test_public.PublicBoundary.test_public_equivalence) ... ok
+test_reset_and_handshake (v23_fog.test_public.PublicBoundary.test_reset_and_handshake) ... ok
+test_split_and_shape (v23_fog.test_public.PublicBoundary.test_split_and_shape) ... ok
+test_terminal (v23_fog.test_public.PublicBoundary.test_terminal) ... ok
+test_boundary (v23_fog.test_update.Updates.test_boundary) ... ok
+test_invalid (v23_fog.test_update.Updates.test_invalid) ... ok
+test_resume (v23_fog.test_update.Updates.test_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.066s
+
+OK
