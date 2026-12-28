@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[222 · E126 两组无辅助先导完成，隐藏显式时间未解决触壁](../../experiments/V2.3/E126_actor_pilot/report.md) · 当前接续 [E127_pin](../../experiments/V2.3/E127_pin/plan.md)。
+
+
 [221 · E125 策略隐藏显式时钟的无辅助候选通过恢复预检](../../experiments/V2.3/E125_actor_check/report.md) · 当前接续 [E126_actor_pilot](../../experiments/V2.3/E126_actor_pilot/plan.md)。
 
 

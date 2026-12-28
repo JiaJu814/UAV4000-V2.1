@@ -1,0 +1,19 @@
+{
+  "source": "E83",
+  "seed": 42,
+  "rho": [
+    0,
+    0.85
+  ],
+  "actor_clock": false,
+  "critic_clock": true,
+  "steps_each": 12000,
+  "lanes": 16,
+  "dev": [
+    23000,
+    23049
+  ],
+  "sigma": 0,
+  "assistance": "none",
+  "test": false
+}
