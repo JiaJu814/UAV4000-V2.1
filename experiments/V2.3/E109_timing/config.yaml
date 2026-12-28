@@ -1,0 +1,11 @@
+{
+  "source": "E108",
+  "sigma": [
+    0,
+    2,
+    5
+  ],
+  "pending_s": 1e-08,
+  "rank_tol": 1e-06,
+  "train": 0
+}
