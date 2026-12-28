@@ -1,0 +1,7 @@
+{
+  "source": "E106",
+  "split": "dev",
+  "sigma": 0,
+  "train": 0,
+  "wait_limit": 40
+}
