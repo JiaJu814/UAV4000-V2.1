@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[223 · E127 全部先导轨迹末段持续向边界外发令](../../experiments/V2.3/E127_pin/report.md) · 当前接续 [E128_exposure](../../experiments/V2.3/E128_exposure/plan.md)。
+
+
 [222 · E126 两组无辅助先导完成，隐藏显式时间未解决触壁](../../experiments/V2.3/E126_actor_pilot/report.md) · 当前接续 [E127_pin](../../experiments/V2.3/E127_pin/plan.md)。
 
 
