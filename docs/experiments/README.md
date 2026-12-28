@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[225 · E129 采样解除了末段停滞，但产生大量循环候选](../../experiments/V2.3/E129_sample/report.md) · 当前接续 [E130_cross](../../experiments/V2.3/E130_cross/plan.md)。
+
+
 [224 · E128 即使缺失位置全贴远边，训练占比仍低于开发评估](../../experiments/V2.3/E128_exposure/report.md) · 当前接续 [E129_sample](../../experiments/V2.3/E129_sample/plan.md)。
 
 
