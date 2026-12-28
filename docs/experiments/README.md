@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[215 · E119 屏蔽回包后持续头触壁减半但仍遍及全部地图](../../experiments/V2.3/E119_blind/report.md) · 当前接续 [E120_retire](../../experiments/V2.3/E120_retire/plan.md)。
+
+
 [214 · E118 持续头全部触壁发生在首答输入之后](../../experiments/V2.3/E118_boundary/report.md) · 当前接续 [E119_blind](../../experiments/V2.3/E119_blind/plan.md)。
 
 

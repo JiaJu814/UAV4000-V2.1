@@ -1,0 +1,9 @@
+{
+  "source": "E83",
+  "sigma": 0,
+  "mask": [
+    "radio",
+    "service"
+  ],
+  "train": 0
+}

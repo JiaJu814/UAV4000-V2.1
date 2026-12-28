@@ -9,7 +9,7 @@ OUT=PREV.parent/"E117_closed"
 
 
 @torch.no_grad()
-def evaluate(arm):
+def evaluate(arm,mask_type=ConstantSignal):
     root=BASE/arm
     key=f"D04-{arm}-42"
     job=make_job(arm)
@@ -33,7 +33,7 @@ def evaluate(arm):
     for i,e in enumerate(envs):
         assert np.array_equal(targets[i],e._plant._targets)
         assert np.array_equal(need[i],e._plant._required_s)
-    mask=ConstantSignal()
+    mask=mask_type()
     peak=np.zeros(50)
     walls=np.zeros(50,int)
     v=np.zeros((50,2))
