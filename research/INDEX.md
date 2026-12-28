@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[228 · E132 噪声显著拉大定位误差，但两头采完数逐图不变](../experiments/V2.3/E132_noise/report.md) · 当前接续 [E133_matched](../experiments/V2.3/E133_matched/plan.md)。
+
+
 [227 · E131 相关采样下仍有 44 至 45 图末段没有接收](../experiments/V2.3/E131_progress/report.md) · 当前接续 [E132_noise](../experiments/V2.3/E132_noise/plan.md)。
 
 
