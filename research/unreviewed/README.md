@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[217 · E121 在原触壁状态隐藏已确认节点仍会全部触壁](../../experiments/V2.3/E121_outward/report.md) · 当前接续 [E122_terms](../../experiments/V2.3/E122_terms/plan.md)。
+
+
 [216 · E120 只隐藏已确认节点复现了全屏蔽触壁降幅的 96.2%](../../experiments/V2.3/E120_retire/report.md) · 当前接续 [E121_outward](../../experiments/V2.3/E121_outward/plan.md)。
 
 
