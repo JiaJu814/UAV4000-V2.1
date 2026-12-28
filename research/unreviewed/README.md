@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[209 · E113 首次应答时的飞行方向在 945/947 个样本指向目标半平面](../../experiments/V2.3/E113_bearing/report.md) · 当前接续 [E114_motion](../../experiments/V2.3/E114_motion/plan.md)。
+
+
 [208 · E112 单链路竞争覆盖全部 41 个圈内延迟样本](../../experiments/V2.3/E112_queue/report.md) · 当前接续 [E113_bearing](../../experiments/V2.3/E113_bearing/plan.md)。
 
 
