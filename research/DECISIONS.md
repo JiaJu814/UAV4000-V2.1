@@ -1,5 +1,8 @@
 # 方案为什么这样选
 
+[196 · E100 传统无坐标扫描在 50 张开发图全部全采返航](../experiments/V2.3/E100_scan/report.md) · 当前接续 [E101_verify](../experiments/V2.3/E101_verify/plan.md)。
+
+
 [195 · E99 按距离切换减少悬停，仍受发现不足限制](../experiments/V2.3/E99_deadline/report.md) · 当前接续 [E100_scan](../experiments/V2.3/E100_scan/plan.md)。
 
 

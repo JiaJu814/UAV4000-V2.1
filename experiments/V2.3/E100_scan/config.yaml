@@ -1,0 +1,12 @@
+{
+  "dev": [
+    23000,
+    23049
+  ],
+  "speed": 17,
+  "sigma": 0,
+  "assistance": "traditional scan",
+  "train": 0,
+  "radius": 600,
+  "interval": 100
+}
