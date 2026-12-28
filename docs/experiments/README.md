@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[216 · E120 只隐藏已确认节点复现了全屏蔽触壁降幅的 96.2%](../../experiments/V2.3/E120_retire/report.md) · 当前接续 [E121_outward](../../experiments/V2.3/E121_outward/plan.md)。
+
+
 [215 · E119 屏蔽回包后持续头触壁减半但仍遍及全部地图](../../experiments/V2.3/E119_blind/report.md) · 当前接续 [E120_retire](../../experiments/V2.3/E120_retire/plan.md)。
 
 

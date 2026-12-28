@@ -39,6 +39,8 @@ def evaluate(arm,mask_type=ConstantSignal):
     v=np.zeros((50,2))
     for t in range(600):
         masked=[mask(i,t,f) for i,f in enumerate(frames)]
+        if hasattr(mask,"audit"):
+            mask.audit(envs,masked)
         u=model.act(pack(masked,"cuda"))[0].cpu().numpy()
         assert np.isfinite(u).all()
         for i,e in enumerate(envs):
