@@ -1,0 +1,12 @@
+{
+  "source": "E108",
+  "sigma": [
+    0,
+    2,
+    5
+  ],
+  "threshold_m": 500,
+  "horizon_s": 5,
+  "pending_s": 1e-08,
+  "train": 0
+}

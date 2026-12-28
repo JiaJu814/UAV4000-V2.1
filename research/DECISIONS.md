@@ -1,5 +1,8 @@
 # 方案为什么这样选
 
+[207 · E111 首次弱信号对五秒未完成的区分能力有限](../experiments/V2.3/E111_first/report.md) · 当前接续 [E112_queue](../experiments/V2.3/E112_queue/plan.md)。
+
+
 [206 · E110 二次回复后仅 24 个节点仍待采](../experiments/V2.3/E110_early/report.md) · 当前接续 [E111_first](../experiments/V2.3/E111_first/plan.md)。
 
 
