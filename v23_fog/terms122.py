@@ -9,7 +9,7 @@ OUT=PREV.parent/"E122_terms"
 
 
 @torch.no_grad()
-def evaluate(arm):
+def evaluate(arm,own=None):
     root=BASE/arm
     key=f"D04-{arm}-42"
     job=make_job(arm)
@@ -27,6 +27,8 @@ def evaluate(arm):
     envs=[PublicEnv(split="dev") for i in range(50)]
     frames=[e.reset(seed=23000+i) for i,e in enumerate(envs)]
     groups=dict(own=slice(0,11),node=slice(11,75),grid=slice(75,139))
+    if own is not None:
+        groups={**own,"node":groups["node"],"grid":groups["grid"]}
     keys=[*groups,"bias","last","total"]
     rows=[dict(seed=23000+i,axis=axis,n=0,err=0.,**{k:0. for k in keys},
                **{k+"_pos":0 for k in keys}) for i in range(50) for axis in range(2)]
