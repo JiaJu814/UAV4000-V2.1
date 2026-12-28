@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[221 · E125 策略隐藏显式时钟的无辅助候选通过恢复预检](../experiments/V2.3/E125_actor_check/report.md) · 当前接续 [E126_actor_pilot](../experiments/V2.3/E126_actor_pilot/plan.md)。
+
+
 [220 · E124 隐藏时间后东界多转向，北界仍多向外](../experiments/V2.3/E124_clock/report.md) · 当前接续 [E125_actor_check](../experiments/V2.3/E125_actor_check/plan.md)。
 
 

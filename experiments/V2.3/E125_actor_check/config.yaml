@@ -1,0 +1,11 @@
+{
+  "source": "E83",
+  "actor_time": false,
+  "critic_time": true,
+  "seed": 42,
+  "rho": [
+    0,
+    0.85
+  ],
+  "updates_on_real_data": 0
+}
