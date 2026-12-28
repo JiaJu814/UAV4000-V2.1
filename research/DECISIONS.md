@@ -1,5 +1,8 @@
 # 方案为什么这样选
 
+[224 · E128 即使缺失位置全贴远边，训练占比仍低于开发评估](../experiments/V2.3/E128_exposure/report.md) · 当前接续 [E129_sample](../experiments/V2.3/E129_sample/plan.md)。
+
+
 [223 · E127 全部先导轨迹末段持续向边界外发令](../experiments/V2.3/E127_pin/report.md) · 当前接续 [E128_exposure](../experiments/V2.3/E128_exposure/plan.md)。
 
 
