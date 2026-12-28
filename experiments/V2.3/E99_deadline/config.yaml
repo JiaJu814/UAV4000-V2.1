@@ -1,0 +1,7 @@
+{
+  "source": "E91",
+  "seed": 42,
+  "threshold_steps": 14,
+  "sigma": 0,
+  "train": 0
+}

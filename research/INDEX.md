@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[195 · E99 按距离切换减少悬停，仍受发现不足限制](../experiments/V2.3/E99_deadline/report.md) · 当前接续 [E100_scan](../experiments/V2.3/E100_scan/plan.md)。
+
+
 [194 · E98 全部回到基地范围，均未全采或降落](../experiments/V2.3/E98_timed/report.md) · 当前接续 [E99_deadline](../experiments/V2.3/E99_deadline/plan.md)。
 
 
