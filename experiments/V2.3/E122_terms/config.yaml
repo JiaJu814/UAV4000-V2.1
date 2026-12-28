@@ -1,0 +1,8 @@
+{
+  "source": "E83",
+  "arm": "persistent",
+  "sigma": 0,
+  "train": 0,
+  "tolerance": 1e-05,
+  "allocation": "observed tanh ratio"
+}

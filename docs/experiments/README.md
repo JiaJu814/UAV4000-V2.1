@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[218 · E122 边界外向均值由自机与偏置项主导，节点项反向](../../experiments/V2.3/E122_terms/report.md) · 当前接续 [E123_own](../../experiments/V2.3/E123_own/plan.md)。
+
+
 [217 · E121 在原触壁状态隐藏已确认节点仍会全部触壁](../../experiments/V2.3/E121_outward/report.md) · 当前接续 [E122_terms](../../experiments/V2.3/E122_terms/plan.md)。
 
 
