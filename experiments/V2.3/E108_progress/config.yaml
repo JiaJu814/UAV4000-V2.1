@@ -1,0 +1,12 @@
+{
+  "source": "E107",
+  "split": "dev",
+  "sigma": 0,
+  "train": 0,
+  "wait_limit": 40,
+  "synthetic_k": [
+    1,
+    20
+  ],
+  "disarm_on_idle": true
+}
