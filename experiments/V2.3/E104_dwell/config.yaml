@@ -1,0 +1,9 @@
+{
+  "source": "E102",
+  "grid": 400,
+  "cell_m": 10,
+  "radius_m": 600,
+  "train": 0,
+  "query_s": 0.5,
+  "epsilon": 1e-07
+}
