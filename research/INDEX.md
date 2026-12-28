@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[227 · E131 相关采样下仍有 44 至 45 图末段没有接收](../experiments/V2.3/E131_progress/report.md) · 当前接续 [E132_noise](../experiments/V2.3/E132_noise/plan.md)。
+
+
 [226 · E130 相关采样减少循环候选，但未稳定减少触壁](../experiments/V2.3/E130_cross/report.md) · 当前接续 [E131_progress](../experiments/V2.3/E131_progress/plan.md)。
 
 
