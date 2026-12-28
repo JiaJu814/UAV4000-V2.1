@@ -1,5 +1,8 @@
 # 实验索引与交接顺序
 
+[193 · E97 预留 130 步的返航几何检查通过](../../experiments/V2.3/E97_home/report.md) · 当前接续 [E98_timed](../../experiments/V2.3/E98_timed/plan.md)。
+
+
 [192 · E96 实际接收积分证实公开 ACK 无法严格验收](../../experiments/V2.3/E96_semantics/report.md) · 当前接续 [E97_home](../../experiments/V2.3/E97_home/plan.md)。
 
 
