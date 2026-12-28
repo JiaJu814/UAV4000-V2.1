@@ -1,5 +1,8 @@
 # 方案为什么这样选
 
+[197 · E101 噪声复核通过，扫描在非零速度时结算](../experiments/V2.3/E101_verify/report.md) · 当前接续 [E102_stop](../experiments/V2.3/E102_stop/plan.md)。
+
+
 [196 · E100 传统无坐标扫描在 50 张开发图全部全采返航](../experiments/V2.3/E100_scan/report.md) · 当前接续 [E101_verify](../experiments/V2.3/E101_verify/plan.md)。
 
 

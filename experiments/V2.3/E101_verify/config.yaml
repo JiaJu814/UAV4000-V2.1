@@ -1,0 +1,9 @@
+{
+  "source": "E100",
+  "sigmas": [
+    2,
+    5
+  ],
+  "audit": false,
+  "train": 0
+}
