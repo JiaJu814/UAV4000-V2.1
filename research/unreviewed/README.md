@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[229 · E133 三档噪声定位样本逐节点完全匹配](../../experiments/V2.3/E133_matched/report.md) · 当前接续 [E134_fixed](../../experiments/V2.3/E134_fixed/plan.md)。
+
+
 [228 · E132 噪声显著拉大定位误差，但两头采完数逐图不变](../../experiments/V2.3/E132_noise/report.md) · 当前接续 [E133_matched](../../experiments/V2.3/E133_matched/plan.md)。
 
 
