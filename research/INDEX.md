@@ -1,5 +1,8 @@
 # 科研讨论逐轮目录
 
+[212 · E116 固定强度对首次决策后单步接近的影响很小](../experiments/V2.3/E116_value/report.md) · 当前接续 [E117_closed](../experiments/V2.3/E117_closed/plan.md)。
+
+
 [211 · E115 重复发现前的指令也能解释绝大多数下一步接近](../experiments/V2.3/E115_repeat/report.md) · 当前接续 [E116_value](../experiments/V2.3/E116_value/plan.md)。
 
 
