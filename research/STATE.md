@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[198 · E102 传统扫描静止入圈，50 张开发图全部通过](../experiments/V2.3/E102_stop/report.md) · 当前接续 [E103_grid](../experiments/V2.3/E103_grid/plan.md)。
+
+
 [197 · E101 噪声复核通过，扫描在非零速度时结算](../experiments/V2.3/E101_verify/report.md) · 当前接续 [E102_stop](../experiments/V2.3/E102_stop/plan.md)。
 
 

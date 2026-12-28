@@ -38,7 +38,7 @@ def build(points,speed=17.):
     return np.array(actions),np.array(pos)
 
 
-def evaluate(out,points):
+def evaluate(out,points,*,stationary_at=None):
     actions,pos=build(points)
     assert np.isfinite(actions).all() and np.isfinite(pos).all()
     dest=CACHE.parent/out.name.split("_")[0]
@@ -60,6 +60,9 @@ def evaluate(out,points):
                 if term or trunc:
                     break
             assert p.done and p.stats.walls==0
+            if stationary_at is not None:
+                assert p.steps==stationary_at and np.linalg.norm(p.vel)<1e-6
+                assert np.linalg.norm(pos[p.steps-1])>20>=np.linalg.norm(p.pos)
             r=p.stats.finish(p._info(p.visible()))
             assert abs(initial+p.spec.takeoff_energy_j-p.remaining-r["total_energy_j"])<1e-6
             assert (r["first_find20_s"] is not None)==(r["found_nodes"]==20)
@@ -70,6 +73,8 @@ def evaluate(out,points):
                              service=100*r["service_fraction"],rx_s=p.rx_s,
                              energy_kJ=r["total_energy_j"]/1000,left_kJ=p.remaining/1000,
                              radius=np.linalg.norm(p.pos)))
+            if stationary_at is not None:
+                rows[-1]["terminal_mps"]=np.linalg.norm(p.vel)
         np.savez_compressed(dest/"sweep.npz",actions=actions,pos=pos)
     print(Counter(r["reason"] for r in rows),Counter(r["failure"] for r in rows))
     for k in list(rows[0])[4:]:

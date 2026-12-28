@@ -1,0 +1,10 @@
+{
+  "source": "E100",
+  "target_m": [
+    5,
+    17
+  ],
+  "sigma": 0,
+  "speed_limit": 17,
+  "train": 0
+}
