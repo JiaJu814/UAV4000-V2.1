@@ -1,0 +1,7 @@
+{
+  "source": "E102",
+  "grid": 400,
+  "cell_m": 10,
+  "radius_m": 600,
+  "train": 0
+}

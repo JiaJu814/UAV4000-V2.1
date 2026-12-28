@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[199 · E103 固定扫描对全图有发现覆盖保证](../../experiments/V2.3/E103_grid/report.md) · 当前接续 [E104_dwell](../../experiments/V2.3/E104_dwell/plan.md)。
+
+
 [198 · E102 传统扫描静止入圈，50 张开发图全部通过](../../experiments/V2.3/E102_stop/report.md) · 当前接续 [E103_grid](../../experiments/V2.3/E103_grid/plan.md)。
 
 
