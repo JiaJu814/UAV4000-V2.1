@@ -6,7 +6,7 @@ OUT=PREV.parent/"E111_first"
 CUT=-40-20*np.log10(500.)
 
 
-def replay(ref,sigma,a):
+def replay(ref,sigma,a,audit=None):
     env=PublicEnv(split="dev",sigma=sigma)
     p=env._plant
     frame=env.reset(seed=int(ref["seed"]))
@@ -28,6 +28,8 @@ def replay(ref,sigma,a):
         for node,r in list(active.items()):
             if t==r["step"]+2:
                 r["late"]=int(p.left_s[node]>1e-8)
+                if audit is not None:
+                    audit(r,p,frame,False)
                 rows.append(active.pop(node))
         for n in np.flatnonzero(frame.radio[:,0,4]):
             if n in seen:
@@ -36,6 +38,8 @@ def replay(ref,sigma,a):
             if p.left_s[n]>1e-8 and not p.done:
                 active[n]=dict(seed=ref["seed"],node=int(n),sigma=sigma,step=t,
                                weak=int(float(frame.radio[n,0,0])<=CUT),outside=0)
+                if audit is not None:
+                    audit(active[n],p,frame,True)
         if term or trunc:
             break
     assert p.reason=="success" and not active and len(rows)==int(ref["pending1"])

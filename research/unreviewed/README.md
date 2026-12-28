@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[208 · E112 单链路竞争覆盖全部 41 个圈内延迟样本](../../experiments/V2.3/E112_queue/report.md) · 当前接续 [E113_bearing](../../experiments/V2.3/E113_bearing/plan.md)。
+
+
 [207 · E111 首次弱信号对五秒未完成的区分能力有限](../../experiments/V2.3/E111_first/report.md) · 当前接续 [E112_queue](../../experiments/V2.3/E112_queue/plan.md)。
 
 
