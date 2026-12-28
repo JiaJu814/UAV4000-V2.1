@@ -1,5 +1,8 @@
 # 接手 UAV4000
 
+[213 · E117 持续头固定强度后仍频繁触壁，完成数只在三图改变](../experiments/V2.3/E117_closed/report.md) · 当前接续 [E118_boundary](../experiments/V2.3/E118_boundary/plan.md)。
+
+
 [212 · E116 固定强度对首次决策后单步接近的影响很小](../experiments/V2.3/E116_value/report.md) · 当前接续 [E117_closed](../experiments/V2.3/E117_closed/plan.md)。
 
 
