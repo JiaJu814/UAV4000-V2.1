@@ -50,6 +50,9 @@ def run(arm,out=OUT,rho=None):
     for t in range(600):
         reset=torch.full((50,),t==0,dtype=torch.bool,device="cuda")
         u=context.sample(model,pack(frames,"cuda"),reset)[0].cpu().numpy()
+        if t==0 and rho is not None:
+            with np.load(BASE.parent/"E129"/(arm+".npz")) as original:
+                assert np.array_equal(original["actions"][:,0],u)
         actions[:,t]=u
         for i,e in enumerate(envs):
             if not end[i]:

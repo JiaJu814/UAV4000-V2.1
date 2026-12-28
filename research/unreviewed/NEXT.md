@@ -1,5 +1,8 @@
 # 无人机研究接续表 · 全部待审查
 
+[226 · E130 相关采样减少循环候选，但未稳定减少触壁](../../experiments/V2.3/E130_cross/report.md) · 当前接续 [E131_progress](../../experiments/V2.3/E131_progress/plan.md)。
+
+
 [225 · E129 采样解除了末段停滞，但产生大量循环候选](../../experiments/V2.3/E129_sample/report.md) · 当前接续 [E130_cross](../../experiments/V2.3/E130_cross/plan.md)。
 
 
