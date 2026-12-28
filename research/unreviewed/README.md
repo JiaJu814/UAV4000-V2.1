@@ -1,5 +1,8 @@
 # 研究者复核入口
 
+[211 · E115 重复发现前的指令也能解释绝大多数下一步接近](../../experiments/V2.3/E115_repeat/report.md) · 当前接续 [E116_value](../../experiments/V2.3/E116_value/plan.md)。
+
+
 [210 · E114 原 PPO 发现后多数下一步已经靠近节点](../../experiments/V2.3/E114_motion/report.md) · 当前接续 [E115_repeat](../../experiments/V2.3/E115_repeat/plan.md)。
 
 
