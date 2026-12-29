@@ -1,0 +1,15 @@
+{
+ "id":"V2.3-E142", "base":"21f8333", "split":"dev", "first":23000, "last":23049,
+ "arms":["B","R0","R2","R5","F","O"], "smoke":["B","R5","F","O"],
+ "device":"cpu", "workers":1, "threads":1, "updates":0, "numpy":"2.2.6",
+ "drone":"DJI M3E", "span_m":4000, "n":20, "service_s":[2,5], "demand_stream":210,
+ "rd":600, "rc":300, "query_m":100, "query_s":0.5, "query_w":0.5, "rx_w":0.5,
+ "dt":2.5, "physics":0.1, "steps":600, "accel":2, "speed":17, "vmax":20, "base_m":20,
+ "reward":"D04", "settle":"strict", "direct":false, "channel":"single F18.1",
+ "sigma":[0,2,5], "stream":2302, "dbm_1m":-40, "path_loss":20, "min_m":1,
+ "grid":50, "edge":35, "eps":0.000001, "sigma_floor":0.5, "hit_m":100,
+ "points":[[150,500],[3850,500],[3850,1500],[150,1500],[150,2500],[3850,2500],[3850,3500],[150,3500],[5,17]],
+ "switch_m":120, "probe_m":300, "age":26, "wait":40, "reserve":14,
+ "cap":40, "bootstrap":10000, "rng":142, "ci":[0.025,0.975], "primary":5,
+ "min_gain_steps":1, "min_gain_m":10, "max_new_failure":0, "min_win":1, "budget_s":2100
+}

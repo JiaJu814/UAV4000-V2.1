@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>E142 | 探测与采集解耦</title>
+<style>
+body{font:16px/1.65 system-ui,sans-serif;color:#162c39;background:#f5f6f3;margin:0}main{max-width:1024px;margin:auto;padding:26px}
+header{border-top:5px solid #006d73;padding-top:16px}h1,h2{line-height:1.4;margin:.55em 0}h2{margin-top:1.4em}
+small{letter-spacing:.05em;color:#315465}img{width:100%;display:block;margin:16px auto}section{overflow:auto}
+table{white-space:nowrap;border-collapse:collapse;width:100%;background:white;font-variant-numeric:tabular-nums}
+td{padding:7px 10px;text-align:right;border-bottom:1px solid #dce4e6}td:first-child{text-align:left}tr:first-child{background:#183948;color:white}
+strong{color:#963312}button,select,input{font:inherit;accent-color:#006d73;padding:5px 10px}button,select{background:white;border:1px solid #ccd8d8;border-radius:5px;color:inherit;cursor:pointer}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}canvas{width:min(100%,460px);background:white;display:block}#slider{width:48%;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:16px 0}.key{color:#006d73;font-weight:700}#details{white-space:pre-line}
+@media(max-width:680px){main{padding:15px}.grid{grid-template-columns:1fr}h1{font-size:25px}}
+</style><main>
+<header><small>UAV4000 · V2.3-E142　/　2026-12-29　/　开发集 50 图 × 6 组　/　CPU 零训练</small>
+<h1>600 m 探测，300 m 采集</h1>
+<p><strong>5 dB 未通过，按 D11 放弃本设定的强度定位。</strong>平均早收 0.766 步，低于预设 1 步。早期定位误差增加 0.736 m。二值和 5 dB 仅在同一张图严格成功，真值方位参照也只成功 22 图。</p></header>
+<h2>同图差值与 95% 置信区间</h2>
+<p>差值为 R 减 B。定位 M 取固定航迹第二答且尚未收数的共同节点误差，每图先取中位。行动 L 取每图 20 点从发现到首次收数的平均步差，未发现、未收或延迟过长均按 40 步计。</p>
+<section>__GATES__</section>
+<img alt="三档噪声的定位与收数延迟配对均差和置信区间" src="data:image/svg+xml;base64,__PLOT__">
+<p>橙色虚线为降幅要求（10 m、1 步），两项区间上限均须小于零。安全要求零新增失败、至少一次严格成功。仅 5 dB 作决策，0 和 2 dB 作诊断。按图配对重抽 10,000 次。</p>
+<h2>每组 50 图，保留失败</h2><section>__TABLE__</section>
+<p>B 只读回复位，R 另读强度，F 仅扫线，O 是独立真值接近参照。严格成功要求采齐并安全降落。能耗含起降，L 单位为 2.5 秒一步。失败耗时不可当作完赛耗时。</p>
+<h2>同图回放</h2><div class="controls"><label>组别 <select id="arm"></select></label>
+<label><input type="checkbox" id="failed">仅失败</label><label>地图 <select id="seed"></select></label>
+<button id="save">导出筛选 CSV</button></div>
+<div class="grid"><canvas id="map" width="840" height="840" aria-label="4000 米方形地图，实线为选中航迹，虚线为二值航迹"></canvas>
+<div><p id="meter"></p><p id="details"></p><p><span class="key">蓝绿实线</span> 为选中组，灰色虚线为同图 B。两圆从内到外为 300 和 600 m。每格 1 km，左下角为基地。</p>
+<p>灰点未发现，橙点已发现，蓝绿点已开始收数。真值点只在评估页显示。位置按米取整，事件以步末为准。</p>
+<p id="readout"></p><div class="controls"><button id="play">播放</button><input aria-label="回放步数" type="range" id="slider" min="0"><button id="end">末步</button></div></div></div>
+<small>数据来自 pairs.csv、nodes.csv 与 runs.jsonl.gz。页面内嵌全部回放。精确数值和复算方式见同目录 report.md。</small>
+</main><script>
+const rows=__DATA__, traces=__TRACE__, el=id=>document.getElementById(id);
+const arm=el("arm"),seed=el("seed"),failed=el("failed"),slider=el("slider"),ctx=el("map").getContext("2d");
+let selected=[],timer=null;
+const names={success:"严格成功",incomplete_service:"未采齐",not_found_all:"未找齐",no_return:"未返航",energy:"耗尽",landing_energy:"落地电量不足"};
+const fmt=n=>Number(n).toFixed(2);
+function draw(){
+ const key=seed.value+arm.value,T=traces[key],B=traces[seed.value+"B"],t=+slider.value;
+ const X=x=>20+x/5,Y=y=>820-y/5;
+ ctx.clearRect(0,0,840,840);ctx.lineWidth=2;ctx.strokeStyle="#dbe3e5";
+ for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(20+i*200,20);ctx.lineTo(20+i*200,820);ctx.moveTo(20,20+i*200);ctx.lineTo(820,20+i*200);ctx.stroke()}
+ function line(trace,color,dash){ctx.beginPath();ctx.strokeStyle=color;ctx.setLineDash(dash);trace.path.slice(0,t+1).forEach(([x,y])=>ctx.lineTo(X(x),Y(y)));ctx.stroke();ctx.setLineDash([])}
+ line(B,"#8494a7",[10,9]);ctx.lineWidth=4;line(T,"#00777a",[]);
+ function dot([x,y],r,c,fill=true){ctx.beginPath();ctx.arc(X(x),Y(y),r,0,Math.PI*2);ctx.fillStyle=ctx.strokeStyle=c;fill?ctx.fill():ctx.stroke()}
+ ctx.lineWidth=2;dot(T.path[t],120,"#7ab4bd",false);dot(T.path[t],60,"#bd521f",false);dot(T.path[t],9,"#162c39");
+ T.points.forEach((p,i)=>dot(p,7,T.events[i][1]<=t?"#00777a":T.events[i][0]<=t?"#ce5914":"#a4adb5"));
+ el("readout").textContent=t+" / "+slider.max+" 步 · "+t*2.5+" s · 已开始收数 "+T.events.filter(e=>e[1]<=t).length+" 点";
+}
+function stop(){clearInterval(timer);timer=null;el("play").textContent="播放"}
+function show(){
+ stop();const r=selected.find(r=>r.seed===seed.value);
+ slider.value=slider.max=r.steps;
+ el("details").textContent="本图结局 · "+names[r.failure]+"　采完 "+r.done+" / 20\nL "+r.L+" 步　总耗时 "+r.elapsed_s+" s\n能耗 "+fmt(r.energy_kJ)+" kJ　覆盖 "+fmt(r.coverage_pct)+"%\n航程 "+fmt(r.distance_m/1000)+" km　D04 "+fmt(r.d04);
+ draw()
+}
+function filter(){
+ const old=seed.value;selected=rows.filter(r=>r.arm===arm.value&&(!failed.checked||r.win==="0"));
+ seed.replaceChildren(...selected.map(r=>new Option(r.seed,r.seed)));
+ if(selected.some(r=>r.seed===old))seed.value=old;
+ el("meter").textContent="筛选 "+selected.length+" 图 · 平均 L "+fmt(selected.reduce((a,r)=>a+(+r.L),0)/selected.length)+" 步";show()
+}
+arm.replaceChildren(...["R5","B","R0","R2","F","O"].map(a=>new Option(a,a)));
+arm.onchange=failed.onchange=filter;seed.onchange=show;slider.oninput=draw;
+el("play").onclick=()=>{if(timer)return stop();if(slider.value===slider.max)slider.value=0;el("play").textContent="暂停";timer=setInterval(()=>{slider.value=+slider.value+1;draw();if(slider.value===slider.max)stop()},35)};
+el("end").onclick=()=>{stop();slider.value=slider.max;draw()};
+el("save").onclick=()=>{const keys=Object.keys(rows[0]),text=[keys.join(","),...selected.map(r=>keys.map(k=>r[k]).join(","))].join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff",text],{type:"text/csv;charset=utf-8"}));a.download="E142-"+arm.value+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+filter();
+</script></html>

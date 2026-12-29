@@ -1,0 +1,9 @@
+Native Chromium startup denied (MachPortRendezvous permission denied 1100). Second native build exited SIGABRT.
+B 50 traces; failed CSV rows 49
+R0 50 traces; failed CSV rows 43
+R2 50 traces; failed CSV rows 49
+R5 50 traces; failed CSV rows 49
+F 50 traces; failed CSV rows 50
+O 50 traces; failed CSV rows 28
+PASS Node VM 300 traces, filter, playback, end, exported CSV contents. Mock DOM/canvas/timer, no browser rendering or real download.
+In-app browser host unavailable. Static PNG visually inspected.

@@ -1,0 +1,13 @@
+2026-12-29T23:10:30.952563+08:00 smoke macOS-27.2.1-arm64-arm-64bit 3.12.14 2.2.6 2.9.1 cpu threads 1
+v23_fog/d11.py:88: RuntimeWarning: divide by zero encountered in matmul
+  self.entropy[i] = -w @ np.log(np.maximum(w, 1e-300))
+v23_fog/d11.py:88: RuntimeWarning: overflow encountered in matmul
+  self.entropy[i] = -w @ np.log(np.maximum(w, 1e-300))
+v23_fog/d11.py:88: RuntimeWarning: invalid value encountered in matmul
+  self.entropy[i] = -w @ np.log(np.maximum(w, 1e-300))
+23000 4 2400 0.868 s
+2026-12-29T23:10:31.820150+08:00 completed 4 episodes 80 nodes 80 filter rows wall_s 0.868052958016051 process_s 1.314701 peak_rss_bytes_mac 209567744
+Second pass: explicit entropy sum, RuntimeWarning fatal
+2026-12-29T23:10:43.475696+08:00 smoke macOS-27.2.1-arm64-arm-64bit 3.12.14 2.2.6 2.9.1 cpu threads 1
+23000 4 2400 0.842 s
+2026-12-29T23:10:44.317809+08:00 completed 4 episodes 80 nodes 80 filter rows wall_s 0.8425779590033926 process_s 1.322419 peak_rss_bytes_mac 209993728

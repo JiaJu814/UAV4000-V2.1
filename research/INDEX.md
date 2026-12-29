@@ -600,3 +600,5 @@
 - 2026-12-29 17:55 UTC+8 · [V2.3 规则线冻结（C3 保底 / P3 风险变体）](dialogues/20261229-1755-Mac-Hermes-rule-freeze.md)。研究者“推，选1”；E139 已推送 `dece678`；本轮归档待推。
 - 2026-12-29 18:15 UTC+8 · [P1 选定与 Colab C1-RL 试训授权](dialogues/20261229-1815-Mac-Hermes-p1-c1rl-colab.md)。研究者“推，q1选P1，q2用colab的云算力训楼一下试试”。
 - 2026-12-29 20:35 UTC+8 · [E140 之后 V2.3 去向（双 AI Grill-me 批示 1A/2A/3A/4B/5A）](dialogues/20261229-2035-Mac-Hermes-e141-decisions.md)。E140 如实归档；E141-A 零训练预检 → B 单决策学习 → C 确认，云端 ≤2.0 CU；失败转 D11。
+- 2026-12-29 21:20 UTC+8 · [研究者批准：推 + 开 D11 预检](dialogues/20261229-2120-Mac-Hermes-d11-approval.md)。E140/E141-A 已推 `21f8333`；E141-B/C 停止；D11 600/300 m 零训练预检启动（预备 E142）。
+- 2026-12-29 23:17 UTC+8 · 未审查 242 · [E142 600/300 m 信息增量预检](../experiments/V2.3/E142_d11/report.md) · [门禁](../experiments/V2.3/E142_d11/gates.csv) · 5 dB 定位、行动幅度 FAIL，安全 PASS，按 D11 放弃本设定强度定位，141006 机制补注见 JOURNAL 242。
