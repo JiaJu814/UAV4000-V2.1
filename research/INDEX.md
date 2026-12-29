@@ -1,5 +1,9 @@
 # 科研讨论逐轮目录
 
+## 2026-12-29 17:55 UTC+8 · 研究者批示 选1：V2.3 规则线冻结 · 未审查
+
+[本轮问答](dialogues/20261229-1755-Mac-Hermes-rule-freeze.md)。C3 为保底基线，P3 风险变体不设默认，不做 E140；下一轮待拍板协议层 float32 双口径与 C1-RL 训练。
+
 ## 2026-12-29 17:41 UTC+8 · 未审查 · 235 · E139 零训练修补与消融预检
 
 [E139 报告](../experiments/V2.3/E139_ablation/report.md) · [预注册](../experiments/V2.3/E139_ablation/plan.md) · [配置](../experiments/V2.3/E139_ablation/config.yaml)　承接 234 与 Antigravity E138-R1、R2、R3、R5。研究者批示“推，q1选1”，推送对应已入库的 E138，本轮只做 E139 工作区预检。三帧缓冲未救回三张残余图中的任何一张，短锁仅救回 CE5，L2 救回 CE5、NE1、NE2。仅改重停的 F 救回 NE3。21/21 门通过。C3、P3 在开发、原压力、随机聚簇和完整夹具上各为 50/50、20/20、20/20、8/8。137005 与 P0+ 同时返抵但多耗 0.051 kJ。137012 误锁，比 P2+ 多用 752.5 s。CE4 的 C3 仍仅余一步。
@@ -589,3 +593,4 @@
 - 2026-12-23 19:00 UTC+8 · [V2.2 三阶段收敛与 R4/R8 决定](dialogues/20261223-1856-Mac-Hermes-v22-converge.md)。Codex 与 Antigravity 三轮盲审-互审-收敛；研究者定 R1/R2/R3/R5/R6/R7，R4 位置通道三臂对照，R8 加入门禁。
 - 2026-12-24 23:49 UTC+8 · [V2.2-E01 先导前冻结判据（1A/2A/3A/4A）](dialogues/20261224-2345-Mac-Hermes-e01-freeze.md)。Codex+Antigravity 两轮独立/互审；Colab T4 工程验收结果；研究者批示 1A/2A/3A/4A，03 quick 待执行，04/05 未启动。
 - 2026-12-29 16:00 UTC+8 · [V2.3 主线止损、E136 冻结与零训练强规则预检授权](dialogues/20261229-1545-Mac-Hermes-v23-stop-precheck.md)。Codex+Antigravity 两轮盲审/互审一致判当前 V2.3 主线不可行；研究者选 A/2A/3A。
+- 2026-12-29 17:55 UTC+8 · [V2.3 规则线冻结（C3 保底 / P3 风险变体）](dialogues/20261229-1755-Mac-Hermes-rule-freeze.md)。研究者“推，选1”；E139 已推送 `dece678`；本轮归档待推。
