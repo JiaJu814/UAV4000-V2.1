@@ -1,0 +1,86 @@
+test_approach (v23_fog.test_precheck137.Checks.test_approach) ... ok
+test_brake_and_late_contact (v23_fog.test_precheck137.Checks.test_brake_and_late_contact) ... offset 500 chord m 663.325 margin after one step 548.575
+offset 598 chord m 97.8979 margin after one step -16.8521
+offset 599 chord m 69.2532 margin after one step -45.4968
+ok
+test_direct_and_yaw (v23_fog.test_precheck137.Checks.test_direct_and_yaw) ... ok
+test_e96 (v23_fog.test_precheck137.Checks.test_e96) ... ok
+test_generator (v23_fog.test_precheck137.Checks.test_generator) ... ok
+test_legacy (v23_fog.test_precheck137.Checks.test_legacy) ... Local frozen functions exact. Historical CSV unequal fields: 52
+ok
+test_power_reserve (v23_fog.test_precheck137.Checks.test_power_reserve) ... ok
+test_tracker (v23_fog.test_precheck137.Checks.test_tracker) ... end of route 556
+ok
+end of route 556
+test_bad_inputs (v23_fog.test_precheck138.Checks138.test_bad_inputs) ... ok
+test_dev_live (v23_fog.test_precheck138.Checks138.test_dev_live) ... live 23000 C 556 1 20 0.0
+live 23000 C2 556 1 20 0.0
+live 23000 P2+ 556 1 20 0.0
+ok
+test_last_corner (v23_fog.test_precheck138.Checks138.test_last_corner) ... ok
+test_multicluster (v23_fog.test_precheck138.Checks138.test_multicluster) ... live CE2 C2 591 1 20 0.0
+live CE2 P2+ 191 1 20 0.0
+live CE2T C2 589 1 20 0.0
+live CE2T P2+ 207 1 20 0.0
+live CE4 C2 599 1 20 0.0
+live CE4 P2+ 293 1 20 0.0
+ok
+test_r4 (v23_fog.test_precheck138.Checks138.test_r4) ... R4 C 16.81818181818182 scan
+R4 P0+ 16.81818181818182 scan
+R4 C2 15.0 slow
+R4 P2+ 15.0 slow
+ok
+test_residual_live (v23_fog.test_precheck138.Checks138.test_residual_live) ... live CE5 B+直返 600 0 19 5.000009971334318e-08
+live CE5 C2 562 1 20 0.0
+live CE5 P2+ 562 1 20 0.0
+ok
+test_wait_and_energy_bound (v23_fog.test_precheck138.Checks138.test_wait_and_energy_bound) ... ok
+end of route 556
+test_ce4 (v23_fog.test_precheck139.Checks139.test_ce4) ... live139 CE4 L2 291 1 20 0.0 230 0 2
+live139 CE4 C3 599 1 20 0.0 0 0 2
+live139 CE4 P3 291 1 20 0.0 230 0 2
+ok
+test_ce5 (v23_fog.test_precheck139.Checks139.test_ce5) ... live139 CE5 LX 600 0 19 5.000009971334318e-08 71 530 0
+live139 CE5 L0 600 0 19 5.000009971334318e-08 73 530 0
+live139 CE5 L1 562 1 20 0.0 0 108 0
+live139 CE5 L2 562 1 20 0.0 0 108 0
+live139 CE5 C3 562 1 20 0.0 0 108 0
+live139 CE5 P3 562 1 20 0.0 0 108 0
+ok
+test_cursor_and_speed (v23_fog.test_precheck139.Checks139.test_cursor_and_speed) ... ok
+test_dev23000 (v23_fog.test_precheck139.Checks139.test_dev23000) ... live139 23000 LX 549 1 20 0.0 458 0 0
+live139 23000 L0 551 1 20 0.0 460 0 0
+live139 23000 L1 556 1 20 0.0 0 0 0
+live139 23000 L2 549 1 20 0.0 458 0 0
+live139 23000 F 556 1 20 0.0 0 0 0
+live139 23000 C3 556 1 20 0.0 0 0 0
+live139 23000 P3 549 1 20 0.0 458 0 0
+ok
+test_ne1 (v23_fog.test_precheck139.Checks139.test_ne1) ... live139 NE1 P2+ 600 0 19 5.0000065129895965e-08 74 529 0
+live139 NE1 L0 600 0 19 5.0000065129895965e-08 74 529 0
+live139 NE1 L1 600 0 19 5.0000065129895965e-08 72 529 0
+live139 NE1 C3 562 1 20 0.0 0 106 0
+live139 NE1 L2 562 1 20 0.0 0 106 0
+live139 NE1 P3 562 1 20 0.0 0 106 0
+ok
+test_ne2 (v23_fog.test_precheck139.Checks139.test_ne2) ... live139 NE2 P2+ 600 0 19 5.000009971334318e-08 84 519 0
+live139 NE2 L0 600 0 19 5.000009971334318e-08 84 519 0
+live139 NE2 L1 600 0 19 5.000009971334318e-08 82 519 0
+live139 NE2 C3 562 1 20 0.0 0 97 0
+live139 NE2 L2 562 1 20 0.0 0 97 0
+live139 NE2 P3 562 1 20 0.0 0 97 0
+ok
+test_ne3 (v23_fog.test_precheck139.Checks139.test_ne3) ... live139 NE3 C2 600 0 15 20.68933538303377 0 0 4
+live139 NE3 P2+ 600 0 15 20.68933538303377 0 0 4
+live139 NE3 F 292 1 20 0.0 241 0 2
+live139 NE3 C3 593 1 20 0.0 0 0 2
+live139 NE3 P3 290 1 20 0.0 239 0 2
+ok
+test_ne4 (v23_fog.test_precheck139.Checks139.test_ne4) ... ok
+test_rounding_control (v23_fog.test_precheck139.Checks139.test_rounding_control) ... live139 rounded P2+ 137 1 20 0.0 74 0 0
+ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 4.092s
+
+OK

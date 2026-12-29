@@ -1,5 +1,9 @@
 # UAV4000 数学模型与推导
 
+## 2026-12-29 17:41 UTC+8 · 未审查 · 235 · E139 零训练修补与消融预检
+
+[E139 报告](../experiments/V2.3/E139_ablation/report.md) · [预注册](../experiments/V2.3/E139_ablation/plan.md) · [配置](../experiments/V2.3/E139_ablation/config.yaml) · [推导、代码与反例](../experiments/V2.3/E139_ablation/formulas.md)　D04 E139 仅改变公开控制。令 qᵢ=max(dᵢ−Aᵢ,0) 秒，rᵢ 为同帧发现批最近发现或 ACK 增长步。F、C3、P3 用 Σqᵢ·1[t−rᵢ<3]>15 s 触发重停的积压检查。C3/P3 同时要求 waits<40。L2/P3 全体同档首帧，近 15 帧末速 >15 m/s 的增长至同档节点至少两个，或其中有第 1、2 段节点，则保留扫描。否则按 E138 原预算规划。详见下列推导与反例。
+
 ## D04 E138 · 多次制动、公开完工保护和跟踪误差
 
 [冻结方案](../experiments/V2.3/E138_repair/plan.md) · [控制器](../v23_fog/track138.py) · [夹具](../v23_fog/precheck138.py) · [验证](../experiments/V2.3/E138_repair/tests.txt)。沿用 [D04 E137](../experiments/V2.3/E137_precheck/formulas.md) 的运动、询问、服务、功率上界、E137-public-v1 与严格终止。以下只改变规则动作及观测记录，奖励和底层语义不变。

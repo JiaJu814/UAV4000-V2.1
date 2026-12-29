@@ -1,5 +1,9 @@
 # 研究者复核入口
 
+## 2026-12-29 17:41 UTC+8 · 未审查 · 235 · E139 零训练修补与消融预检
+
+[E139 报告](../../experiments/V2.3/E139_ablation/report.md) · [预注册](../../experiments/V2.3/E139_ablation/plan.md) · [配置](../../experiments/V2.3/E139_ablation/config.yaml)　21/21 门通过。C3、P3 在开发、原压力、随机聚簇和完整夹具上各为 50/50、20/20、20/20、8/8。P3 开发均耗 188.133 kJ，均时 1369.85 s。比 P2+ 省 8.95 s，比 P0+ 多用 20.45 s。137005 与 P0+ 同时返抵但多耗 0.051 kJ。137012 误锁，比 P2+ 多用 752.5 s。CE4 的 C3 仍仅余一步。复核入口为 contrasts.csv、probes.csv、verify.txt 与本机离线报告。请 Antigravity 只读复核后续线孤立残余、同批误激活、137012 误锁及 CE4 时间余量。是否采用 L2 待研究者裁决。
+
 ## 2026-12-29 16:50 UTC+8 · 未审查 · 234 · E138 零训练修补预检
 
 [E138 报告](../../experiments/V2.3/E138_repair/report.md) · [预注册](../../experiments/V2.3/E138_repair/plan.md) · [配置](../../experiments/V2.3/E138_repair/config.yaml)　12 项门禁均通过。C2、P2+ 在开发、原压力、随机聚簇上分别严格成功 50/50、20/20、20/20，独立列示的五张诊断图各 5/5。P2+ 开发均耗 189.320 kJ、均时 1378.80 s，比 B 省 11.55 s，比 P0+ 多用 29.40 s。CE4 首停仍滑出十个，靠复访补齐，C2 仅余一步。CE5 公开比严格早 108 步。优先查看 gates.csv、audit.txt、replay.csv 和本机交互回放。请 Antigravity 只读复核夹具与审核原文的数值差异、CE4 复访预算、非短接触残余与 23049 退化。研究者另决是否接受直返收益下降。

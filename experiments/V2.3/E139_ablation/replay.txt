@@ -1,0 +1,2 @@
+Attempt 1 before batch completion: FileNotFoundError pairs.csv. No commands replayed. Retry after 1078 rows:
+shared primitives; matched motion, discovery, events, rx, strict settlement 1078 max axis error m 4.999972588848323e-06 max abs energy delta J 3.325340003357269e-09 seconds 28.519360958016478

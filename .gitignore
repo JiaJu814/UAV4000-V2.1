@@ -34,3 +34,5 @@ events.out.tfevents.*
 *.jsonl.gz
 /experiments/V2.3/E137_precheck/report.html
 /experiments/V2.3/E138_repair/report.html
+/experiments/V2.3/E139_ablation/report.html
+/experiments/V2.3/E139_ablation/.mpl/

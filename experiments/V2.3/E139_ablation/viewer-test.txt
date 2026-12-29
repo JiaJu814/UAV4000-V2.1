@@ -1,0 +1,3 @@
+Node VM, mocked DOM, canvas and timers. 44 conditions, 1078 selections, B failures=13, empty C3 failure filter, playback, step, end, export handlers OK. Browser downloads/rendering not tested.
+CSV payload 13 rows + header
+Real browser attempts: default executable unavailable, cached Chromium headless exited on launch; alternate Chromium process SIGABRT. Browser access host unavailable. Rendering and file downloads unverified.
