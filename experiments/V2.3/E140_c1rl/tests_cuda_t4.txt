@@ -1,0 +1,26 @@
+test_finite_update_and_mask (v23_fog.test_c1rl.C1RL.test_finite_update_and_mask) ... ok
+test_next_tick_restored (v23_fog.test_c1rl.C1RL.test_next_tick_restored) ... ok
+test_no_radio_or_distance (v23_fog.test_c1rl.C1RL.test_no_radio_or_distance) ... ok
+test_old_cursor_and_wait_regression (v23_fog.test_c1rl.C1RL.test_old_cursor_and_wait_regression) ... ok
+test_partitions (v23_fog.test_c1rl.C1RL.test_partitions) ... FAIL
+test_speed_and_public_completion (v23_fog.test_c1rl.C1RL.test_speed_and_public_completion) ... ok
+test_takeover (v23_fog.test_c1rl.C1RL.test_takeover) ... ok
+test_zero_wins (v23_fog.test_c1rl.C1RL.test_zero_wins) ... ok
+
+======================================================================
+FAIL: test_partitions (v23_fog.test_c1rl.C1RL.test_partitions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/content/e140/v23_fog/test_c1rl.py", line 45, in test_partitions
+    self.assertEqual(registry.manifest[seed].combined, r["map_hash"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'd1c62594607f17ea506ed461dbe939d88323870b2c0cc3efdafc3795a6ce1f5d' != '0369653661108d50859f6d7a8cbf9bd3d0682179c3bf1a299ffac6739322664e'
+- d1c62594607f17ea506ed461dbe939d88323870b2c0cc3efdafc3795a6ce1f5d
++ 0369653661108d50859f6d7a8cbf9bd3d0682179c3bf1a299ffac6739322664e
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 6.392s
+
+FAILED (failures=1)
+end of route 556

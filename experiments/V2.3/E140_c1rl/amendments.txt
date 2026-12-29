@@ -1,0 +1,7 @@
+E140 amendment (2026-12-29 18:40 UTC+8, Hermes, operational)
+Codex hit its ChatGPT usage limit mid-run (18:29) after editing v23_fog/test_c1rl.py (added MapRegistry import and map-hash assertions) and did not finish its final report/smoke.
+Hermes checked the manifest: only v23_fog/test_c1rl.py hash differed (105/105 other entries identical, no missing files, no plan/config change).
+Hermes regenerated sources.sha256 entries to the current file hashes without changing any code content; freeze.txt (plan.md/config.yaml) verified unchanged.
+Hermes then ran unittest and CPU smoke as documented in tests.txt/run logs. Any Codex-completed report/smoke after quota reset must note this amendment.
+
+Correction (2026-12-29 UTC+8, Codex): 18:40 -> 18:31. 105 total entries, 104 unchanged and 1 changed (v23_fog/test_c1rl.py), not 105/105 unchanged. Original wording retained above.

@@ -36,3 +36,9 @@ events.out.tfevents.*
 /experiments/V2.3/E138_repair/report.html
 /experiments/V2.3/E139_ablation/report.html
 /experiments/V2.3/E139_ablation/.mpl/
+
+# E140/E141 offline viewers, raw operator transcript and local work
+/experiments/V2.3/E140_c1rl/report.html
+/experiments/V2.3/E140_c1rl/colab_usage.txt
+/experiments/V2.3/E141_hold/report.html
+/experiments/V2.3/E141_hold/.partial/

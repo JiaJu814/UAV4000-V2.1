@@ -1,0 +1,14 @@
+﻿gate,actual,target,status
+1_dev,50,50,PASS
+1_old,20,20,PASS
+1_random,20,20,PASS
+1_fixture,8,8,PASS
+1_frames,138,138,PASS
+2_effective,36,>=8,PASS
+2_diverse,1,>=2,FAIL
+3_gain,2.21207358612365,>=0.4,PASS
+4_direct,0,0,PASS
+4_physical,0,0,PASS
+4_public,0,0,PASS
+4_no_decision,0,0,PASS
+4_guard,0,0,PASS

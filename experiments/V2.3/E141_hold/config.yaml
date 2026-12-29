@@ -1,0 +1,13 @@
+{
+  "id":"V2.3-E141-A","base":"a3b8561","device":"cpu","workers":5,"threads":1,"numpy":"2.2.6",
+  "train_steps":0,"updates":0,"cu":0,"cloud_limit_ABC":2.0,"episodes":2208,"max_steps":1324800,
+  "mission":"FogConfig(bilinear)","drone":"DJI M3E","span_m":4000,"nodes":20,"radius_m":600,"dt_s":2.5,
+  "interval_m":100,"window_s":0.5,"horizon":600,"accel":2,"speed":[0,17],"sigma":0,
+  "tracker":"E139/C3","direct":false,"wait_limit":40,"reward":"D04/public_reward","discount":1,"decisions":1,
+  "thresholds":[5,10,15,25,35],"primary":["A0","A1","A2","A3","A4"],"baseline":"C3","guard":"fresh batches after release only",
+  "dev":[23000,23049],"old":[1,20],"random":[137000,137019],"fixture":["CE1","CE2","CE2T","CE4","CE5","NE1","NE2","NE3"],
+  "new":[141000,141039],"B_reserved":[141100,141359],"C_reserved":[141400,141499],"rng":"PCG64",
+  "smoke":[23000,137004,137019,"CE4",141000],
+  "gates":{"historical":[50,20,20,8],"frame_mismatch":0,"effective":8,"range":0.2,"actions":2,"exclusive":4,"tie":1e-9,"gain":0.4,"added_failures":0,"violations":0},
+  "deployment":{"energy_pct":0.5,"p95_delta_s":0},"snapshots":["S0","S1","R"]
+}

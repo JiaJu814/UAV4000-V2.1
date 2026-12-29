@@ -1,0 +1,11 @@
+macOS-27.2.1-arm64-arm-64bit arm64 10 logical CPUs 3.12.14 (main, Sep  3 2026, 03:46:19) [Clang 21.1.8 ]
+venv/bin/python 2.9.1 2.2.6 CUDA None device CPU
+free disk bytes 696320000000 writable True
+threads [('OPENBLAS_NUM_THREADS', '1'), ('OMP_NUM_THREADS', '1'), ('VECLIB_MAXIMUM_THREADS', '1')]
+registered 138 E139 identities checked
+syntax OK v23_fog/e141_run.py
+syntax OK v23_fog/e141.py
+syntax OK v23_fog/e141_audit140.py
+syntax OK v23_fog/e141_stats.py
+syntax OK v23_fog/e141_maps.py
+syntax OK v23_fog/test_e141.py

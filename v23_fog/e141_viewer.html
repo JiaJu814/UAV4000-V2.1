@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+body{margin:auto;padding:24px;max-width:1160px;background:#f2f5f7;color:#142e40;font:16px/1.6 system-ui}
+section{padding:20px;background:white;margin:18px 0;border-radius:12px}h1,h2{line-height:1.35;margin:8px 0}
+a{color:#075f73}button,select,input{font:inherit;padding:4px;margin:5px}button{background:#115b70;color:white;border:0;border-radius:4px;padding:6px 14px}
+table{border-collapse:collapse;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums}td,th{padding:5px 10px;text-align:right;border-bottom:1px solid #d6e0e4}
+th{background:#e2eef2;position:sticky;top:0}.scroll{max-height:420px;overflow:auto}
+.bad{background:#fff0df;color:#862e00}canvas{display:block;width:min(100%,520px);background:#f4f9fa;border:1px solid #ccc}
+#meter{padding:10px;color:#075568;font-weight:600}#step{width:55%}img{max-width:100%}
+</style>
+<header>UAV4000 · V2.3 / M3E / 600 m / 未审查 · 2026-12-29
+<h1>__TITLE__</h1>__NOTE__<p>__LINKS__</p></header>
+<section><h2>结论与对照</h2><div class="scroll">__TABLE__</div>
+<img src="data:image/svg+xml;base64,__SVG__" alt="按实验分组的未折扣回报及诊断"></section>
+<section><h2>逐图数据</h2>
+<label>图池<select id="pool"></select></label><label>动作<select id="arm"></select></label>
+<label><input id="failed" type="checkbox">仅失败</label><button id="save">导出筛选 CSV</button>
+<div id="meter"></div><div class="scroll"><table><thead id="cols"></thead><tbody id="rows"></tbody></table></div></section>
+<section><h2>离线回放</h2>
+<p>选择本目录 <a href="__TRACE__">__TRACE__</a> 文件，数据仅在本页解压。灰线为同图 C3（若有），蓝线为当前轨迹，圆为 600 m 半径。节点为事后真值（若有），未记录逐点 ACK 的轨迹只显示累计接收。每边 4000 m，左下角为基地。</p>
+<input type="file" id="file" accept=".gz"><label>地图<select id="seed"></select></label>
+<div><button id="play">播放 / 暂停</button><input type="range" id="step" min="0" value="0" max="0"><button id="end">终点</button></div>
+<div id="readout">等待选择轨迹文件</div><canvas width="800" height="800" id="plot"></canvas>
+</section>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id), names=Object.keys(data[0]);
+const labels=['图池','图号','动作','严格成功','全采','终止','步数','耗时 s','能耗 kJ','D04','发现','采完','覆盖 %','服务 %','接收 s','失配步'];
+const options=(el,vals)=>el.replaceChildren(...vals.map(v=>new Option(v,v)));
+let sel=[], archive={},timer=null;
+options($('pool'),[...new Set(data.map(r=>r.split)),'全部']);options($('arm'),[...new Set(data.map(r=>r.arm)),'全部']);
+if(data.some(r=>r.split==='new')){$('pool').value='new';$('arm').value='A0'}
+$('cols').innerHTML='<tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+function filter(){
+ sel=data.filter(r=>($('pool').value==='全部'||r.split===$('pool').value)&&($('arm').value==='全部'||r.arm===$('arm').value)&&(!$('failed').checked||!+r.win));
+ const avg=k=>sel.length?(sel.reduce((s,r)=>s+Number(r[k]),0)/sel.length).toFixed(3):'NA';
+ $('meter').textContent='严格成功 '+sel.filter(r=>+r.win).length+'/'+sel.length+' 回合 · 全采 '+sel.filter(r=>+r.full).length+' · 平均 D04 '+avg('return_d04')+' · '+avg('energy_kJ')+' kJ · '+avg('elapsed_s')+' s';
+ $('rows').innerHTML=sel.map(r=>'<tr class="'+(+r.win?'':'bad')+'">'+Object.values(r).map(x=>'<td>'+(String(x).includes('.')?Number(x).toFixed(3):x)+'</td>').join('')+'</tr>').join('');
+ options($('seed'),sel.map(r=>r.seed+'/'+r.arm)); reset()
+}
+function reset(){clearInterval(timer);timer=null;$('step').value=0;draw()}
+function draw(){
+ const [key,arm]=$('seed').value.split('/'), t=archive[key], ctx=$('plot').getContext('2d');
+ ctx.clearRect(0,0,800,800);
+ if(!t){$('readout').textContent=sel.length?'等待选择轨迹文件':'没有匹配回合';return}
+ const route=t.traces[arm], slider=$('step');slider.max=route.length;
+ const n=Number(slider.value), at=route[n-1]||['起飞',0,0,0];
+ function dot(x,y,r,color){ctx.beginPath();ctx.arc(x/5,800-y/5,r,0,2*Math.PI);ctx.fillStyle=color;ctx.fill()}
+ function path(rows,color){ctx.beginPath();ctx.moveTo(0,800);for(const v of rows.slice(0,n))ctx.lineTo(v[1]/5,800-v[2]/5);ctx.strokeStyle=color;ctx.lineWidth=4;ctx.stroke()}
+ for(const xy of t.xy||[])dot(...xy,5,'#bc5c0d');
+ if(t.traces.C3)path(t.traces.C3,'#aab3b7');path(route,'#147ba0');
+ dot(at[1],at[2],120,'#2cbab42a');dot(at[1],at[2],7,'#03465d');dot(0,0,9,'#112230');
+ $('readout').textContent=key+' / '+arm+' · '+n+'/'+route.length+' 步 · '+n*2.5+' s · 余 '+(600-n)+' 步 · '+at[0]+' · 接收 '+at[3].toFixed(3)+' s';
+}
+$('file').onchange=async()=>{
+ try{
+ const stream=$('file').files[0].stream().pipeThrough(new DecompressionStream('gzip'));
+ const lines=(await new Response(stream).text()).trim().split('\n');archive={};
+ for(const line of lines){const obj=JSON.parse(line);if(obj.row)archive[obj.row.seed]={traces:{E140:obj.trace.map(v=>[v[0],v[3],v[4],v[5]])}};else archive[obj.seed]=obj}
+ reset()
+ }catch(e){$('readout').textContent='未能读取，请检查浏览器和文件 '+e}
+};
+for(const id of ['pool','arm','failed'])$(id).onchange=filter;
+$('seed').onchange=reset;$('step').oninput=draw;
+$('end').onclick=()=>{$('step').value=$('step').max;draw()};
+$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;return}
+ if(!Object.keys(archive).length||!sel.length)return;
+ if($('step').value===$('step').max)$('step').value=0;
+ timer=setInterval(()=>{$('step').value=+ $('step').value+1;draw();if($('step').value===$('step').max){clearInterval(timer);timer=null}},40)};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[names,...sel.map(Object.values)].map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='paired.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+filter()
+</script></html>

@@ -1,0 +1,2 @@
+严格成功 50/50 回合 · 全采 50 · 平均 D04 22.090 · 190.352 kJ · 1408.900 s 23000 / E140 · 564/564 步 · 1410 s · 余 36 步 · scan · 接收 64.778 s
+PASS 50 episodes, Node VM with mocked DOM/canvas/timers, real gzip, filters, CSV payload, play, end. Browser launch failed, rendering and file download not verified.

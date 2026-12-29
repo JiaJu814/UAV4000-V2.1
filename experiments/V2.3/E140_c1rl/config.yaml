@@ -1,0 +1,12 @@
+{
+  "id":"V2.3-E140","base":"a3b8561","seed":42,"steps":24000,"lanes":16,"rollout":2000,
+  "epochs":5,"batch":100,"lr":0.0003,"gamma":0.99,"lambda":0.95,"clip":0.2,
+  "value_coef":0.5,"entropy_coef":0.01,"grad_clip":0.5,"log_std":-1.2,"log_bounds":[-3,1],
+  "encoder":139,"extra":4,"width":128,"radio":false,"sigma":0,"reward":"D04/public_reward",
+  "tracker":"E139/C3","legs":[2,4,6,8],"speed_mid":16.25,"speed_range":0.75,
+  "min_speed":12,"guard_m":130,"margin_steps":8,"direct":false,"normal_m":0,
+  "mission":"FogConfig(bilinear)","drone":"DJI M3E","span_m":4000,"nodes":20,"dt_s":2.5,
+  "radius_m":600,"interval_m":100,"window_s":0.5,"horizon":600,
+  "train":[100000,109999],"dev":[23000,23049],"permutation_stream":2200,"demand_stream":210,
+  "threads":1,"device":"Tesla T4","eval":"final_mean_only","smoke_max":64
+}

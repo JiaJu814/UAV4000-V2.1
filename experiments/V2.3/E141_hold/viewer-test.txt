@@ -1,0 +1,2 @@
+严格成功 0/4 回合 · 全采 0 · 平均 D04 2.957 · 202.967 kJ · 1500.000 s 141006 / A4 · 600/600 步 · 1500 s · 余 0 步 · idle · 接收 83.002 s
+PASS 2208 episodes, Node VM with mocked DOM/canvas/timers, real gzip, filters, CSV payload, play, end. Browser launch failed, rendering and file download not verified.

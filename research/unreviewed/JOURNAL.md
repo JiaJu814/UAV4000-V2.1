@@ -976,3 +976,26 @@ Codex 与 Antigravity 经两轮盲审/互审一致认为现主线（四点 RSSI 
 ## 2026-12-29 17:55 UTC+8 · 未审查 · 236 · 研究者批示：V2.3 规则线冻结（C3 保底、P3 风险变体）
 
 研究者“推，选1”。E139 已推送 `dece678`。C3 无直返全扫描为保底基线；P3 记带已知残余风险变体不设默认（E139 审核三类漏锁与 137012/139017 误锁）；不做 E140 规则迭代。待研究者另批：协议层 float32 公开/严格双口径根治、C1-RL 训练。详见 [本轮问答](../../research/dialogues/20261229-1755-Mac-Hermes-rule-freeze.md) 与 DECISIONS §18。
+
+## 2026-12-29 18:15 UTC+8 · 未审查 · 237 · 研究者批示 P1 与 Colab C1-RL 试训
+
+研究者“推，q1选P1，q2用colab的云算力训楼一下试试”。上一轮归档推 `a3b8561`。P1：不改环境、公开完工仅诊断、C3 保底。Colab 探测余额 199.43 CU / Active 0，T4 探针通过（Python 3.13.18、torch 2.14.1+cu130、CUDA 13.0、15 GB）。授权 E140 C1-RL 小预算试训；详见 [本轮问答](../../research/dialogues/20261229-1815-Mac-Hermes-p1-c1rl-colab.md)。
+
+## 2026-12-29 19:10 UTC+8 · 未审查 · 238 · E140 C1-RL Colab T4 试训（Codex 配额中断后 Hermes 运行）
+
+Codex 在 18:25 冻结 E140 方案（a3b8561 之上；C3 骨架 + 公开信息策略调制速度；无直返；16 路 24000 步 seed 42）后，于 18:29 命中 ChatGPT 用量上限中断（报错 try again at 7:54 PM），未完成最终测试/冒烟/打包。Hermes 核对 sources.sha256 仅 `v23_fog/test_c1rl.py` 哈希过期（105/105 其余一致，plan/config 未变），按文件重生成并写 `amendments.txt`；复跑单测 8/8 OK、CPU 烟测 32 步 OK。打包 `uav_e140_bundle.zip`（含 v23_fog/v22_fog/v221_fog/uav_cont/uav92/v21_final/uav_runtime/E140 等，363 文件 579 KB）上传 Colab T4：Python 3.13.18 / torch 2.14.1+cu130 / numpy 2.4.6 / CUDA 13.0。远程实测：24k 步 16 路训练 50.6 s（≈474 步/s 计墙钟，末段约 611 步/s），峰值显存 88.4 MB，final rl_steps=15216、mean_head_delta=0.1146、signal=true，无 NaN。远程在 dev 评估阶段因 `E139 dev identity changed: 23001` 中止（Colab numpy 2.4.6 地图哈希与本地 numpy 2.2.6 不同；远程单测同项 1 失败），但 final.pt 已保存。Hermes 下载 final.pt 到本机 numpy 2.2.6 环境评估 50 开发图：严格成功 50/50，均耗 190.352 kJ，均时 1408.9 s，rl_steps/图 343.22，碰壁 0，service 100%，coverage 96.29%，mismatch 0（相对 C3：−0.512 kJ、+18.6 s；相对 P3：+2.219 kJ、+39.05 s）。Colab 已 stop，usage Active=0、0.00/hr、余额 199.43 CU 不变。待办：Codex 配额恢复后补 report.md 与文档条目；本文件未经 Antigravity 审核。
+
+（238 勘误：amendments.txt 实际写于 18:31，非 18:40；sources.sha256 共 105 行，其中 104 项一致、1 项 test_c1rl.py 变更；local_only.txt 中 dev_dev.jsonl.gz 应为 dev_trace.jsonl.gz。以上由 E140 收口时一并修正。）
+
+## 2026-12-29 20:35 UTC+8 · 未审查 · 239 · 研究者批示 1A/2A/3A/4B/5A：E140 归档 + E141 封顶验证
+
+双 AI（Codex gpt-6.3-astra/high × Antigravity gemini-4-carbon-high）两轮互相 Grill-me 后，研究者批示：第1题A（保留任务定义，E140 归档后先做 E141-A 零训练动作价值预检，过线再学）、第2题A（RL 仅管首次有效重停后的解除等待阈值，覆盖横竖段，维持 P1 禁直返）、第3题A（严格成功一票否决，主指标未折扣 D04 总回报，能耗 ≤+0.5%、P95 不恶化）、第4题B（E141-A/B/C 分阶段，云端硬上限 ≤2.0 CU，30 分钟检查点，先 seed 42 再 43/44，E141-A 本机 0 CU，B 阶段结果表零额外仿真附跑 S0/S1/R 消融+决策树）、第5题A（失败则 C3 收官转 D11 600/300 m 先零训练预检）。另并入 Agy 三条补强：预检阈值扩 {5,10,15,25,35}s（对齐活跃批 heavy 口径，同批防二次重刹）、留一法上界、S0/S1/R 消融。详见 DECISIONS §20 与 dialogues/20261229-2035-Mac-Hermes-e141-decisions.md；双 AI 全文在 ~/.hermes/uav4000-runs/20261229-1845-e141-discussion/。E140 不重跑，如实归档；旧 E137-E139 未动；Colab 余额 199.43 CU、未启动作业。
+
+
+## 2026-12-29 21:00 UTC+8 · 未审查 · 240 · E140 归档，E141-A 多样性未通过
+
+E140 训练完成，但远端单测失败后仍继续执行，端到端验收 FAIL。本机末轮同图补评 50/50，平均 D04 22.0899，低于 C3 的 23.5266。E141-A 在首次有效重停按 5/10/15/25/35 s 比较解除动作，含活跃批、总量与同批重刹对照。Mac CPU 零训练 138 图 × 16 臂，A0 全程复现 C3。新 40 图有 36 图出现有效差异，主判安全上界 +2.2121 分，仅 1 个动作在至少 4 图独占最优，要求 2 个。按 §20 停止 B/C，保留 C3，D11 待另批。本棒未用云端、未改物理、奖励、环境语义、版本或断点，未提交、未推送。
+
+9 项单测、五图烟测、2208 回合与留一复核完成。离线页通过 Node VM 检查，真实浏览器未验。下一步由 Hermes/Agy 核对 141006 的活跃批与旧批豁免边界、固定动作资格及留一敏感性。根目录指定 venv 执行 `python -B -m v23_fog.e141_verify` 只读复核。
+
+[E140 报告](../../experiments/V2.3/E140_c1rl/report.md) · [E141 方案](../../experiments/V2.3/E141_hold/plan.md) · [配置](../../experiments/V2.3/E141_hold/config.yaml) · [门禁](../../experiments/V2.3/E141_hold/gates.csv) · [报告](../../experiments/V2.3/E141_hold/report.md)

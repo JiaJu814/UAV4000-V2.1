@@ -1,5 +1,9 @@
 # 科研讨论逐轮目录
 
+## 2026-12-29 18:15 UTC+8 · 研究者批示：P1 + Colab 试训 C1-RL · 未审查
+
+[本轮问答](dialogues/20261229-1815-Mac-Hermes-p1-c1rl-colab.md)。P1 选定；授权 Colab T4 小预算试训 C1-RL（E140）。
+
 ## 2026-12-29 17:55 UTC+8 · 研究者批示 选1：V2.3 规则线冻结 · 未审查
 
 [本轮问答](dialogues/20261229-1755-Mac-Hermes-rule-freeze.md)。C3 为保底基线，P3 风险变体不设默认，不做 E140；下一轮待拍板协议层 float32 双口径与 C1-RL 训练。
@@ -594,3 +598,5 @@
 - 2026-12-24 23:49 UTC+8 · [V2.2-E01 先导前冻结判据（1A/2A/3A/4A）](dialogues/20261224-2345-Mac-Hermes-e01-freeze.md)。Codex+Antigravity 两轮独立/互审；Colab T4 工程验收结果；研究者批示 1A/2A/3A/4A，03 quick 待执行，04/05 未启动。
 - 2026-12-29 16:00 UTC+8 · [V2.3 主线止损、E136 冻结与零训练强规则预检授权](dialogues/20261229-1545-Mac-Hermes-v23-stop-precheck.md)。Codex+Antigravity 两轮盲审/互审一致判当前 V2.3 主线不可行；研究者选 A/2A/3A。
 - 2026-12-29 17:55 UTC+8 · [V2.3 规则线冻结（C3 保底 / P3 风险变体）](dialogues/20261229-1755-Mac-Hermes-rule-freeze.md)。研究者“推，选1”；E139 已推送 `dece678`；本轮归档待推。
+- 2026-12-29 18:15 UTC+8 · [P1 选定与 Colab C1-RL 试训授权](dialogues/20261229-1815-Mac-Hermes-p1-c1rl-colab.md)。研究者“推，q1选P1，q2用colab的云算力训楼一下试试”。
+- 2026-12-29 20:35 UTC+8 · [E140 之后 V2.3 去向（双 AI Grill-me 批示 1A/2A/3A/4B/5A）](dialogues/20261229-2035-Mac-Hermes-e141-decisions.md)。E140 如实归档；E141-A 零训练预检 → B 单决策学习 → C 确认，云端 ≤2.0 CU；失败转 D11。

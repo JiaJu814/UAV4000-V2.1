@@ -1,0 +1,2 @@
+﻿n,win,full,found,done,coverage_pct,service_pct,rx_s,energy_kJ,steps,elapsed_s,walls,holds,brake_steps,slow_steps,direct,rl_steps,mismatch_steps,return_d04,not_found_all,incomplete_service,landing_energy,no_return,worst_seed,joint_wins,delta_C3_s,delta_C3_kJ,delta_P3_s,delta_P3_kJ
+50,50,50,20,20,96.2859375,99.99999999999999,69.13074803389415,190.35208209861838,563.56,1408.9,0,0.14,0,0.8,0,343.22,0,22.08986706081111,0,0,0,0,23017,50,18.6,-0.512371002003531,39.05,2.2186216096998845

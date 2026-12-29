@@ -1,0 +1,7 @@
+Counter({'traces': 2208, 'no decision': 77, 'decisions': 61})
+effective 36 unique Counter({'A4': 29, 'A3': 2, 'A0': 1, 'A2': 1}) fixed/gain ('A0', 2.21207358612365)
+primary + 40 delete-one checks OK
+supplement: all arms pooled (not gate) ('B2', 1.4531233082211128)
+failure reasons Counter({('timeout', 'incomplete_service'): 9})
+public mismatch steps 4976
+PASS
