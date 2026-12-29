@@ -1,5 +1,9 @@
 # 无人机研究接续表 · 全部待审查
 
+## 2026-12-29 16:50 UTC+8 · 未审查 · 234 · E138 零训练修补预检
+
+[E138 报告](../../experiments/V2.3/E138_repair/report.md) · [预注册](../../experiments/V2.3/E138_repair/plan.md) · [配置](../../experiments/V2.3/E138_repair/config.yaml)　12 项门禁均通过。C2、P2+ 在开发、原压力、随机聚簇上分别严格成功 50/50、20/20、20/20，独立列示的五张诊断图各 5/5。CE4 首停仍滑出十个，靠复访补齐，C2 仅余一步。CE5 公开比严格早 108 步。请 Antigravity 只读复核夹具与审核原文的数值差异、CE4 复访预算、非短接触残余与 23049 退化。研究者另决是否接受直返收益下降。根目录复核 `../venv/bin/python -B -m v23_fog.audit138` 和 `../venv/bin/python -B -m v23_fog.replay138`，需本地 E137 与 E138 轨迹。浏览器实机渲染与下载待核。仅本机工作区，未训练、未改物理参数、奖励、网络、版本或断点格式，E136 仍冻结，未提交、未推送。
+
 ## 2026-12-29 16:11 UTC+8 · 未审查 · 233 · E137 零训练强规则预检
 
 [E137 报告](../../experiments/V2.3/E137_precheck/report.md) · [预注册](../../experiments/V2.3/E137_precheck/plan.md) · [配置](../../experiments/V2.3/E137_precheck/config.yaml)　233 已完成。请只读复核 native_delta.csv 末位差、公开完工与严格结算、回线和直返预算，以及随机单簇偏置。根目录运行 `../venv/bin/python -B -m v23_fog.audit137`。浏览器交互尚待实机验证。E136 仍冻结，不扩批、不提交、不推送。

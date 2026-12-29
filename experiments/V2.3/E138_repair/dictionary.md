@@ -1,0 +1,9 @@
+# E138 数据字典
+
+CSV 为 UTF-8 BOM。键为 split、seed、group。dev 是 23000–23049，old 是 E105 的 k，random 是冻结 PCG64 标识，fixture 是 CE 名称。组顺序、场景、分母与冻结门槛见 [plan.md](plan.md)。同图各组 map_hash 必须相同。空白表示不适用或未发生。B、B+直返、C、C偏航、P0+ 在前三集为 E137 冻结行，夹具为新跑。C2/P2+ 全部新跑。
+
+- pairs.csv 保留 [E137 原字段定义](../E137_precheck/dictionary.md)。steps、elapsed_s 是终局步数和秒，reason、failure 为严格终止和失败分类。win 为严格安全全采返航，full 为严格全采，found、done 为发现、严格完成节点数，first_s 为首次找齐秒。energy_kJ、left_kJ 为实际总耗及剩电，含实际执行的起降。added_kJ 相对原 A，仅前三集。radius 为终点米数，speed 和 terminal_mps 为终速 m/s，walls 为碰壁步数。k 和 cluster_done 沿用原簇的计数，夹具 k=0，不据此划分前后簇。节点顺序见 fixture()。
+- rx_s、lost_s、hover_s、overlap_s、wait_rx_s 分别为实收、欠收、悬停、握手重叠、等待实收秒。missed_ids 从 1 计。holds 为合计主动等待步，idle 为其中无接收步，base_idle 为基地空转。query 为完成询问次数，coverage、repeat_pct、service 为覆盖、重复、服务百分数，distance_m 为航程。approach_m / approach_s 为原采集阶段有效净接近米数和秒数。
+- public_step、strict_step 为首次公开与严格全采步。public_win、public_land_step 为并行成功和首次公开落地步。mismatch_steps 为公开完工而严格未完帧数，max_gap_s 为这些帧最大真实残余。direct 为直返前已用步数，0 表示未触发。slack、reserve_j 是触发时余步和电量裕度 J。rejected 为直返规划拒绝次数，short_lock 为本轮短接触锁定标记，仅 P2+ 有此控制。slow_steps、yaw_steps 为限速和偏航步数。brake_n 为重停总数，max_leg_stops 为本回合单段重停峰值。brake_exits、brake_misses 为停车时出圈节点次数及其中未完次数。新组 deviation_m 只计扫描横向偏差，旧偏航组保留 E137 混合值。所有组的 yaw_peak_m 单列于 geometry.csv，另有完整过角标志、回线误差和制动距离（米）。
+- summary.csv 逐集逐组均值含失败，sd_s、sd_kJ 为样本标准差。win、full 为计数，node_pct 为严格完成节点比例，service_pct 为服务进度，delivered_per_MJ 为成功交付节点/实耗 MJ，approach_mps 为有效净接近距离/有效秒。worst 为耗能最高图，failures 列全部失败 ID。vs_B.csv 是同图减 B。gates.csv 用未舍入均值。acceleration.csv 是 R4 单步实测速率。
+- runs.jsonl.gz 每条为 [集,图,组,轨迹]，仅 215 条新增。其余见包内 E137_precheck/legacy.jsonl.gz 和 rest.jsonl.gz，跳过 A。pos 为起点起五位小数米坐标，actions 为归一化指令，modes 为控制模式，xy、demand 为诊断坐标和初始需求，events 为 [步号,零基编号,剩余秒]，brakes 为 [制动前步数,初速,制动距离,初始在圈未完数,出圈数,出圈未完数]。replay.csv 为按动作重算的每轴最大误差、服务与结算，energy_diff_J 为复算减主表。audit.txt 为表内自洽与夹具补齐时刻，probe.txt 为旧策略探针。全部真值字段限驱动和离线核对。

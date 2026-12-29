@@ -1,0 +1,1 @@
+shared primitives; matched motion, discovery, events, rx, strict settlement 665 max axis error m 4.999972588848323e-06 max abs energy delta J 3.325340003357269e-09 seconds 17.950343333999626

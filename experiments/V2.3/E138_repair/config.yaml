@@ -1,0 +1,181 @@
+{
+  "mode": "bilinear",
+  "radius_m": 600.0,
+  "drone": "DJI M3E",
+  "rx_w": 0.5,
+  "query_w": 0.5,
+  "use_explore_bonus": true,
+  "horizon": 600,
+  "world": {
+    "span_m": 4000.0,
+    "n": 20,
+    "service_s": [
+      2.0,
+      5.0
+    ],
+    "dt_s": 2.5,
+    "vmax": 20.0,
+    "accel": 2.0,
+    "physics_s": 0.1,
+    "landing_m": 20.0,
+    "reserve_ratio": 0.2,
+    "interval_m": 100.0,
+    "window_s": 0.5,
+    "fine": 400,
+    "grid": 40,
+    "sigma_m": 200.0,
+    "action_dim": 2,
+    "assistance": "none"
+  },
+  "maps": {
+    "diagnostic": [
+      21000,
+      21049
+    ],
+    "dev": [
+      23000,
+      23049
+    ],
+    "test": [
+      26000,
+      26099
+    ],
+    "train": [
+      100000,
+      109999
+    ],
+    "demand_stream": 210,
+    "permutation_stream": 2200
+  },
+  "rewards": {
+    "collect": 20.0,
+    "energy": 0.001,
+    "wall": -2.0,
+    "success": 150.0,
+    "failure": -100.0,
+    "shaping": 0.2,
+    "unit_m": 50.0,
+    "eval_shaping": 1.0,
+    "eval_scale": 0.1,
+    "train_shaping": 4.9,
+    "rx_per_s": 1.2,
+    "step": -0.2,
+    "coverage": 8.0,
+    "discovery": 0.4,
+    "discovery_cap": 8.0
+  },
+  "id": "V2.3-E138",
+  "branch": "research/unreviewed-20261227",
+  "base_sha": "6365ba64d0908bb9b7417ddc9d433c2d66cd5fce",
+  "dirty_sources": "sources.sha256",
+  "plan_sha256": "7ab4e4458ff302a08df5c330b7398377b349327a4bfa0dbbc79db629f8455e1d",
+  "spec": {
+    "name": "DJI M3E",
+    "battery_rated_energy_wh": 77.0,
+    "initial_full_energy_j": 277200.0,
+    "fixed_reserve_ratio": 0.2,
+    "reserve_energy_j": 55440.0,
+    "task_available_energy_j": 221760.0,
+    "hover_power_w": 121.5789,
+    "cruise_power_20ms_w": 184.4,
+    "max_climb_speed_ms": 8.0,
+    "max_descent_speed_ms": 6.0,
+    "fixed_operation_height_m": 50.0,
+    "takeoff_energy_j": 759.8684,
+    "landing_energy_j": 1013.1579,
+    "collection_time_s": 2.0,
+    "collection_energy_j": 244.1579,
+    "horizontal_cruise_speed_ms": 20.0,
+    "step_energy_j": 461.0
+  },
+  "train": 0,
+  "updates": 0,
+  "sigma": 0,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.14",
+  "dependencies": {
+    "numpy": "2.2.6",
+    "torch": "2.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "device": "CPU",
+  "workers": 1,
+  "blas_threads": 1,
+  "groups": [
+    "B",
+    "B+直返",
+    "C",
+    "C偏航",
+    "P0+",
+    "C2",
+    "P2+"
+  ],
+  "dev": [
+    23000,
+    23049
+  ],
+  "old_k": [
+    1,
+    20
+  ],
+  "pcg64": [
+    137000,
+    137019
+  ],
+  "cluster_k": [
+    14,
+    20
+  ],
+  "pitch_m": [
+    1,
+    5
+  ],
+  "along_m": [
+    320,
+    3680
+  ],
+  "inset_m": [
+    15,
+    65
+  ],
+  "cluster_s": [
+    4.5,
+    5
+  ],
+  "others_m": [
+    700,
+    3300
+  ],
+  "speed": 17,
+  "slow": 15,
+  "queue_s": [
+    5,
+    15
+  ],
+  "max_wait": 40,
+  "yaw_m": 0,
+  "direct_m": 18.5,
+  "public": "E137-public-v1",
+  "default": false,
+  "gates": [
+    50,
+    20,
+    4,
+    1.01,
+    1,
+    1
+  ],
+  "fixtures": [
+    "CE1",
+    "CE2",
+    "CE2T",
+    "CE4",
+    "CE5"
+  ],
+  "random_source": "../E137_precheck/scenes.csv",
+  "stop_limit_per_leg": 4,
+  "public_frames": 3,
+  "short_contact_frames": 2,
+  "fixture_gates": "plan.md 7-12",
+  "cuda": null
+}

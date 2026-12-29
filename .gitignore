@@ -33,3 +33,4 @@ events.out.tfevents.*
 # E137 local-only large trajectory artifacts and embedded HTML
 *.jsonl.gz
 /experiments/V2.3/E137_precheck/report.html
+/experiments/V2.3/E138_repair/report.html

@@ -1,0 +1,59 @@
+CE1 B brakes [] first10/last10 complete [313, None]
+CE1 rx steps 189-192 B [0, 0, 0, 0]
+CE1 B+直返 brakes [] first10/last10 complete [313, None]
+CE1 rx steps 189-192 B+直返 [0, 0, 0, 0]
+CE1 C brakes [[184, 16.81818181818182, 70.71280991735534, 18, 0, 0]] first10/last10 complete [204, 402]
+CE1 rx steps 189-192 C [2.499999999999999, 2.499999999999999, 2.499999999999999, 2.499999999999999]
+CE1 C偏航 brakes [[184, 16.81818181818182, 70.71280991735534, 18, 0, 0]] first10/last10 complete [206, 403]
+CE1 rx steps 189-192 C偏航 [2.197231406199037, 0, 0.19723140619904322, 2.4999999999999982]
+CE1 P0+ brakes [[184, 16.81818181818182, 70.71280991735534, 18, 0, 0]] first10/last10 complete [206, 403]
+CE1 rx steps 189-192 P0+ [2.197231406199037, 0, 0.19723140619904322, 2.4999999999999982]
+CE1 C2 brakes [[184, 16.81818181818182, 70.71280991735534, 18, 0, 0]] first10/last10 complete [204, 402]
+CE1 rx steps 189-192 C2 [2.499999999999999, 2.499999999999999, 2.499999999999999, 2.499999999999999]
+CE1 P2+ brakes [[184, 16.81818181818182, 70.71280991735534, 18, 0, 0]] first10/last10 complete [204, 402]
+CE1 rx steps 189-192 P2+ [2.499999999999999, 2.499999999999999, 2.499999999999999, 2.499999999999999]
+CE2 B brakes [] first10/last10 complete [None, None]
+CE2 B+直返 brakes [] first10/last10 complete [None, None]
+CE2 C brakes [[33, 16.81818181818182, 70.71280991735523, 10, 0, 0]] first10/last10 complete [54, None]
+CE2 C偏航 brakes [[33, 16.81818181818182, 70.71280991735523, 10, 0, 0]] first10/last10 complete [54, None]
+CE2 P0+ brakes [[33, 16.81818181818182, 70.71280991735523, 10, 0, 0]] first10/last10 complete [54, None]
+CE2 C2 brakes [[33, 16.81818181818182, 70.71280991735523, 10, 0, 0], [94, 17.0, 72.25, 10, 0, 0]] first10/last10 complete [54, 114]
+CE2 P2+ brakes [[33, 16.81818181818182, 70.71280991735523, 10, 0, 0], [94, 17.0, 72.25, 10, 0, 0]] first10/last10 complete [54, 114]
+CE2T B brakes [] first10/last10 complete [None, 100]
+CE2T B+直返 brakes [] first10/last10 complete [None, 100]
+CE2T C brakes [[29, 16.81818181818182, 70.71280991735523, 7, 0, 0]] first10/last10 complete [75, 112]
+CE2T C偏航 brakes [[29, 16.81818181818182, 70.71280991735523, 7, 0, 0]] first10/last10 complete [75, 112]
+CE2T P0+ brakes [[29, 16.81818181818182, 70.71280991735523, 7, 0, 0]] first10/last10 complete [75, 112]
+CE2T C2 brakes [[29, 16.81818181818182, 70.71280991735523, 7, 0, 0], [69, 17.0, 72.25, 6, 0, 0], [107, 17.0, 72.25, 7, 0, 0]] first10/last10 complete [75, 121]
+CE2T P2+ brakes [[29, 16.81818181818182, 70.71280991735523, 7, 0, 0], [69, 17.0, 72.25, 6, 0, 0], [107, 17.0, 72.25, 7, 0, 0]] first10/last10 complete [75, 121]
+CE4 B brakes [] first10/last10 complete [206, None]
+CE4 B+直返 brakes [] first10/last10 complete [206, None]
+CE4 C brakes [[52, 16.81818181818182, 70.71280991735534, 10, 10, 10], [192, 16.81818181818182, 70.71280991735534, 10, 0, 0]] first10/last10 complete [212, None]
+CE4 C偏航 brakes [[52, 16.81818181818182, 70.71280991735534, 10, 10, 10], [192, 16.81818181818182, 70.71280991735534, 10, 0, 0]] first10/last10 complete [212, None]
+CE4 P0+ brakes [[52, 16.81818181818182, 70.71280991735534, 10, 10, 10], [192, 16.81818181818182, 70.71280991735534, 10, 0, 0]] first10/last10 complete [212, None]
+CE4 C2 brakes [[52, 16.81818181818182, 70.71280991735534, 10, 10, 10], [82, 17.0, 72.25, 10, 0, 0], [210, 16.81818181818182, 70.71280991735534, 10, 0, 0]] first10/last10 complete [230, 102]
+CE4 P2+ brakes [[52, 16.81818181818182, 70.71280991735534, 10, 10, 10], [82, 17.0, 72.25, 10, 0, 0], [210, 16.81818181818182, 70.71280991735534, 10, 0, 0]] first10/last10 complete [230, 102]
+CE5 B brakes [] first10/last10 complete [40, 179]
+CE5 B+直返 brakes [] first10/last10 complete [40, None]
+CE5 C brakes [] first10/last10 complete [40, 179]
+CE5 C偏航 brakes [] first10/last10 complete [40, 179]
+CE5 P0+ brakes [] first10/last10 complete [40, None]
+CE5 C2 brakes [] first10/last10 complete [40, 179]
+CE5 P2+ brakes [] first10/last10 complete [40, 179]
+verified 665 steps 366110 full skeleton 443 max rejoin 0.0 new conditional coverage m 580.5183254455276
+braking 135 72.25 eligible 2039
+E137 paired rows and summaries identical 450 15
+end of route 556
+{'name': 'C2 开发成功', 'value': 50, 'op': '=', 'target': 50, 'result': 'PASS'}
+{'name': 'C2 原压力成功', 'value': 20, 'op': '=', 'target': 20, 'result': 'PASS'}
+{'name': 'C2 随机净增', 'value': 13, 'op': '≥', 'target': 4, 'result': 'PASS'}
+{'name': 'C2 开发增耗 %', 'value': 0.03520032936159545, 'op': '≤', 'target': 1, 'result': 'PASS'}
+{'name': 'P2+ 开发均耗 kJ', 'value': 189.32008618561466, 'op': '≤', 'target': 190.79729182548635, 'result': 'PASS'}
+{'name': 'P2+ 开发均时 s', 'value': 1378.8, 'op': '≤', 'target': 1390.35, 'result': 'PASS'}
+{'name': 'CE1 严格成功及附加条件', 'value': 2, 'op': '=', 'target': 2, 'result': 'PASS'}
+{'name': 'CE2 严格成功及附加条件', 'value': 2, 'op': '=', 'target': 2, 'result': 'PASS'}
+{'name': 'CE2T 严格成功及附加条件', 'value': 2, 'op': '=', 'target': 2, 'result': 'PASS'}
+{'name': 'CE4 严格成功及附加条件', 'value': 2, 'op': '=', 'target': 2, 'result': 'PASS'}
+{'name': 'CE5 严格成功及附加条件', 'value': 2, 'op': '=', 'target': 2, 'result': 'PASS'}
+{'name': 'R4 限速组数', 'value': 2, 'op': '=', 'target': 2, 'result': 'PASS'}
+failure Counter({('success', ''): 623, ('timeout', 'incomplete_service'): 42})

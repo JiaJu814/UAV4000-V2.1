@@ -1,0 +1,2 @@
+Node VM, mocked DOM, canvas and timers. 28 conditions, 665 selections, B failures=13, empty C failure filter, playback, step, end, export handlers OK. Browser downloads/rendering not tested.
+CSV payload 13 rows + header

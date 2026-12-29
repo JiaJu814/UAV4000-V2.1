@@ -1,5 +1,9 @@
 # 科研讨论逐轮目录
 
+## 2026-12-29 16:50 UTC+8 · 未审查 · 234 · E138 零训练修补预检
+
+[E138 报告](../experiments/V2.3/E138_repair/report.md) · [预注册](../experiments/V2.3/E138_repair/plan.md) · [配置](../experiments/V2.3/E138_repair/config.yaml)　承接 [232 批示](dialogues/20261229-1545-Mac-Hermes-v23-stop-precheck.md)、233 与 Antigravity E137 审核 R1–R7。研究者本轮指定“Q1 选 (a)”，要求只在工作区修补并实跑。Codex 的回应和反例见报告。12 项门禁均通过。C2、P2+ 在开发、原压力、随机聚簇上分别严格成功 50/50、20/20、20/20，独立列示的五张诊断图各 5/5。CE4 首停仍滑出十个，靠复访补齐，C2 仅余一步。CE5 公开比严格早 108 步。仅本机工作区，未训练、未改物理参数、奖励、网络、版本或断点格式，E136 仍冻结，未提交、未推送。
+
 ## 2026-12-29 16:11 UTC+8 · 未审查 · 233 · E137 零训练强规则预检
 
 [E137 报告](../experiments/V2.3/E137_precheck/report.md) · [预注册](../experiments/V2.3/E137_precheck/plan.md) · [配置](../experiments/V2.3/E137_precheck/config.yaml)　承接 [232 · 研究者批示](dialogues/20261229-1545-Mac-Hermes-v23-stop-precheck.md) 与 DECISIONS §17。C 保留开发 50/50、原压力 20/20，随机聚簇由 B 的 7/20 提至 20/20，开发均耗 +0.0352%。P0+ 开发均耗 185.414 kJ、均时 1349.40 s，均优于 B 的 190.797 kJ、1390.35 s。六项门禁通过。本机原函数 1930 字段全同，历史 CSV 有 52 项末位差异，逐位复现未全过。

@@ -1,0 +1,42 @@
+test_approach (v23_fog.test_precheck137.Checks.test_approach) ... ok
+test_brake_and_late_contact (v23_fog.test_precheck137.Checks.test_brake_and_late_contact) ... offset 500 chord m 663.325 margin after one step 548.575
+offset 598 chord m 97.8979 margin after one step -16.8521
+offset 599 chord m 69.2532 margin after one step -45.4968
+ok
+test_direct_and_yaw (v23_fog.test_precheck137.Checks.test_direct_and_yaw) ... ok
+test_e96 (v23_fog.test_precheck137.Checks.test_e96) ... ok
+test_generator (v23_fog.test_precheck137.Checks.test_generator) ... ok
+test_legacy (v23_fog.test_precheck137.Checks.test_legacy) ... Local frozen functions exact. Historical CSV unequal fields: 52
+ok
+test_power_reserve (v23_fog.test_precheck137.Checks.test_power_reserve) ... ok
+test_tracker (v23_fog.test_precheck137.Checks.test_tracker) ... end of route 556
+ok
+end of route 556
+test_bad_inputs (v23_fog.test_precheck138.Checks138.test_bad_inputs) ... ok
+test_dev_live (v23_fog.test_precheck138.Checks138.test_dev_live) ... live 23000 C 556 1 20 0.0
+live 23000 C2 556 1 20 0.0
+live 23000 P2+ 556 1 20 0.0
+ok
+test_last_corner (v23_fog.test_precheck138.Checks138.test_last_corner) ... ok
+test_multicluster (v23_fog.test_precheck138.Checks138.test_multicluster) ... live CE2 C2 591 1 20 0.0
+live CE2 P2+ 191 1 20 0.0
+live CE2T C2 589 1 20 0.0
+live CE2T P2+ 207 1 20 0.0
+live CE4 C2 599 1 20 0.0
+live CE4 P2+ 293 1 20 0.0
+ok
+test_r4 (v23_fog.test_precheck138.Checks138.test_r4) ... R4 C 16.81818181818182 scan
+R4 P0+ 16.81818181818182 scan
+R4 C2 15.0 slow
+R4 P2+ 15.0 slow
+ok
+test_residual_live (v23_fog.test_precheck138.Checks138.test_residual_live) ... live CE5 B+直返 600 0 19 5.000009971334318e-08
+live CE5 C2 562 1 20 0.0
+live CE5 P2+ 562 1 20 0.0
+ok
+test_wait_and_energy_bound (v23_fog.test_precheck138.Checks138.test_wait_and_energy_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.016s
+
+OK
