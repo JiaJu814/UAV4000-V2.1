@@ -1,8 +1,14 @@
 # 科研讨论逐轮目录
 
+## 2026-12-29 16:11 UTC+8 · 未审查 · 233 · E137 零训练强规则预检
+
+[E137 报告](../experiments/V2.3/E137_precheck/report.md) · [预注册](../experiments/V2.3/E137_precheck/plan.md) · [配置](../experiments/V2.3/E137_precheck/config.yaml)　承接 [232 · 研究者批示](dialogues/20261229-1545-Mac-Hermes-v23-stop-precheck.md) 与 DECISIONS §17。C 保留开发 50/50、原压力 20/20，随机聚簇由 B 的 7/20 提至 20/20，开发均耗 +0.0352%。P0+ 开发均耗 185.414 kJ、均时 1349.40 s，均优于 B 的 190.797 kJ、1390.35 s。六项门禁通过。本机原函数 1930 字段全同，历史 CSV 有 52 项末位差异，逐位复现未全过。
+
 ## 2026-12-29 13:22 UTC+8 · 未审查 · E136 暂停，四项验证待执行
 
 [Antigravity 任务书](unreviewed/ANTIGRAVITY_E126_MEMORY.md) · [讨论依据](dialogues/20261229-1322-Mac-Codex-E126-memory.md)。研究者先查 E126 奖励与探索记忆，按 R1、M1、M2、R2 顺序，重点分辨地图是否改变方向并改善闭环搜索。尚无本轮实测，接收端运行前分配正式编号。禁训，自动任务保持停止，旧 E136 接续提示暂停。
+
+[232 · 研究者批示：V2.3 主线止损与零训练预检授权](dialogues/20261229-1545-Mac-Hermes-v23-stop-precheck.md)
 
 [231 · E135 持续头少数节点的定位误差差值超过百米](../experiments/V2.3/E135_tail/report.md) · 当前接续 [E136_silence](../experiments/V2.3/E136_silence/plan.md)。
 
@@ -574,3 +580,4 @@
 - 2026-12-22 23:15 UTC+8 · [Mac Codex 双端协作与移动询问判定](dialogues/20261222-2315-Mac-Codex-Q10.md)。补录 22:17–23:15 的问答，区分两端的方案编号、边界反例和确认状态。
 - 2026-12-23 19:00 UTC+8 · [V2.2 三阶段收敛与 R4/R8 决定](dialogues/20261223-1856-Mac-Hermes-v22-converge.md)。Codex 与 Antigravity 三轮盲审-互审-收敛；研究者定 R1/R2/R3/R5/R6/R7，R4 位置通道三臂对照，R8 加入门禁。
 - 2026-12-24 23:49 UTC+8 · [V2.2-E01 先导前冻结判据（1A/2A/3A/4A）](dialogues/20261224-2345-Mac-Hermes-e01-freeze.md)。Codex+Antigravity 两轮独立/互审；Colab T4 工程验收结果；研究者批示 1A/2A/3A/4A，03 quick 待执行，04/05 未启动。
+- 2026-12-29 16:00 UTC+8 · [V2.3 主线止损、E136 冻结与零训练强规则预检授权](dialogues/20261229-1545-Mac-Hermes-v23-stop-precheck.md)。Codex+Antigravity 两轮盲审/互审一致判当前 V2.3 主线不可行；研究者选 A/2A/3A。

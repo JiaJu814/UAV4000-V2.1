@@ -1,0 +1,7 @@
+# E137 本地留存大文件（未纳入 Git；压缩包由 .gitignore 的 *.zip 忽略）
+# file	size_bytes	sha256
+report.html	9833457	359e9a0efbc90ba02dcd8c9ab9032b91439fdd29da2933ed389aa796edac76a2
+rest.jsonl.gz	1344009	b5a3e6e98a20f7ee3628778940c49e16024eb48fe0295fe9c8f492ad9f74e386
+legacy.jsonl.gz	518131	129761cfcacb2cf007e0d5043b4c5c695434e32c759793f6df18f0f14a49dbd5
+first_attempt.jsonl.gz	518131	0a2abe49f4cb81dedc9d04d91fa728cb38759de91136525469de4f0617dd5192
+V2.3-E137_precheck.zip	3107117	e7890ee9e11829e809ea1b48df8f415d767d01a98a50e4d8011cabcb2631f438

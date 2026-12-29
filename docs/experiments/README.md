@@ -1,5 +1,9 @@
 # 实验索引与交接顺序
 
+## 2026-12-29 16:11 UTC+8 · 未审查 · 233 · E137 零训练强规则预检
+
+[E137 报告](../../experiments/V2.3/E137_precheck/report.md) · [预注册](../../experiments/V2.3/E137_precheck/plan.md) · [配置](../../experiments/V2.3/E137_precheck/config.yaml)　C 保留开发 50/50、原压力 20/20，随机聚簇由 B 的 7/20 提至 20/20，开发均耗 +0.0352%。P0+ 开发均耗 185.414 kJ、均时 1349.40 s，均优于 B 的 190.797 kJ、1390.35 s。六项门禁通过。本机原函数 1930 字段全同，历史 CSV 有 52 项末位差异，逐位复现未全过。 本地包 V2.3-E137_precheck.zip 与报告同目录，SHA-256 `e7890ee9e11829e809ea1b48df8f415d767d01a98a50e4d8011cabcb2631f438`。无训练，不接续 E136。
+
 ## 2026-12-29 13:22 UTC+8 · 未审查 · E136 暂停，四项验证待执行
 
 [Antigravity 任务书](../../research/unreviewed/ANTIGRAVITY_E126_MEMORY.md) · [讨论依据](../../research/dialogues/20261229-1322-Mac-Codex-E126-memory.md)。研究者先查 E126 奖励与探索记忆，按 R1、M1、M2、R2 顺序，重点分辨地图是否改变方向并改善闭环搜索。尚无本轮实测，接收端运行前分配正式编号。禁训，自动任务保持停止，旧 E136 接续提示暂停。

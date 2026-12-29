@@ -1,0 +1,17 @@
+2026-12-29T16:01:03.774054+08:00 legacy
+end of route 556
+dev A 50 5.51
+dev B 100 10.32
+old A 120 12.21
+old B 140 14.16
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "v23_fog/precheck137.py", line 264, in <module>
+    stage(True)
+  File "v23_fog/precheck137.py", line 246, in stage
+    checks = compare(rows)
+             ^^^^^^^^^^^^^
+  File "v23_fog/precheck137.py", line 205, in compare
+    raise AssertionError((folder, a["seed"], key, str(a[key]), value))
+AssertionError: ('E102_stop', 23001, 'left_kJ', '31.00734108413387', '31.007341084133856')

@@ -29,3 +29,7 @@ events.out.tfevents.*
 /experiments/V2.2/*/results/
 /experiments/V2.2/*/figures/
 /experiments/V2.2/*/freeze/private/
+
+# E137 local-only large trajectory artifacts and embedded HTML
+*.jsonl.gz
+/experiments/V2.3/E137_precheck/report.html

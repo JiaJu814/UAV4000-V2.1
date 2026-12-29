@@ -1,8 +1,14 @@
 # 接手 UAV4000
 
+## 2026-12-29 16:11 UTC+8 · 未审查 · 233 · E137 零训练强规则预检
+
+[E137 报告](../experiments/V2.3/E137_precheck/report.md) · [预注册](../experiments/V2.3/E137_precheck/plan.md) · [配置](../experiments/V2.3/E137_precheck/config.yaml)　C 保留开发 50/50、原压力 20/20，随机聚簇由 B 的 7/20 提至 20/20，开发均耗 +0.0352%。P0+ 开发均耗 185.414 kJ、均时 1349.40 s，均优于 B 的 190.797 kJ、1390.35 s。六项门禁通过。本机原函数 1930 字段全同，历史 CSV 有 52 项末位差异，逐位复现未全过。 仅传统规则，未测独立图。下一步只读复核，未批准训练。
+
 ## 2026-12-29 13:22 UTC+8 · 未审查 · E136 暂停，四项验证待执行
 
 [Antigravity 任务书](unreviewed/ANTIGRAVITY_E126_MEMORY.md) · [讨论依据](dialogues/20261229-1322-Mac-Codex-E126-memory.md)。研究者先查 E126 奖励与探索记忆，按 R1、M1、M2、R2 顺序，重点分辨地图是否改变方向并改善闭环搜索。尚无本轮实测，接收端运行前分配正式编号。禁训，自动任务保持停止，旧 E136 接续提示暂停。
+
+**V2.3 止损与零训练预检授权 · 2026-12-29**　[本轮问答](dialogues/20261229-1545-Mac-Hermes-v23-stop-precheck.md)与[双 AI 决策卡](dialogues/20261229-1545-Mac-Hermes-v23-stop-precheck.md)。研究者批示 `选A，第2题2A，第3题3A，然后继续`：D 现主线继续微调/原样执行 E136 否决；A 零训练强规则预检立项（修 E95/E96 完工语义，对比 E102/E108/直返/C 直线减速±微偏航/P0+，50 开发+20 原压力+预注册随机聚簇图）；E136 原方案冻结归档（2A）；仅授权在 `research/unreviewed-20261227` 做零训练预检（3A），不训练、不合并 main。无审核分支基线 `f964139`；本地 main `e5ab724` 未动。
 
 [231 · E135 持续头少数节点的定位误差差值超过百米](../experiments/V2.3/E135_tail/report.md) · 当前接续 [E136_silence](../experiments/V2.3/E136_silence/plan.md)。
 

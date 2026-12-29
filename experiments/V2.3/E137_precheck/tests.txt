@@ -1,0 +1,18 @@
+test_approach (v23_fog.test_precheck137.Checks.test_approach) ... ok
+test_brake_and_late_contact (v23_fog.test_precheck137.Checks.test_brake_and_late_contact) ... offset 500 chord m 663.325 margin after one step 548.575
+offset 598 chord m 97.8979 margin after one step -16.8521
+offset 599 chord m 69.2532 margin after one step -45.4968
+ok
+test_direct_and_yaw (v23_fog.test_precheck137.Checks.test_direct_and_yaw) ... ok
+test_e96 (v23_fog.test_precheck137.Checks.test_e96) ... ok
+test_generator (v23_fog.test_precheck137.Checks.test_generator) ... ok
+test_legacy (v23_fog.test_precheck137.Checks.test_legacy) ... Local frozen functions exact. Historical CSV unequal fields: 52
+ok
+test_power_reserve (v23_fog.test_precheck137.Checks.test_power_reserve) ... ok
+test_tracker (v23_fog.test_precheck137.Checks.test_tracker) ... end of route 556
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.097s
+
+OK
