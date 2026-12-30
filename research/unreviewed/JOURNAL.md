@@ -1035,4 +1035,8 @@ Codex 单方执行，0 CU，1400 回合。28 图需求末位纠正后补跑 476 
 ## 2026-12-30 · 未审查 · 248 · V2.2-E15 世界系先导完成（G1 FAIL）
 
 [冻结](../../experiments/V2.2/E15_world_control/freeze.txt) · [报告](../../experiments/V2.2/E15_world_control/report.md) · [汇总](../../experiments/V2.2/E15_world_control/results/summary.json)。Codex 编码，Hermes Colab T4 执行（198.95→198.79 CU，Active 0）；6/6 单测、2 attempts（153376 步 2 路 circling 自动暂停，核对后 resume 1 次）、160k/7680 更新。dev50 40k/80k/160k 均 0/50；160k cover450 0.385、mean_found 8.04、D20 0、末段触边 67.83%，G1 全未过、G2 停止。与 E13 极坐标（cover 0.439、发现 9.00、触边 92.15%）同败，极坐标钉墙更重但非唯一原因。未续 320k/扩种子。E14+E15 归档本地待推。
+## 2026-12-30 · 未审查 · 249 · V2.2-E16 极坐标短 GAE/rollout 单因素对照（G1 FAIL）
+
+[冻结](../../experiments/V2.2/E16_polar_short_gae/freeze.txt) · [报告](../../experiments/V2.2/E16_polar_short_gae/report.md) · [汇总](../../experiments/V2.2/E16_polar_short_gae/results/summary.json)。Codex 编码，Hermes Colab T4 执行（198.79→198.64 CU，Active 0）；8/8 单测、1 attempt、160k/8000 更新、无严重告警。dev50 40k/80k/160k 均 0/50；160k cover450 0.689、mean_found 14.02、D20 0、末段触边 56.97%，G1 全未过、G2 停止。较 E13 长 GAE（.439/9.00/92.15%）明显改善搜索但仍钉墙；未续 320k/扩种子。本地待推。
+
 

@@ -1,5 +1,9 @@
 # 接手 UAV4000
 
+## 2026-12-30 · 未审查 · 249 · V2.2-E16 极坐标短 GAE/rollout 单因素对照（G1 FAIL）
+
+[报告](../experiments/V2.2/E16_polar_short_gae/report.md) · [汇总](../experiments/V2.2/E16_polar_short_gae/results/summary.json)。Colab T4 0.15 CU（198.79→198.64，Active 0）：8/8 单测、160k/8000 更新、无严重告警暂停。160k cover450 0.689、发现 14.02、末段触边 56.97%，G1 全未过、G2 停止；较 E13 长 GAE 明显改善但仍钉墙。E16 归档本地待推（回复 `推`）。
+
 ## 2026-12-30 · 未审查 · 248 · V2.2-E15 世界系先导完成（G1 FAIL）
 
 [报告](../experiments/V2.2/E15_world_control/report.md) · [汇总](../experiments/V2.2/E15_world_control/results/summary.json)。Colab T4 0.16 CU（198.95→198.79，Active 0）：暂停 1 次（153376 步 circling）后 resume 1 次完成 160k/7680 更新。dev50 40k/80k/160k 均 0/50；160k cover450 0.385、发现 8.04、D20 0、末段触边 67.83%，G1 全未过、G2 停止；与 E13 极坐标同败，极坐标钉墙更重。E14+E15 归档本地待推（回复 `推` 提交推送）。

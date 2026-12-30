@@ -1,5 +1,9 @@
 # 无人机研究接续表 · 全部待审查
 
+## 2026-12-30 · 未审查 · 249 · V2.2-E16 极坐标短 GAE/rollout 单因素对照（G1 FAIL）
+
+[报告](../../experiments/V2.2/E16_polar_short_gae/report.md) · [汇总](../../experiments/V2.2/E16_polar_short_gae/results/summary.json)　短 GAE 下 cover450 0.689、发现 14.02、触边 56.97%、0/50；G1 全未过。本地待推。
+
 ## 2026-12-30 · 未审查 · 248 · V2.2-E15 世界系先导完成（G1 FAIL）
 
 [报告](../../experiments/V2.2/E15_world_control/report.md) · [汇总](../../experiments/V2.2/E15_world_control/results/summary.json)　同 E13 超参换回世界系，0/50、G1 全未过、末段触边 67.8%；自动暂停 1 次后 resume 完成。本地待推。

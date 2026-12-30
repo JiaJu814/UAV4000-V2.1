@@ -1,5 +1,9 @@
 # 方案为什么这样选
 
+## 2026-12-30 · 未审查 · 249 · V2.2-E16 极坐标短 GAE/rollout 单因素对照（G1 FAIL）
+
+[E16 报告](../experiments/V2.2/E16_polar_short_gae/report.md) · [汇总](../experiments/V2.2/E16_polar_short_gae/results/summary.json) · 相对 E13 仅改 γ=.99、rollout=2000。160k dev50 0/50；cover450 0.689、mean_found 14.02、D20 0、末段触边 56.97%，G1 全未过、G2 停止；8000 更新、无严重告警，0.15 CU。三臂对照：E13 极坐标长 GAE .439/9.00/92.15%，E16 极坐标短 GAE .689/14.02/56.97%，E15 世界系长 GAE .385/8.04/67.83%。长 GAE/rollout 对极坐标明显有害，短 GAE 仍钉墙且 0 找齐；需继续单因素拆解或改零中心极坐标/观测，不自动扩批。
+
 ## 2026-12-30 · 未审查 · 248 · V2.2-E15 世界系先导完成（G1 FAIL）
 
 [E15 报告](../experiments/V2.2/E15_world_control/report.md) · [汇总](../experiments/V2.2/E15_world_control/results/summary.json) · 与 E13 同超参（γ=.995、rollout 9600、λ=.95、seed42、160k）换回世界系动作。40k/80k/160k 均 0/50；160k cover450 0.385、mean_found 8.04、D20 0、末段触边 67.83%，G1 全未过、G2 停止；153376 步触发 2 路 circling 自动暂停，核对后 resume 1 次完成 160k/7680 更新，0.16 CU。两臂同败且发现后均可采完，极坐标钉墙更重（92.2% vs 67.8%）但非唯一原因；E13/E15 单种子单臂，不能分解 γ/rollout/动作空间贡献。建议下一步单因素拆开长 GAE/rollout 与动作空间（例如 γ=.99/rollout 2000 的极坐标或世界系对照），并补足多图/多种子前先做零训练诊断。

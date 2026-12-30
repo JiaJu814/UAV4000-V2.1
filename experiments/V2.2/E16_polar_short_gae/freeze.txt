@@ -1,0 +1,4 @@
+2026-12-30 20:56:31 +0800
+ac40f291bce3dec1480fccb5ff528f200d89a505
+055def611a7a5f70315bf2df0fa8977f4f2c021c718cee49172266d88941d3fd  experiments/V2.2/E16_polar_short_gae/plan.md
+eed85cfac0f2a402fabf8f2c3b4243cf3cc8d94f5eca7065682d17c1ff4d184f  experiments/V2.2/E16_polar_short_gae/config.yaml

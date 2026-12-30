@@ -1,5 +1,11 @@
 # UAV4000-V2.1 · 无人机数据采集实验
 
+## 2026-12-30 · 未审查 · 249 · V2.2-E16 极坐标短 GAE/rollout 单因素对照（G1 FAIL）
+
+[报告](experiments/V2.2/E16_polar_short_gae/report.md) · [方案](experiments/V2.2/E16_polar_short_gae/plan.md) · [配置](experiments/V2.2/E16_polar_short_gae/config.yaml) · [冻结](experiments/V2.2/E16_polar_short_gae/freeze.txt) · [汇总](experiments/V2.2/E16_polar_short_gae/results/summary.json)
+
+仅把 E13 的 γ/rollout 改回 .99/2000（其余同 E13，保留 E12 极坐标），seed42 160k（Colab T4，0.15 CU，Active 0）：8/8 单测、8000 更新、无严重告警暂停。dev50 40k/80k/160k 均 0/50；160k cover450 0.689、发现 14.02、D20 0、末段触边 56.97%，G1 全未过、G2 停止。较 E13 长 GAE（.439/9.00/92.15%）明显改善搜索但仍钉墙；长 GAE/rollout 对极坐标有害但瓶颈不止一项。未续 320k/扩种子。
+
 ## 2026-12-30 · 未审查 · 248 · V2.2-E15 世界系先导完成（G1 FAIL）
 
 [报告](experiments/V2.2/E15_world_control/report.md) · [方案](experiments/V2.2/E15_world_control/plan.md) · [配置](experiments/V2.2/E15_world_control/config.yaml) · [冻结](experiments/V2.2/E15_world_control/freeze.txt) · [汇总](experiments/V2.2/E15_world_control/results/summary.json)

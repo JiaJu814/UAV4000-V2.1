@@ -1,5 +1,9 @@
 # 研究者复核入口
 
+## 2026-12-30 · 未审查 · 249 · V2.2-E16 极坐标短 GAE/rollout 单因素对照（G1 FAIL）
+
+[报告](../../experiments/V2.2/E16_polar_short_gae/report.md)　Colab T4 0.15 CU；160k 0/50、cover450 0.689、触边 56.97%；较 E13 改善。本地待推。
+
 ## 2026-12-30 · 未审查 · 248 · V2.2-E15 世界系先导完成（G1 FAIL）
 
 [报告](../../experiments/V2.2/E15_world_control/report.md)　Colab T4 0.16 CU；160k dev50 0/50、G1 全未过、末段触边 67.8%；与 E13 同败。本地待推。
