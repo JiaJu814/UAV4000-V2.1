@@ -1,5 +1,7 @@
 # 科研讨论逐轮目录
 
+[2026-12-30 · 250 · V2.2-E17 世界系短 GAE/rollout 单因素对照（暂停终止）](../experiments/V2.2/E17_world_short_gae/report.md) · 两次 circling 暂停、未达 160k · 本地待推。
+
 [2026-12-30 · 249 · V2.2-E16 极坐标短 GAE/rollout 单因素对照（G1 FAIL）](../experiments/V2.2/E16_polar_short_gae/report.md) · 短 GAE 改善极坐标但仍 0/50 · 本地待推。
 
 [2026-12-30 · 248 · V2.2-E15 世界系先导完成（G1 FAIL）](../experiments/V2.2/E15_world_control/report.md) · 与 E13 同超参换回世界系、0/50、末段触边 67.8% · 本地待推。

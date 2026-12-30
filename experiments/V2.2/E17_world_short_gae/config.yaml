@@ -1,0 +1,10 @@
+{
+"experiment":"V2.2-E17","base":"1dfd691","algorithm":"PPO","seed":42,"lanes":16,"device":"cuda","max_cu":2.0,"curriculum":false,
+"action_space":"world_frame","decoder":"none",
+"inherit_cfg":"../E15_world_control/config.yaml",
+"inherit_sha256":"cf78bd5b758d676eb80a3fb0ac11cdce2145646a76c8d46de0eec2e8060b3e21",
+"dev_sha256":"910411c0c415e02fb8827a8ca8331a48a9170256c644cd70642c9fcf2585bf6e",
+"gates":{"at":160000,"n":50,"step":450,"tail":120,"cover450":0.8,"mean_found450":17,"d20_450":0.2,"tail_wall_pct_lt":5,"win":[0.1,0.2,0.3,0.6]},
+"cfg":{"mode":"bilinear","radius_m":600,"drone":"DJI M3E","horizon":600,"world":{"obs_dim":85},
+"network":{"checkpoints":[40000,80000,160000],"schedule":{"steps":160000,"eval_every":40000,"seeds":[42],"gamma":0.99,"rollout_size":2000,"mini_batch_size":100,"update_epochs":5,"gae_lambda":0.95}}}
+}

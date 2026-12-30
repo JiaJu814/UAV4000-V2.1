@@ -1,5 +1,9 @@
 # 研究者复核入口
 
+## 2026-12-30 · 未审查 · 250 · V2.2-E17 世界系短 GAE/rollout 单因素对照（暂停终止）
+
+[报告](../../experiments/V2.2/E17_world_short_gae/report.md)　0.15 CU；67k/105k 两次 circling 严重告警暂停后停止，未达 160k；40k/80k 0/50。本地待推。
+
 ## 2026-12-30 · 未审查 · 249 · V2.2-E16 极坐标短 GAE/rollout 单因素对照（G1 FAIL）
 
 [报告](../../experiments/V2.2/E16_polar_short_gae/report.md)　Colab T4 0.15 CU；160k 0/50、cover450 0.689、触边 56.97%；较 E13 改善。本地待推。

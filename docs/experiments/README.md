@@ -1,5 +1,11 @@
 # 实验索引与交接顺序
 
+## 2026-12-30 · 未审查 · 250 · V2.2-E17 世界系短 GAE/rollout 单因素对照（暂停终止）
+
+[报告](../../experiments/V2.2/E17_world_short_gae/report.md) · [方案](../../experiments/V2.2/E17_world_short_gae/plan.md) · [配置](../../experiments/V2.2/E17_world_short_gae/config.yaml) · [冻结](../../experiments/V2.2/E17_world_short_gae/freeze.txt) · [汇总](../../experiments/V2.2/E17_world_short_gae/results/summary.json)
+
+相对 E15 只改 γ/rollout 回 .99/2000，seed42（Colab T4，0.15 CU，Active 0）：9/9 单测；attempt1 67,040 步、attempt2 104,848 步两次 2 路 circling 严重告警暂停，未作第 3 次恢复，未达 160k。40k/80k dev50 均 0/50（80k cover .378 / 发现 7.76 / 触边 56.75%）；160k 门禁不可评。2×2 四格均未过 G1；短 GAE 改善极坐标但对世界系无改善并复现 E01 绕圈暂停。未续跑/扩种子。
+
 ## 2026-12-30 · 未审查 · 249 · V2.2-E16 极坐标短 GAE/rollout 单因素对照（G1 FAIL）
 
 [报告](../../experiments/V2.2/E16_polar_short_gae/report.md) · [方案](../../experiments/V2.2/E16_polar_short_gae/plan.md) · [配置](../../experiments/V2.2/E16_polar_short_gae/config.yaml) · [冻结](../../experiments/V2.2/E16_polar_short_gae/freeze.txt) · [汇总](../../experiments/V2.2/E16_polar_short_gae/results/summary.json)
