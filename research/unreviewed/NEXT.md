@@ -1,5 +1,9 @@
 # 无人机研究接续表 · 全部待审查
 
+## 2026-12-30 · 未审查 · 246 · V2.2-E13 极坐标纯 RL 先导完成（G1 FAIL）
+
+[报告](../../experiments/V2.2/E13_polar_pilot/report.md) · [方案](../../experiments/V2.2/E13_polar_pilot/plan.md) · [配置](../../experiments/V2.2/E13_polar_pilot/config.yaml)　Colab T4 0.19 CU，160k 步 0/50 全采；G1 全未过、G2 停止；47/50 终点在边界。本地待推。
+
 ## 2026-12-30 · 未审查 · 245 · V2.2-E12 零训练动作等价检查
 
 [报告](../../experiments/V2.2/E12_action_space/report.md) · [方案](../../experiments/V2.2/E12_action_space/plan.md) · [配置](../../experiments/V2.2/E12_action_space/config.yaml)　Colab T4 CPU 复算（0.11 CU），7/7 单测；A/B/C/E 通过、D 分布差异已记录；Agy PASS。研究者批示保留映射，云上 E13 160k。

@@ -1,5 +1,11 @@
 # UAV4000-V2.1 · 无人机数据采集实验
 
+## 2026-12-30 · 未审查 · 246 · V2.2-E13 极坐标纯 RL 先导完成（G1 FAIL）
+
+[报告](experiments/V2.2/E13_polar_pilot/report.md) · [方案](experiments/V2.2/E13_polar_pilot/plan.md) · [配置](experiments/V2.2/E13_polar_pilot/config.yaml) · [冻结](experiments/V2.2/E13_polar_pilot/freeze.txt) · [汇总](experiments/V2.2/E13_polar_pilot/results/summary.json)
+
+保留 E12 映射，seed42 单作业 160k（Colab T4，0.19 CU，结束后 Active 0）。6/6 单测、7680 更新、357.7 s。dev50 40k/80k/160k 均 0/50 找齐与全采；160k cover450 0.439、发现 9.00、D20 0.0、末段触边 92.15%，G1 全未过、G2 停止。47/50 终点在边界、43/50 末 120 步全触边（多图钉角点）；已采完数等于发现数 9.12/20。未续 320k、未扩种子。新增 `v22_fog/e13.py`、`v22_fog/test_e13.py` 与 E13 目录；未改既有模块/版本。
+
 ## 2026-12-30 · 未审查 · 245 · V2.2-E12 零训练动作等价检查
 
 [报告](experiments/V2.2/E12_action_space/report.md) · [方案](experiments/V2.2/E12_action_space/plan.md) · [配置](experiments/V2.2/E12_action_space/config.yaml) · [冻结](experiments/V2.2/E12_action_space/freeze.txt)

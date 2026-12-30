@@ -1,0 +1,4 @@
+2026-12-30 19:52:53 +0800
+df94941576dacd42a1ea295983f3cecca4da5ef5
+d04239935344f795910a372b88849502ebd280655826b6f3a87b08cf7f943af5  experiments/V2.2/E13_polar_pilot/plan.md
+ea069277572f91d4ca1faaf7d1cd3842afd7ea8015f83d1bc52bf3d246b22524  experiments/V2.2/E13_polar_pilot/config.yaml

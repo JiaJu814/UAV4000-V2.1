@@ -1,5 +1,7 @@
 # 科研讨论逐轮目录
 
+[2026-12-30 · 246 · V2.2-E13 极坐标纯 RL 先导完成（G1 FAIL）](../experiments/V2.2/E13_polar_pilot/report.md) · 保 E12 映射、seed42 160k、0.19 CU · 未审查，本地待推。
+
 [2026-12-30 · 245 · V2.2-E12 零训练动作等价检查](../experiments/V2.2/E12_action_space/report.md) · [研究者批示：推 E12、保留映射、云上跑 E13 160k](dialogues/20261230-1945-Mac-Hermes-e12-decisions.md) · 未审查。
 
 [2026-12-30 · 244 · V2.2-E11 零训练合并审计](../experiments/V2.2/E11_search_audit/report.md) · [研究者原话与 §22 依据](dialogues/20261230-0010-Mac-Hermes-v22-replan-decisions.md) · 未审查，未授权训练。

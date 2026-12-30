@@ -1,5 +1,9 @@
 # 接手 UAV4000
 
+## 2026-12-30 · 未审查 · 246 · V2.2-E13 极坐标纯 RL 先导完成（G1 FAIL）
+
+[报告](../experiments/V2.2/E13_polar_pilot/report.md) · [方案](../experiments/V2.2/E13_polar_pilot/plan.md) · [配置](../experiments/V2.2/E13_polar_pilot/config.yaml) · [汇总](../experiments/V2.2/E13_polar_pilot/results/summary.json)。Colab T4 0.19 CU（199.14→198.95，Active 0）：6/6 单测、160k 步、7680 更新、357.7 s。dev50 40k/80k/160k 均 0/50 找齐与全采；160k cover450 0.439、mean_found 9.00、D20 0.0、末段触边 92.15%，G1 全未过、G2 停止；47/50 终点在边界、43/50 末 120 步全触边；平均 found=collected 9.12/20。未续 320k、未扩种子。E13 归档与对 docs 改动本地待推（回复 `推` 提交推送）。
+
 ## 2026-12-30 · 未审查 · 245 · V2.2-E12 零训练动作等价检查
 
 [报告](../experiments/V2.2/E12_action_space/report.md) · [方案](../experiments/V2.2/E12_action_space/plan.md) · [配置](../experiments/V2.2/E12_action_space/config.yaml) · [冻结](../experiments/V2.2/E12_action_space/freeze.txt)。Colab T4 CPU 复算（0.11 CU），7/7 单测通过；A/B/C/E 通过，D 记录动作分布差异（world 饱和 21.7% vs polar 0；PPO tanh 中位 9.45 vs 6.99 m/s）。Agy 只读 PASS。研究者批示「推，保留 E12 映射，云上跑 E13 160k」；本轮已推送 E12，E13 单种子 160k 云端待执行（≤2.0 CU）。

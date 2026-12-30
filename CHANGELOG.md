@@ -1,5 +1,11 @@
 # 更新日志 (CHANGELOG)
 
+## 2026-12-30 · 未审查 · 246 · V2.2-E13 极坐标纯 RL 先导完成（G1 FAIL）
+
+[报告](experiments/V2.2/E13_polar_pilot/report.md) · [方案](experiments/V2.2/E13_polar_pilot/plan.md) · [配置](experiments/V2.2/E13_polar_pilot/config.yaml) · [冻结](experiments/V2.2/E13_polar_pilot/freeze.txt)
+
+新增 `v22_fog/e13.py`、`v22_fog/test_e13.py` 与 `experiments/V2.2/E13_polar_pilot/`；实现 E12 极坐标解码的 PPO 训练/评估/断点/门禁/离线报告。配置：seed42、16 路、160k、γ=0.995、rollout=9600、λ=0.95、mini-batch 100、5 epochs。Colab T4 实跑 6/6 单测、7680 更新、357.7 s、0.19 CU；160k dev50 0/50 全采，G1 全 FAIL、G2 停止。未改既有环境、参数、奖励、版本或旧断点格式。
+
 ## 2026-12-30 · 未审查 · 245 · V2.2-E12 零训练动作等价检查
 
 [报告](experiments/V2.2/E12_action_space/report.md) · [方案](experiments/V2.2/E12_action_space/plan.md) · [配置](experiments/V2.2/E12_action_space/config.yaml) · [冻结](experiments/V2.2/E12_action_space/freeze.txt)
