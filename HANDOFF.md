@@ -1,5 +1,17 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-30 · 未审查 · 248 · V2.2-E15 世界系先导完成（G1 FAIL）
+
+[报告](experiments/V2.2/E15_world_control/report.md) · [方案](experiments/V2.2/E15_world_control/plan.md) · [配置](experiments/V2.2/E15_world_control/config.yaml) · [冻结](experiments/V2.2/E15_world_control/freeze.txt) · [汇总](experiments/V2.2/E15_world_control/results/summary.json)
+
+同 E13 超参换回世界系动作，seed42 160k（Colab T4，0.16 CU，Active 0）：自动暂停 1 次（153376 步，2 路 circling）核对后 resume 1 次完成；6/6 单测、7680 更新。40k/80k/160k dev50 均 0/50 找齐与全采；160k cover450 0.385、发现 8.04、D20 0、末段触边 67.83%，G1 全未过、G2 停止。与 E13 极坐标（cover 0.439、发现 9.00、末段触边 92.15%）同败；极坐标钉墙更重但非唯一原因。未续 320k、未扩种子。新增 `v22_fog/e15.py`、`v22_fog/test_e15.py` 与 E15 目录；未改既有模块/版本。
+
+## 2026-12-30 · 未审查 · 247 · V2.2-E14 E13 冻结策略诊断
+
+[报告](experiments/V2.2/E14_e13_diag/report.md) · [方案](experiments/V2.2/E14_e13_diag/plan.md) · [配置](experiments/V2.2/E14_e13_diag/config.yaml) · [冻结](experiments/V2.2/E14_e13_diag/freeze.txt)
+
+Colab T4 零训练回放 40k/80k/160k × dev50（5/5 单测，~0 CU）。动作近零且不饱和（160k speed 中位 9.77 m/s、|turn| 中位 0.17 rad）；步末零速 21%→50%→43%，零速时 100% 发转向但航向保持；160k 碰壁率 61%、末段 92%、45/50 终点在角点；pinned 步极坐标外向率 1.0，世界系解码外向率 80k 0.12 / 160k 0.94。策略塌缩为“默认约 10 m/s 近直飞 + 零速锁航向”。
+
 ## 2026-12-30 · 未审查 · 246 · V2.2-E13 极坐标纯 RL 先导完成（G1 FAIL）
 
 [报告](experiments/V2.2/E13_polar_pilot/report.md) · [方案](experiments/V2.2/E13_polar_pilot/plan.md) · [配置](experiments/V2.2/E13_polar_pilot/config.yaml) · [冻结](experiments/V2.2/E13_polar_pilot/freeze.txt) · [汇总](experiments/V2.2/E13_polar_pilot/results/summary.json)

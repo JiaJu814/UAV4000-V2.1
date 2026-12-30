@@ -1,0 +1,7 @@
+{
+"id":"V2.2-E14","base":"2ac9fa0","seed":42,"dev":[23000,23049],"steps":[40000,80000,160000],
+"e13_summary_sha256":"3f807297d75f446d025bb4418c6fef442e3288482af240daa3759d8d1b140248",
+"tail":120,"zero_mps":1e-8,"turn_eps_rad":1e-8,"near_raw_l2":0.01,"fast_mps":19.99,"slow_mps":0.01,
+"abs_a1":0.95,"world_slow_mps":0.2,"quantiles":[0.05,0.5,0.95],
+"decoders":["polar","world","abs","relu"]
+}

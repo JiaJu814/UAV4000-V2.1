@@ -1,0 +1,10 @@
+{
+"experiment":"V2.2-E15","base":"2ac9fa0","algorithm":"PPO","seed":42,"lanes":16,"device":"cuda","max_cu":2.0,"curriculum":false,
+"action_space":"world_frame","decoder":"none",
+"inherit_cfg":"../E13_polar_pilot/config.yaml",
+"inherit_sha256":"ea069277572f91d4ca1faaf7d1cd3842afd7ea8015f83d1bc52bf3d246b22524",
+"dev_sha256":"910411c0c415e02fb8827a8ca8331a48a9170256c644cd70642c9fcf2585bf6e",
+"gates":{"at":160000,"n":50,"step":450,"tail":120,"cover450":0.8,"mean_found450":17,"d20_450":0.2,"tail_wall_pct_lt":5,"win":[0.1,0.2,0.3,0.6]},
+"cfg":{"mode":"bilinear","radius_m":600,"drone":"DJI M3E","horizon":600,"world":{"obs_dim":85},
+"network":{"checkpoints":[40000,80000,160000],"schedule":{"steps":160000,"eval_every":40000,"seeds":[42],"gamma":0.995,"rollout_size":9600,"mini_batch_size":100,"update_epochs":5,"gae_lambda":0.95}}}
+}

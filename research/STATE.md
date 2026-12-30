@@ -1,5 +1,13 @@
 # 接手 UAV4000
 
+## 2026-12-30 · 未审查 · 248 · V2.2-E15 世界系先导完成（G1 FAIL）
+
+[报告](../experiments/V2.2/E15_world_control/report.md) · [汇总](../experiments/V2.2/E15_world_control/results/summary.json)。Colab T4 0.16 CU（198.95→198.79，Active 0）：暂停 1 次（153376 步 circling）后 resume 1 次完成 160k/7680 更新。dev50 40k/80k/160k 均 0/50；160k cover450 0.385、发现 8.04、D20 0、末段触边 67.83%，G1 全未过、G2 停止；与 E13 极坐标同败，极坐标钉墙更重。E14+E15 归档本地待推（回复 `推` 提交推送）。
+
+## 2026-12-30 · 未审查 · 247 · V2.2-E14 E13 冻结策略诊断
+
+[报告](../experiments/V2.2/E14_e13_diag/report.md) · [汇总](../experiments/V2.2/E14_e13_diag/results/summary.json)。Colab T4 零训练 3 档×dev50：动作近零不饱和，零速 21/50/43%，碰壁率 61%（末段 92%），45/50 终点角点；零速时转向但不改航向，pinned 极坐标外向 1.0。本地待推。
+
 ## 2026-12-30 · 未审查 · 246 · V2.2-E13 极坐标纯 RL 先导完成（G1 FAIL）
 
 [报告](../experiments/V2.2/E13_polar_pilot/report.md) · [方案](../experiments/V2.2/E13_polar_pilot/plan.md) · [配置](../experiments/V2.2/E13_polar_pilot/config.yaml) · [汇总](../experiments/V2.2/E13_polar_pilot/results/summary.json)。Colab T4 0.19 CU（199.14→198.95，Active 0）：6/6 单测、160k 步、7680 更新、357.7 s。dev50 40k/80k/160k 均 0/50 找齐与全采；160k cover450 0.439、mean_found 9.00、D20 0.0、末段触边 92.15%，G1 全未过、G2 停止；47/50 终点在边界、43/50 末 120 步全触边；平均 found=collected 9.12/20。未续 320k、未扩种子。E13 归档与对 docs 改动本地待推（回复 `推` 提交推送）。

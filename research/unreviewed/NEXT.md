@@ -1,5 +1,13 @@
 # 无人机研究接续表 · 全部待审查
 
+## 2026-12-30 · 未审查 · 248 · V2.2-E15 世界系先导完成（G1 FAIL）
+
+[报告](../../experiments/V2.2/E15_world_control/report.md) · [汇总](../../experiments/V2.2/E15_world_control/results/summary.json)　同 E13 超参换回世界系，0/50、G1 全未过、末段触边 67.8%；自动暂停 1 次后 resume 完成。本地待推。
+
+## 2026-12-30 · 未审查 · 247 · V2.2-E14 E13 冻结策略诊断
+
+[报告](../../experiments/V2.2/E14_e13_diag/report.md) · [汇总](../../experiments/V2.2/E14_e13_diag/results/summary.json)　零训练 3 档×dev50：角点钉墙、零速锁航向、pinned polar 外向 1.0。本地待推。
+
 ## 2026-12-30 · 未审查 · 246 · V2.2-E13 极坐标纯 RL 先导完成（G1 FAIL）
 
 [报告](../../experiments/V2.2/E13_polar_pilot/report.md) · [方案](../../experiments/V2.2/E13_polar_pilot/plan.md) · [配置](../../experiments/V2.2/E13_polar_pilot/config.yaml)　Colab T4 0.19 CU，160k 步 0/50 全采；G1 全未过、G2 停止；47/50 终点在边界。本地待推。

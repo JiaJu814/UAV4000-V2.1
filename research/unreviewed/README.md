@@ -1,5 +1,13 @@
 # 研究者复核入口
 
+## 2026-12-30 · 未审查 · 248 · V2.2-E15 世界系先导完成（G1 FAIL）
+
+[报告](../../experiments/V2.2/E15_world_control/report.md)　Colab T4 0.16 CU；160k dev50 0/50、G1 全未过、末段触边 67.8%；与 E13 同败。本地待推。
+
+## 2026-12-30 · 未审查 · 247 · V2.2-E14 E13 冻结策略诊断
+
+[报告](../../experiments/V2.2/E14_e13_diag/report.md)　Colab T4 零训练：动作近零、零速 43%、碰壁 61%（末段 92%）、45/50 角点终点。本地待推。
+
 ## 2026-12-30 · 未审查 · 246 · V2.2-E13 极坐标纯 RL 先导完成（G1 FAIL）
 
 [报告](../../experiments/V2.2/E13_polar_pilot/report.md) · [方案](../../experiments/V2.2/E13_polar_pilot/plan.md) · [配置](../../experiments/V2.2/E13_polar_pilot/config.yaml)　Colab T4 0.19 CU；160k dev50 0/50，G1 四项全未过、G2 停止；47/50 终点边界。本地待推。
