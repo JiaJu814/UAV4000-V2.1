@@ -1,5 +1,11 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-30 · 未审查 · 245 · V2.2-E12 零训练动作等价检查
+
+[报告](experiments/V2.2/E12_action_space/report.md) · [方案](experiments/V2.2/E12_action_space/plan.md) · [配置](experiments/V2.2/E12_action_space/config.yaml) · [冻结](experiments/V2.2/E12_action_space/freeze.txt)
+
+Colab T4 CPU 复算（0.11 CU），7/7 单测通过。A/B/C/E 通过：1064 步端点误差 2.27e-13 m，限速/限加速/边界一致，零速保持，阈值跳变 π rad；无 LayerNorm，15 个状态键同种子逐值一致。D：均匀先验 world 饱和 21.7% vs polar 0；PPO tanh 速度中位 9.45 vs 6.99 m/s、角度 TV 0.441 vs 0.118——动力学等价但诱导动作分布不同。Agy 只读 PASS。研究者批示保留 E12 映射，云上跑 E13 160k。新增 `v22_fog/e12.py`、`v22_fog/test_e12.py` 与 E12 目录，未训练、未改既有模块。
+
 ## 2026-12-30 · 未审查 · 244 · V2.2-E11 零训练搜索与询问审计
 
 [报告](experiments/V2.2/E11_search_audit/report.md) · [方案](experiments/V2.2/E11_search_audit/plan.md) · [配置](experiments/V2.2/E11_search_audit/config.yaml) · [复核](experiments/V2.2/E11_search_audit/verify.txt) · [E01 结项](experiments/V2.2/E01_position_channel/report.md)

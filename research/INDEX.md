@@ -1,5 +1,7 @@
 # 科研讨论逐轮目录
 
+[2026-12-30 · 245 · V2.2-E12 零训练动作等价检查](../experiments/V2.2/E12_action_space/report.md) · [研究者批示：推 E12、保留映射、云上跑 E13 160k](dialogues/20261230-1945-Mac-Hermes-e12-decisions.md) · 未审查。
+
 [2026-12-30 · 244 · V2.2-E11 零训练合并审计](../experiments/V2.2/E11_search_audit/report.md) · [研究者原话与 §22 依据](dialogues/20261230-0010-Mac-Hermes-v22-replan-decisions.md) · 未审查，未授权训练。
 
 ## 2026-12-29 18:15 UTC+8 · 研究者批示：P1 + Colab 试训 C1-RL · 未审查

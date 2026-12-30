@@ -1,5 +1,11 @@
 # 实验索引与交接顺序
 
+## 2026-12-30 · 未审查 · 245 · V2.2-E12 零训练动作等价检查
+
+[报告](../../experiments/V2.2/E12_action_space/report.md) · [方案](../../experiments/V2.2/E12_action_space/plan.md) · [配置](../../experiments/V2.2/E12_action_space/config.yaml) · [冻结](../../experiments/V2.2/E12_action_space/freeze.txt)
+
+Colab T4 CPU 复算（0.11 CU），7/7 单测通过。A/B/C/E 通过（1064 步端点误差 2.27e-13 m；零速保持；无 LayerNorm，15 状态键同种子一致），D 记录诱导分布差异（均匀 world 饱和 21.7% vs polar 0；PPO tanh 中位 9.45 vs 6.99 m/s）。Agy 只读 PASS。研究者批示保留 E12 映射并云上跑 E13 160k。
+
 ## 2026-12-30 · 未审查 · 244 · V2.2-E11 零训练搜索与询问审计
 
 [报告](../../experiments/V2.2/E11_search_audit/report.md) · [方案](../../experiments/V2.2/E11_search_audit/plan.md) · [配置](../../experiments/V2.2/E11_search_audit/config.yaml) · [复核](../../experiments/V2.2/E11_search_audit/verify.txt) · [E01 结项](../../experiments/V2.2/E01_position_channel/report.md)

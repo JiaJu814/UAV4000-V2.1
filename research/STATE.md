@@ -1,5 +1,9 @@
 # 接手 UAV4000
 
+## 2026-12-30 · 未审查 · 245 · V2.2-E12 零训练动作等价检查
+
+[报告](../experiments/V2.2/E12_action_space/report.md) · [方案](../experiments/V2.2/E12_action_space/plan.md) · [配置](../experiments/V2.2/E12_action_space/config.yaml) · [冻结](../experiments/V2.2/E12_action_space/freeze.txt)。Colab T4 CPU 复算（0.11 CU），7/7 单测通过；A/B/C/E 通过，D 记录动作分布差异（world 饱和 21.7% vs polar 0；PPO tanh 中位 9.45 vs 6.99 m/s）。Agy 只读 PASS。研究者批示「推，保留 E12 映射，云上跑 E13 160k」；本轮已推送 E12，E13 单种子 160k 云端待执行（≤2.0 CU）。
+
 ## 2026-12-30 · 未审查 · 244 · V2.2-E11 零训练搜索与询问审计
 
 [报告](../experiments/V2.2/E11_search_audit/report.md) · [方案](../experiments/V2.2/E11_search_audit/plan.md) · [配置](../experiments/V2.2/E11_search_audit/config.yaml) · [复核](../experiments/V2.2/E11_search_audit/verify.txt) · [E01 结项](../experiments/V2.2/E01_position_channel/report.md)。M3E、600 步，主基准 dev50 的 P0、固定扫描、Frontier、固定找齐后切 P0 均成功 50/50，聚簇压力池分别成功 49/50、10/50、50/50、50/50。历史 DE0 160k 零触边仍 0/50 找齐。闭环 Q2 在均匀额外漏 2 图，Q3 在聚簇额外漏 2 图。 按 §22 回归 V2.2 纯自主 RL，示范和规则单列。E01 结项，D10 延后，V2.2.1 继续暂停，V2.3 以 C3 和 E140–142 阴性边界封板，D11 停止，D12 只保留极坐标。建议审阅后仅进入 E12 零训练等价检查，E13 暂缓。 本机未提交，0 CU，无训练授权。

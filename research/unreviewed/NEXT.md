@@ -1,5 +1,13 @@
 # 无人机研究接续表 · 全部待审查
 
+## 2026-12-30 · 未审查 · 245 · V2.2-E12 零训练动作等价检查
+
+[报告](../../experiments/V2.2/E12_action_space/report.md) · [方案](../../experiments/V2.2/E12_action_space/plan.md) · [配置](../../experiments/V2.2/E12_action_space/config.yaml)　Colab T4 CPU 复算（0.11 CU），7/7 单测；A/B/C/E 通过、D 分布差异已记录；Agy PASS。研究者批示保留映射，云上 E13 160k。
+
+## 2026-12-30 00:10 UTC+8 · 未审查 · 244 · V2.2-E11 零训练搜索与询问审计
+
+[E11 报告](../../experiments/V2.2/E11_search_audit/report.md) · [方案](../../experiments/V2.2/E11_search_audit/plan.md) · [配置](../../experiments/V2.2/E11_search_audit/config.yaml)　0 CU CPU 全量 1400 回合，E01 结项，建议审阅后仅进 E12 零训练。
+
 ## 2026-12-29 17:55 UTC+8 · 研究者批示 选1 · 未审查 · 236 · V2.3 规则线冻结
 
 [本轮问答](../dialogues/20261229-1755-Mac-Hermes-rule-freeze.md) · 规则线冻结：C3 为保底、P3 仅风险变体、不做 E140。待研究者另批：协议层 float32 双口径根治、C1-RL 训练。E139 已推 `dece678`。

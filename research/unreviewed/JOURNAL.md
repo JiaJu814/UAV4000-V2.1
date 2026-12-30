@@ -1020,3 +1020,7 @@ Agy 旧 E141-A 复核 M3 补注（转述，未重跑）。141006 在 t=409 时�
 承接 243、研究者 1A/2B/3C/4B/5B 与本轮明确 CPU 指令。[冻结](../../experiments/V2.2/E11_search_audit/freeze.txt) · [报告](../../experiments/V2.2/E11_search_audit/report.md) · [复核](../../experiments/V2.2/E11_search_audit/verify.txt)。M3E、600 步，主基准 dev50 的 P0、固定扫描、Frontier、固定找齐后切 P0 均成功 50/50，聚簇压力池分别成功 49/50、10/50、50/50、50/50。历史 DE0 160k 零触边仍 0/50 找齐。闭环 Q2 在均匀额外漏 2 图，Q3 在聚簇额外漏 2 图。 按 §22 回归 V2.2 纯自主 RL，示范和规则单列。E01 结项，D10 延后，V2.2.1 继续暂停，V2.3 以 C3 和 E140–142 阴性边界封板，D11 停止，D12 只保留极坐标。建议审阅后仅进入 E12 零训练等价检查，E13 暂缓。
 
 Codex 单方执行，0 CU，1400 回合。28 图需求末位纠正后补跑 476 回合，轨迹无变化。缺 DE0 权重，阶段采用固定搜索接 P0，历史首次发现时刻仅按弦线估算。Agy 待复核，未启封、未训练、未提交、未推送。
+
+## 2026-12-30 · 未审查 · 245 · V2.2-E12 零训练动作等价检查
+
+[冻结](../../experiments/V2.2/E12_action_space/freeze.txt) · [方案](../../experiments/V2.2/E12_action_space/plan.md) · [报告](../../experiments/V2.2/E12_action_space/report.md)。Codex 执行、Hermes 云端 CPU 复算、Agy 只读审核 PASS。7/7 单测通过；Colab T4 CPU 0.11 CU。A/B/C/E 通过：1064 步端点误差 2.27e-13 m、限速 20 m/s、限加速 2 m/s²、触边 8 步一致；零速保持，阈值跳变 π rad；无 LayerNorm，15 状态键与同种子隐层/输出/抽样逐值一致。D：均匀 world 饱和 21.7% vs polar 0；PPO tanh 速度中位 9.45 vs 6.99 m/s、角度 TV 0.441 vs 0.118，动力学等价但诱导分布不同。研究者批示「推，保留 E12 映射，云上跑 E13 160k」；本轮推送 E12，E13 seed42 160k 云端（≤2.0 CU）待执行。未训练、未改既有模块或版本。

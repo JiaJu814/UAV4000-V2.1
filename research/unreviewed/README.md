@@ -1,5 +1,9 @@
 # 研究者复核入口
 
+## 2026-12-30 · 未审查 · 245 · V2.2-E12 零训练动作等价检查
+
+[报告](../../experiments/V2.2/E12_action_space/report.md) · [方案](../../experiments/V2.2/E12_action_space/plan.md) · [配置](../../experiments/V2.2/E12_action_space/config.yaml)　Colab T4 CPU 0.11 CU，7/7 单测；A/B/C/E 通过、D 分布差异；Agy PASS；研究者保留映射，云上跑 E13 160k。
+
 ## 2026-12-29 17:55 UTC+8 · 研究者批示 选1 · 未审查 · 236 · V2.3 规则线冻结
 
 [本轮问答](../dialogues/20261229-1755-Mac-Hermes-rule-freeze.md) · C3 保底、P3 风险变体不设默认、不做 E140；下一轮待拍板协议层与训练。E139 已推送 `dece678`，本轮归档未推送。

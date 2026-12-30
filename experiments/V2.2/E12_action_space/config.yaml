@@ -1,0 +1,12 @@
+{
+  "id": "V2.2-E12", "base": "ab399d7", "device": "cpu", "cu": 0,
+  "seed": 42, "random_sequences": 256, "steps": 4, "atol": 1e-8,
+  "heading_eps_mps": 1e-8, "initial_heading_rad": 0,
+  "span_m": 4000, "dt_s": 2.5, "physics_s": 0.1, "vmax": 20, "accel": 2,
+  "drone": "DJI M3E", "radius_m": 600, "horizon": 600,
+  "mode": "bilinear", "observation": "DE0", "obs_dim": 99,
+  "reset_dev": 23000, "ppo_log_std": -1.2, "ppo_clamp": [-3, 1],
+  "priors": ["uniform", "ppo_tanh", "ppo_clip"], "samples": 16384,
+  "quantiles": [0.05, 0.5, 0.95], "angle_bins": 36, "radius_bins": 10,
+  "zero_mps": 1e-8, "saturated_mps": 19.99999999
+}
