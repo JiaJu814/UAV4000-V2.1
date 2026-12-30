@@ -1,0 +1,38 @@
+test_partition (v22_fog.test_e11.Tests.test_partition) ... ok
+test_public_only (v22_fog.test_e11.Tests.test_public_only) ... ok
+test_reward (v22_fog.test_e11.Tests.test_reward) ... ok
+test_split_service (v22_fog.test_e11.Tests.test_split_service) ... ok
+test_windows (v22_fog.test_e11.Tests.test_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.042s
+
+OK
+Post-alignment regression, including two additional checks
+test_corrected_identity (v22_fog.test_e11.Tests.test_corrected_identity) ... ok
+test_counterfactual_no_carry (v22_fog.test_e11.Tests.test_counterfactual_no_carry) ... ok
+test_partition (v22_fog.test_e11.Tests.test_partition) ... ok
+test_public_only (v22_fog.test_e11.Tests.test_public_only) ... ok
+test_reward (v22_fog.test_e11.Tests.test_reward) ... ok
+test_split_service (v22_fog.test_e11.Tests.test_split_service) ... ok
+test_windows (v22_fog.test_e11.Tests.test_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.046s
+
+OK
+
+Minor M5: python -B -m unittest -v v22_fog.test_e11
+test_closed_loop_missed_node (v22_fog.test_e11.Tests.test_closed_loop_missed_node) ... ok
+test_corrected_identity (v22_fog.test_e11.Tests.test_corrected_identity) ... ok
+test_counterfactual_no_carry (v22_fog.test_e11.Tests.test_counterfactual_no_carry) ... ok
+test_partition (v22_fog.test_e11.Tests.test_partition) ... ok
+test_public_only (v22_fog.test_e11.Tests.test_public_only) ... ok
+test_reward (v22_fog.test_e11.Tests.test_reward) ... ok
+test_split_service (v22_fog.test_e11.Tests.test_split_service) ... ok
+test_windows (v22_fog.test_e11.Tests.test_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.568s
+
+OK

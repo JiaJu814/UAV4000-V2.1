@@ -1,5 +1,13 @@
 # 接手 UAV4000
 
+## 2026-12-30 · 未审查 · 244 · V2.2-E11 零训练搜索与询问审计
+
+[报告](../experiments/V2.2/E11_search_audit/report.md) · [方案](../experiments/V2.2/E11_search_audit/plan.md) · [配置](../experiments/V2.2/E11_search_audit/config.yaml) · [复核](../experiments/V2.2/E11_search_audit/verify.txt) · [E01 结项](../experiments/V2.2/E01_position_channel/report.md)。M3E、600 步，主基准 dev50 的 P0、固定扫描、Frontier、固定找齐后切 P0 均成功 50/50，聚簇压力池分别成功 49/50、10/50、50/50、50/50。历史 DE0 160k 零触边仍 0/50 找齐。闭环 Q2 在均匀额外漏 2 图，Q3 在聚簇额外漏 2 图。 按 §22 回归 V2.2 纯自主 RL，示范和规则单列。E01 结项，D10 延后，V2.2.1 继续暂停，V2.3 以 C3 和 E140–142 阴性边界封板，D11 停止，D12 只保留极坐标。建议审阅后仅进入 E12 零训练等价检查，E13 暂缓。 本机未提交，0 CU，无训练授权。
+
+## 2026-12-30 00:10 UTC+8 · 研究者批示 1A/2B/3C/4B/5B：V2.2 复盘重制 · 未审查
+
+[本轮问答](dialogues/20261230-0010-Mac-Hermes-v22-replan-decisions.md)。双 AI 复盘 `~/.hermes/uav4000-runs/20261229-2334-v22-diagnosis/summary.md`。回归 V2.2（新实验从 E11 起）；E01 以 1/9 先导 66,592 步暂停+8/9 取消结项；V2.2.1 暂停并入 E11；V2.3 以 C3+阴性边界封板。主问题=纯自主 RL；主基准原均匀 dev50 + 并列聚簇 50 图；分表底线（纯 RL 主表 vs 示范/分层辅助）；先 E11 零训练（0 CU）→E12 极坐标对照→E13 160k 单种子（过门条件续 320k，≤480k/≤2.0 CU）。本轮未提交/推送，未授权训练。
+
 ## 2026-12-29 21:20 UTC+8 · 研究者批示：推 + 开 D11 预检 · 未审查
 
 [本轮问答](dialogues/20261229-2120-Mac-Hermes-d11-approval.md)。E140/E141-A/Agy 复核已推 `21f8333`（`a3b8561..21f8333`）。E141-A 门禁 1 项 FAIL → 停 E141-B/C，C3 收官同半径 V2.3；批准启动 D11（600/300 m 双半径）零训练信息增量预检（预备 E142，本机 CPU 0 CU）；正式改题参数待 E142 plan 冻结并与研究者确认。

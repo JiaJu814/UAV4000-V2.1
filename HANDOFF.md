@@ -1,5 +1,15 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-30 · 未审查 · 244 · V2.2-E11 零训练搜索与询问审计
+
+[报告](experiments/V2.2/E11_search_audit/report.md) · [方案](experiments/V2.2/E11_search_audit/plan.md) · [配置](experiments/V2.2/E11_search_audit/config.yaml) · [复核](experiments/V2.2/E11_search_audit/verify.txt) · [E01 结项](experiments/V2.2/E01_position_channel/report.md)
+
+M3E、600 步，主基准 dev50 的 P0、固定扫描、Frontier、固定找齐后切 P0 均成功 50/50，聚簇压力池分别成功 49/50、10/50、50/50、50/50。历史 DE0 160k 零触边仍 0/50 找齐。闭环 Q2 在均匀额外漏 2 图，Q3 在聚簇额外漏 2 图。 按 §22 回归 V2.2 纯自主 RL，示范和规则单列。E01 结项，D10 延后，V2.2.1 继续暂停，V2.3 以 C3 和 E140–142 阴性边界封板，D11 停止，D12 只保留极坐标。建议审阅后仅进入 E12 零训练等价检查，E13 暂缓。
+
+新增 v22_fog/e11*.py 与 test_e11.py。按 §16 沿用 F17/F18，600/600、800/800 与仅另案 600/300 分列。新聚簇 211000–211049。CPU 0 CU，复检 7 项通过，28 回合烟测、1400 回合全量完成。28 图需求末位按历史三哈希校正，补跑 476 回合未改轨迹。未改旧环境、参数、断点或版本。浏览器实机、独测和训练未验证。
+
+根目录使用本轮 venv 只读复核 `python -B -m v22_fog.e11_verify`，完整复算顺序见报告。先核历史端点近似、双半径和跳问漏点，再确认 E12 双臂与首批 160k 额度。无待恢复训练，禁止由本条启动训练。
+
 ## 2026-12-29 21:00 UTC+8 · 未审查 · 240 · E140 归档，E141-A 多样性未通过
 
 [E140 报告](experiments/V2.3/E140_c1rl/report.md) · [E141 方案](experiments/V2.3/E141_hold/plan.md) · [配置](experiments/V2.3/E141_hold/config.yaml) · [门禁](experiments/V2.3/E141_hold/gates.csv) · [报告](experiments/V2.3/E141_hold/report.md)

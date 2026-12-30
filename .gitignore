@@ -42,3 +42,6 @@ events.out.tfevents.*
 /experiments/V2.3/E140_c1rl/colab_usage.txt
 /experiments/V2.3/E141_hold/report.html
 /experiments/V2.3/E141_hold/.partial/
+
+# E11 embedded offline viewer
+/experiments/V2.2/E11_search_audit/report.html

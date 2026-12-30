@@ -1,5 +1,7 @@
 # 科研讨论逐轮目录
 
+[2026-12-30 · 244 · V2.2-E11 零训练合并审计](../experiments/V2.2/E11_search_audit/report.md) · [研究者原话与 §22 依据](dialogues/20261230-0010-Mac-Hermes-v22-replan-decisions.md) · 未审查，未授权训练。
+
 ## 2026-12-29 18:15 UTC+8 · 研究者批示：P1 + Colab 试训 C1-RL · 未审查
 
 [本轮问答](dialogues/20261229-1815-Mac-Hermes-p1-c1rl-colab.md)。P1 选定；授权 Colab T4 小预算试训 C1-RL（E140）。
@@ -602,3 +604,4 @@
 - 2026-12-29 20:35 UTC+8 · [E140 之后 V2.3 去向（双 AI Grill-me 批示 1A/2A/3A/4B/5A）](dialogues/20261229-2035-Mac-Hermes-e141-decisions.md)。E140 如实归档；E141-A 零训练预检 → B 单决策学习 → C 确认，云端 ≤2.0 CU；失败转 D11。
 - 2026-12-29 21:20 UTC+8 · [研究者批准：推 + 开 D11 预检](dialogues/20261229-2120-Mac-Hermes-d11-approval.md)。E140/E141-A 已推 `21f8333`；E141-B/C 停止；D11 600/300 m 零训练预检启动（预备 E142）。
 - 2026-12-29 23:17 UTC+8 · 未审查 242 · [E142 600/300 m 信息增量预检](../experiments/V2.3/E142_d11/report.md) · [门禁](../experiments/V2.3/E142_d11/gates.csv) · 5 dB 定位、行动幅度 FAIL，安全 PASS，按 D11 放弃本设定强度定位，141006 机制补注见 JOURNAL 242。
+- 2026-12-30 00:10 UTC+8 · [研究者批示 V2.2 复盘重制（1A/2B/3C/4B/5B）](dialogues/20261230-0010-Mac-Hermes-v22-replan-decisions.md)。回归 V2.2；E01 结项；V2.3 封板；先 E11 零训练审计。

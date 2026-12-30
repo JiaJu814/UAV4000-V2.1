@@ -1,0 +1,30 @@
+2026-12-30 12:00:10.868782+08:00 macOS-27.2.1-arm64-arm-64bit 3.12.14 2.2.6 CPU workers=1 updates=0 CU=0 smoke= True
+dev 23000 P0 482 20 20 success
+dev 23000 Fixed 481 20 20 success
+dev 23000 Frontier 483 20 20 success
+dev 23000 Stage 482 20 20 success
+dev 23000 T0 482 20 20 success
+dev 23000 T1 482 20 20 success
+dev 23000 T2 482 20 20 success
+dev 23000 T3 482 20 20 success
+dev 23000 Q1 482 20 20 success
+dev 23000 Q2 485 20 20 success
+dev 23000 Q3 482 20 20 success
+cluster 211000 P0 370 20 20 success
+cluster 211000 Fixed 584 20 10 energy
+cluster 211000 Frontier 371 20 20 success
+cluster 211000 Stage 374 20 20 success
+cluster 211000 T0 370 20 20 success
+cluster 211000 T1 370 20 20 success
+cluster 211000 T2 370 20 20 success
+cluster 211000 T3 370 20 20 success
+cluster 211000 Q1 370 20 20 success
+cluster 211000 Q2 370 20 20 success
+cluster 211000 Q3 372 20 20 success
+wide 23000 P0 381 20 20 success
+wide 23000 Fixed 382 20 20 success
+wide 23000 Frontier 387 20 20 success
+split 23000 P0 560 20 20 energy
+split 23000 Fixed 584 20 12 energy
+split 23000 Frontier 565 20 20 energy
+2026-12-30 12:00:13.649031+08:00 PASS 28 steps 12455 elapsed_s 2.781

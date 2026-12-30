@@ -1,0 +1,12 @@
+PASS syntax and plan/config sha256
+PASS dev50 / cluster50 / archived 200 / runs 1400 three hashes
+PASS windows, discovery, rewards, flags, link
+PASS tracks, Q0..Q3 fixed paths, strict landings
+PASS table counts, finite CSV, UTF-8 BOM
+Final steps 632162 additional steps 225647
+E01 states Counter({'waiting': 8, 'paused': 1})
+E01 dev 40000 {'n': 50, 'wins': 0, 'full_count': 0, 'collection': 0.395, 'discovery': 0.395, 'coverage': 0.376007625}
+E01 pause 66592 circling [10, 11]
+56090f17fe2802ad220d394eb7ca1b4f1c719c84b30230ef53d02d7d3f2d172b status.json
+a41e9e45a9a00a33d4ea2a56055f70fe309b830632d90feb1d7aae70fac192c3 dev.json
+2410611f429b23bf568b50ecc2ad6ef9ec43d9b7ac68e423fb0b845f39572988 alerts.jsonl

@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2.2-E11 · 搜索与询问审计</title>
+<style>
+body{background:#f3f6f6;color:#102e38;font:15px/1.6 system-ui;margin:auto;max-width:1100px;padding:24px}h1{font-size:clamp(22px,3vw,34px);margin:0}small{color:#166557;letter-spacing:1px}section{background:white;padding:16px;margin:15px 0;border-radius:12px;overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}td,th{padding:5px 8px;border-bottom:1px solid #dee9e8}th{background:#e5f1ee}select,button{font:inherit;color:inherit;border:1px solid #95b9b2;border-radius:6px;background:white;padding:5px 9px;margin:4px}button{cursor:pointer}canvas{width:100%;max-width:490px;background:#f5f8fa}article{display:flex;flex-wrap:wrap;gap:24px;align-items:center}input[type=range]{width:100%}b{color:#96500c}#detail{font-size:17px}
+</style>
+<small>UAV4000-V2.1　 /　 V2.2-E11　 /　 CPU · 0 CU</small>
+<h1>摆脱触边后，搜索仍在后半程减速</h1>
+<p>主基准每组 50 图。DE0 160k 末窗均速 1.38 m/s，找齐 0 图。P0 和公开前沿均成功 50 图。历史 PPO 与规则分表，聚簇只作压力检验。</p>
+<section><label>图池 <select id="scene"><option value="dev">主基准 · 均匀 600/600</option><option value="history">历史 PPO · 均匀 600/600</option><option value="cluster">聚簇 600/600</option><option value="wide">半径敏感性 800/800</option><option value="split">另案预检 600/300</option></select></label>
+<p id="note"></p><table><thead><tr><th>组别</th><th>成功</th><th>全采</th><th>找齐</th><th>覆盖%</th><th>秒</th><th>kJ</th><th>采集%</th><th>服务%</th><th>点/MJ</th><th>接近 m/s</th></tr></thead><tbody id="rows"></tbody></table>
+<p>图数分母均为 50。时间与能耗含失败。P0 兼 Q0，T0–T3 为固定路径，Q1–Q3 为闭环，Stage 为固定扫描找齐后切 P0。记录 1400 个规则回合和 200 条历史评估。</p></section>
+<section><label>策略<select id="arm"></select></label><label>地图<select id="seed"></select></label><label><input type="checkbox" id="fail">仅失败</label><button id="csv">导出筛选 CSV</button>
+<article><canvas id="map" width="800" height="800" aria-label="同图航迹与事后节点位置"></canvas><div><h2 id="title"></h2><p id="detail"></p>
+<p>绿色为选定航迹，灰色为同图 P0<br>橙点为事后节点位置，图宽 4 km</p>
+<button id="start">起点</button><button id="play">播放</button><button id="end">终点</button><button id="png">导出 PNG</button>
+<br><input type="range" id="step" aria-label="步数" min="0" value="0"><div id="status"></div></div></article></section>
+<script>
+const data=__DATA__,table=__TABLE__,el=id=>document.getElementById(id);
+const scene=el('scene'),arm=el('arm'),seed=el('seed'),step=el('step'),fail=el('fail'),map=el('map'),ctx=map.getContext('2d');
+let timer=null,ids=[];
+function options(e,v){e.replaceChildren(...v.map(x=>new Option(x,x)))}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='播放'}
+function pool(){
+ options(arm,Object.keys(data[scene.value]));
+ const h=scene.value==='history';
+ el('note').textContent=h?'历史单种子 42。仅留步端点，回放不推测逐步服务。':'本轮确定性规则回放。无训练或选模。';
+ el('rows').innerHTML=table.filter(r=>h?/^(B|DE0)/.test(r[1]):r[0]===scene.value&&!/^(B|DE0)/.test(r[1])).map(r=>'<tr><td>'+r.slice(1).join('</td><td>')+'</td></tr>').join('');
+ select()
+}
+function group(){return data[scene.value][arm.value]}
+function select(){ids=Object.keys(group()).filter(k=>!fail.checked||!group()[k][0]);options(seed,ids);reset()}
+function row(){return group()[seed.value]}
+function reset(){stop();step.max=row()?row()[4].length-1:0;step.value=step.max;draw()}
+function draw(){
+ ctx.clearRect(0,0,800,800);
+ const r=row(),t=+step.value;
+ for(const id of ['start','play','end','png','csv','step'])el(id).disabled=!r;
+ el('title').textContent=r?arm.value+' · '+seed.value:'没有符合条件的地图';
+ el('detail').textContent='';el('status').textContent='';if(!r)return;
+ function path(p,color){ctx.strokeStyle=color;ctx.lineWidth=5;ctx.beginPath();for(const [x,y] of p.slice(0,t+1))ctx.lineTo(x/5,800-y/5);ctx.stroke()}
+ path(data[scene.value==='history'?'dev':scene.value].P0[seed.value][4],'#b6c6cc');path(r[4],'#008575');
+ for(const [x,y] of r[5]){ctx.fillStyle='#c95c1e';ctx.beginPath();ctx.arc(x/5,800-y/5,6,0,7);ctx.fill()}
+ let [x,y]=r[4][t];ctx.fillStyle='#172d4a';ctx.beginPath();ctx.arc(x/5,800-y/5,9,0,7);ctx.fill();
+ el('detail').textContent='终局 '+r[1]+' ｜发现 '+r[2]+' · 完成 '+r[3]+' ｜'+r[7]+' s';
+ const e=r[6].filter(ev=>ev[0]<=t).pop()||[0,0,0];
+ el('status').textContent='第 '+t+' 步 / '+step.max+(scene.value==='history'?'':' ｜发现 '+e[1]+' · 完成 '+e[2])
+}
+scene.onchange=pool;arm.onchange=fail.onchange=select;seed.onchange=reset;step.oninput=draw;
+el('start').onclick=()=>{stop();step.value=0;draw()};el('end').onclick=reset;
+el('play').onclick=()=>{if(timer)return stop();if(+step.value>=+step.max)step.value=0;el('play').textContent='暂停';timer=setInterval(()=>{step.value=+step.value+1;draw();if(+step.value>=+step.max)stop()},40)};
+function download(url,ext){const a=document.createElement('a');a.href=url;a.download=['E11',scene.value,arm.value,seed.value].join('-')+'.'+ext;a.click()}
+el('png').onclick=()=>download(map.toDataURL(),'png');
+el('csv').onclick=()=>{const lines=ids.map(k=>{const r=group()[k];return [scene.value,arm.value,k,...r.slice(0,4),...r.slice(7)].join(',')});const u=URL.createObjectURL(new Blob(['\ufeffscene,arm,seed,W,reason,found,collected,s,J\n'+lines.join('\n')]));download(u,'csv');setTimeout(()=>URL.revokeObjectURL(u),1000)};
+pool();
+</script></html>

@@ -1,0 +1,1 @@
+PASS Node VM mock DOM/canvas: all 1600 selections, filters, playback/pause, start/end, export handlers, CSV count. No real browser rendering or downloads.
