@@ -1,5 +1,11 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-30 · 未审查 · 251 · V2.2-E18 零中心极坐标零训练诊断
+
+[报告](experiments/V2.2/E18_zero_center_polar/report.md) · [方案](experiments/V2.2/E18_zero_center_polar/plan.md) · [配置](experiments/V2.2/E18_zero_center_polar/config.yaml) · [冻结](experiments/V2.2/E18_zero_center_polar/freeze.txt) · [汇总](experiments/V2.2/E18_zero_center_polar/results/summary.json)
+
+零训练比较 M0_E12（`20(1+a0)/2`）、M1_relu（`20*max(a0,0)`）、M2_abs（`20*|a0|`），回放 E14 原始动作（7/7 单测，~0 CU，Active 0）。三者动力学/限速/边界等价（误差 2.27e-13 m）。E13 160k pinned：M0 均速 9.57/外向 1.0；M1 0/0（零速 1.0，但全步零速 69%、慢速 74%）；M2 0.86/1.0（全步慢速 10%）。M1 有半轴死区且冻结搜索，M2 无死区但只减速不消除外向。未训练、未新地图。
+
 ## 2026-12-30 · 未审查 · 250 · V2.2-E17 世界系短 GAE/rollout 单因素对照（暂停终止）
 
 [报告](experiments/V2.2/E17_world_short_gae/report.md) · [方案](experiments/V2.2/E17_world_short_gae/plan.md) · [配置](experiments/V2.2/E17_world_short_gae/config.yaml) · [冻结](experiments/V2.2/E17_world_short_gae/freeze.txt) · [汇总](experiments/V2.2/E17_world_short_gae/results/summary.json)

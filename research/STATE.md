@@ -1,5 +1,9 @@
 # 接手 UAV4000
 
+## 2026-12-30 · 未审查 · 251 · V2.2-E18 零中心极坐标零训练诊断
+
+[报告](../experiments/V2.2/E18_zero_center_polar/report.md) · [汇总](../experiments/V2.2/E18_zero_center_polar/results/summary.json)。7/7 单测、零训练回放 E14 原始动作：M1 消 pinned 外向但全步零速 69%/死区半轴；M2 无死区、pinned 均速 9.57→0.86 但外向仍 1.0。E18 归档本地待推（回复 `推`）。
+
 ## 2026-12-30 · 未审查 · 250 · V2.2-E17 世界系短 GAE/rollout 单因素对照（暂停终止）
 
 [报告](../experiments/V2.2/E17_world_short_gae/report.md) · [汇总](../experiments/V2.2/E17_world_short_gae/results/summary.json)。Colab T4 0.15 CU（198.64→198.49，Active 0）：9/9 单测；67,040 与 104,848 步两次 2 路 circling 严重告警暂停后停止（未达 160k）。40k/80k 均 0/50；2×2 四格均未过 G1。E17 归档本地待推（回复 `推`）。

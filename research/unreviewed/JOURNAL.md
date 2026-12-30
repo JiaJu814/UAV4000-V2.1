@@ -1038,6 +1038,10 @@ Codex 单方执行，0 CU，1400 回合。28 图需求末位纠正后补跑 476 
 ## 2026-12-30 · 未审查 · 250 · V2.2-E17 世界系短 GAE/rollout 单因素对照（暂停终止）
 
 [冻结](../../experiments/V2.2/E17_world_short_gae/freeze.txt) · [报告](../../experiments/V2.2/E17_world_short_gae/report.md) · [汇总](../../experiments/V2.2/E17_world_short_gae/results/summary.json)。Codex 编码，Hermes Colab T4 执行（198.64→198.49 CU，Active 0）；9/9 单测；attempt1 67,040 步、attempt2 104,848 步两次 2 路 circling 严重告警暂停，核对后仅 resume 1 次，未作第 3 次恢复；40k/80k dev50 均 0/50；160k 未达。2×2 补齐，四格均未过 G1；短 GAE 仅明显改善极坐标。本地待推。
+## 2026-12-30 · 未审查 · 251 · V2.2-E18 零中心极坐标零训练诊断
+
+[冻结](../../experiments/V2.2/E18_zero_center_polar/freeze.txt) · [报告](../../experiments/V2.2/E18_zero_center_polar/report.md) · [汇总](../../experiments/V2.2/E18_zero_center_polar/results/summary.json)。Codex 编码，Hermes Colab T4 执行（7/7 单测、零训练、~0 CU、Active 0）。M0/M1/M2 动力学等价（误差 2.27e-13 m）；E13 160k pinned：M0 9.57 m/s/外向 1.0，M1 0/0 但全步零速 69%/慢速 74%，M2 0.86/1.0 全步慢速 10%。M1 有死区冻结搜索，M2 只减速不消外向。本地待推。
+
 
 ## 2026-12-30 · 未审查 · 249 · V2.2-E16 极坐标短 GAE/rollout 单因素对照（G1 FAIL）
 

@@ -1,5 +1,7 @@
 # 科研讨论逐轮目录
 
+[2026-12-30 · 251 · V2.2-E18 零中心极坐标零训练诊断](../experiments/V2.2/E18_zero_center_polar/report.md) · M1 relu 冻结搜索、M2 abs 仅减速 · 本地待推。
+
 [2026-12-30 · 250 · V2.2-E17 世界系短 GAE/rollout 单因素对照（暂停终止）](../experiments/V2.2/E17_world_short_gae/report.md) · 两次 circling 暂停、未达 160k · 本地待推。
 
 [2026-12-30 · 249 · V2.2-E16 极坐标短 GAE/rollout 单因素对照（G1 FAIL）](../experiments/V2.2/E16_polar_short_gae/report.md) · 短 GAE 改善极坐标但仍 0/50 · 本地待推。

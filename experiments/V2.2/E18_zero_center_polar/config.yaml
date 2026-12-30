@@ -1,0 +1,10 @@
+{
+"id":"V2.2-E18","base":"73359fd","device":"cpu","threads":1,"seed":42,
+"decoders":["M0_E12","M1_relu","M2_abs"],"vmax":20,"accel":2,"atol":1e-8,
+"span_m":4000,"dt_s":2.5,"heading_eps_mps":1e-8,"initial_heading_rad":0,
+"reset_dev":23000,"samples":16384,"priors":["uniform","ppo_clip"],
+"quantiles":[0.05,0.5,0.95],"angle_bins":36,"zero_mps":1e-8,"saturated_mps":19.99999999,
+"steps_sha256":"0def41141a8674da2ac1f21b3a1726bab53831a95a9814da67ef9d54f0dbaa9e",
+"checkpoints":[40000,80000,160000],"dev":[23000,23049],"steps_per_map":600,
+"pinned_steps":[5414,5783,5529],"replay_zero_mps":0.01,"slow_mps":0.2
+}

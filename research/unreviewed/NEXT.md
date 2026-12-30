@@ -1,5 +1,9 @@
 # 无人机研究接续表 · 全部待审查
 
+## 2026-12-30 · 未审查 · 251 · V2.2-E18 零中心极坐标零训练诊断
+
+[报告](../../experiments/V2.2/E18_zero_center_polar/report.md) · [汇总](../../experiments/V2.2/E18_zero_center_polar/results/summary.json)　三解码动力学等价；M1 pinned 外向 0 但全步零速 69%；M2 pinned 9.57→0.86 m/s 但外向 1.0。本地待推。
+
 ## 2026-12-30 · 未审查 · 250 · V2.2-E17 世界系短 GAE/rollout 单因素对照（暂停终止）
 
 [报告](../../experiments/V2.2/E17_world_short_gae/report.md) · [汇总](../../experiments/V2.2/E17_world_short_gae/results/summary.json)　67,040/104,848 两次严重 circling 暂停后停止；40k/80k 0/50；2×2 四格均未过 G1。本地待推。
