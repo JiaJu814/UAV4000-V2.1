@@ -1,0 +1,65 @@
+{
+  "id": "V2.2-E19",
+  "base": "d2c3037",
+  "device": "cpu",
+  "threads": 1,
+  "seed": 42,
+  "decoder": "M0_E12",
+  "rules": [
+    "H0_E12",
+    "H1_zero_unlock",
+    "H2_command_axis"
+  ],
+  "vmax": 20,
+  "accel": 2,
+  "atol": 1e-08,
+  "span_m": 4000,
+  "dt_s": 2.5,
+  "heading_eps_mps": 1e-08,
+  "turn_eps_rad": 0.001,
+  "initial_heading_rad": 0,
+  "dev": [
+    23000,
+    23049
+  ],
+  "tail": 120,
+  "checkpoints": [
+    40000,
+    80000,
+    160000
+  ],
+  "e16_job_digest": "13488842322bff07da889dc33ebd5ad002acaeb10391f40c503570de925561b7",
+  "e16_summary_sha256": "22fec3c1aaae42a23ca90328c39c5be56387a25318681823281f8158121a53f0",
+  "corner_probe": {
+    "pos": [
+      4000.0,
+      4000.0
+    ],
+    "vel": [
+      0.0,
+      0.0
+    ],
+    "h0_rad": 0.7853981633974483,
+    "action": [
+      0.0,
+      -0.1
+    ],
+    "steps": 20
+  },
+  "wall_ccw_probe": {
+    "pos": [
+      2000.0,
+      4000.0
+    ],
+    "vel": [
+      10.0,
+      0.0
+    ],
+    "h0_rad": 0.5235987755982988,
+    "action": [
+      0.0,
+      0.15
+    ],
+    "steps": 20
+  }
+}

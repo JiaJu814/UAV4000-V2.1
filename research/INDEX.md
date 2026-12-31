@@ -1,5 +1,9 @@
 # 科研讨论逐轮目录
 
+[2026-12-31 · 253 · V2.2-E20 极坐标马尔可夫化（H2 + 87 维）160k 验证（G1 FAIL）](../experiments/V2.2/E20_polar_markov/report.md) · H2 全局指令轴内区与实速解耦致 80k→160k 退化（0.181/100%角点） · 本地待推。
+
+[2026-12-31 · 252 · V2.2-E19 极坐标航向解锁与 E16 冻结诊断](../experiments/V2.2/E19_heading_unlock/report.md) · 零训练拆解 E16 单面贴墙 47.3% + 角点锁死 9.7%，唯 H2 过两项脱困探针 · 本地待推。
+
 [2026-12-30 · 251 · V2.2-E18 零中心极坐标零训练诊断](../experiments/V2.2/E18_zero_center_polar/report.md) · M1 relu 冻结搜索、M2 abs 仅减速 · 本地待推。
 
 [2026-12-30 · 250 · V2.2-E17 世界系短 GAE/rollout 单因素对照（暂停终止）](../experiments/V2.2/E17_world_short_gae/report.md) · 两次 circling 暂停、未达 160k · 本地待推。

@@ -1,5 +1,17 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-31 · 未审查 · 253 · V2.2-E20 极坐标马尔可夫化（H2 + 87 维）160k 验证（G1 FAIL）
+
+[报告](experiments/V2.2/E20_polar_markov/report.md) · [方案](experiments/V2.2/E20_polar_markov/plan.md) · [配置](experiments/V2.2/E20_polar_markov/config.yaml) · [冻结](experiments/V2.2/E20_polar_markov/freeze.txt) · [汇总](experiments/V2.2/E20_polar_markov/results/summary.json)
+
+严格继承 E16（γ=0.99、rollout=2000、M0_E12），仅改航向为 `H2_command_axis` 并在 `Frame.vec` 末尾追加 `[cos h, sin h]`（85→87 维，零填充初始化），seed42 160k（Colab T4，本轮 E19+E20 共 0.27 CU，Active 0；8/8 单测，80 次 PPO 更新，294.4s，0 暂停）。dev50 40k/80k/160k 均 0/50；160k cover450 0.1805、发现 3.88、D20 0、末段触边 100.0%（50/50 终停东南角），80k→160k 明显退化，G1 未过、G2 停止。证伪全局无锚定指令轴 `H2`：内区航向与物理实速解耦导致相位滑脱与二阶积分失稳。未续 320k/扩种子，本地待推。
+
+## 2026-12-31 · 未审查 · 252 · V2.2-E19 极坐标航向解锁与 E16 冻结诊断
+
+[报告](experiments/V2.2/E19_heading_unlock/report.md) · [方案](experiments/V2.2/E19_heading_unlock/plan.md) · [配置](experiments/V2.2/E19_heading_unlock/config.yaml) · [冻结](experiments/V2.2/E19_heading_unlock/freeze.txt) · [汇总](experiments/V2.2/E19_heading_unlock/results/summary.json)
+
+零训练对比 `H0_E12`、`H1_zero_unlock`、`H2_command_axis` 并回放 E16 40k/80k/160k × dev50（450 回合，4/4 单测）。三者动力学等价（误差 2.27e-13 m）；东北角探针 H0 锁死、H1(4步)/H2(8步)脱困；单面北墙探针 H0/H1 均被切向实速掰平锁墙，唯 H2(6步)脱墙。E16 160k H0 精确复现（cover450 0.6890、触边 56.97%），拆解为单面贴墙 47.32% + 角点锁死 9.65%。按预登记选定 H2 放行 E20。本地待推。
+
 ## 2026-12-30 · 未审查 · 251 · V2.2-E18 零中心极坐标零训练诊断
 
 [报告](experiments/V2.2/E18_zero_center_polar/report.md) · [方案](experiments/V2.2/E18_zero_center_polar/plan.md) · [配置](experiments/V2.2/E18_zero_center_polar/config.yaml) · [冻结](experiments/V2.2/E18_zero_center_polar/freeze.txt) · [汇总](experiments/V2.2/E18_zero_center_polar/results/summary.json)

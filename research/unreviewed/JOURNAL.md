@@ -1048,3 +1048,11 @@ Codex 单方执行，0 CU，1400 回合。28 图需求末位纠正后补跑 476 
 [冻结](../../experiments/V2.2/E16_polar_short_gae/freeze.txt) · [报告](../../experiments/V2.2/E16_polar_short_gae/report.md) · [汇总](../../experiments/V2.2/E16_polar_short_gae/results/summary.json)。Codex 编码，Hermes Colab T4 执行（198.79→198.64 CU，Active 0）；8/8 单测、1 attempt、160k/8000 更新、无严重告警。dev50 40k/80k/160k 均 0/50；160k cover450 0.689、mean_found 14.02、D20 0、末段触边 56.97%，G1 全未过、G2 停止。较 E13 长 GAE（.439/9.00/92.15%）明显改善搜索但仍钉墙；未续 320k/扩种子。本地待推。
 
 
+
+## 2026-12-31 · 未审查 · 252 · V2.2-E19 极坐标航向解锁与 E16 冻结诊断
+
+[冻结](../../experiments/V2.2/E19_heading_unlock/freeze.txt) · [报告](../../experiments/V2.2/E19_heading_unlock/report.md) · [汇总](../../experiments/V2.2/E19_heading_unlock/results/summary.json)。Antigravity 编码并在 Colab T4 执行（4/4 单测，零训练 450 回合，与 E20 同会话共耗 0.27 CU，Active 0）。`H0_E12`、`H1_zero_unlock`、`H2_command_axis` 动力学等价（误差 2.27e-13 m）；东北角探针 H0 锁死、H1(4步)/H2(8步)脱困；单面北墙探针 H0/H1 均被切向实速掰平锁墙，唯 H2(6步)脱墙。E16 160k H0 精确复现（cover450 0.6890、触边 56.97%），拆解为单面贴墙 47.32% + 角点锁死 9.65%（13 图终停角点）。按预登记选定 H2 放行 E20。本地待推。
+
+## 2026-12-31 · 未审查 · 253 · V2.2-E20 极坐标马尔可夫化（H2 + 87 维）160k 验证（G1 FAIL）
+
+[冻结](../../experiments/V2.2/E20_polar_markov/freeze.txt) · [报告](../../experiments/V2.2/E20_polar_markov/report.md) · [汇总](../../experiments/V2.2/E20_polar_markov/results/summary.json)。Antigravity 编码并在 Colab T4 执行（197.95→197.68 CU 含 E19+E20，Active 0；8/8 单测、1 attempt、160k 步 80 次 PPO 更新、294.4s、0 暂停）。继承 E16 仅改 `H2_command_axis` 与 87 维追加 `[cos h, sin h]`（零填充初始化）。dev50 40k/80k/160k 均 0/50；40k cover450 0.3117 → 80k 0.3797 → 160k 坍塌至 0.1805、发现 3.88、D20 0、末段触边 100.0%（50/50 终停东南角 `(4000,0)`），G1 未过、G2 停止。证伪全局无锚定虚拟指令轴 `H2`（内区相位滑脱与二阶积分失稳）；未续 320k/扩种子。本地待推。

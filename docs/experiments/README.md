@@ -1,5 +1,17 @@
 # 实验索引与交接顺序
 
+## 2026-12-31 · 未审查 · 253 · V2.2-E20 极坐标马尔可夫化（H2 + 87 维）160k 验证（G1 FAIL）
+
+[报告](../../experiments/V2.2/E20_polar_markov/report.md) · [方案](../../experiments/V2.2/E20_polar_markov/plan.md) · [配置](../../experiments/V2.2/E20_polar_markov/config.yaml) · [冻结](../../experiments/V2.2/E20_polar_markov/freeze.txt) · [汇总](../../experiments/V2.2/E20_polar_markov/results/summary.json)
+
+继承 E16 仅改 `H2_command_axis` + 87 维追加 `[cos h, sin h]`，seed42 160k（Colab T4，本轮 E19+E20 共 0.27 CU，Active 0；8/8 单测、80 更新、0 暂停）：40k/80k/160k dev50 均 0/50；160k cover450 0.1805、发现 3.88、末段触边 100.0%（50/50 角点），G1 未过、G2 停止。证伪全局无锚定指令轴 `H2`。未续 320k/扩种子，本地待推。
+
+## 2026-12-31 · 未审查 · 252 · V2.2-E19 极坐标航向解锁与 E16 冻结诊断
+
+[报告](../../experiments/V2.2/E19_heading_unlock/report.md) · [方案](../../experiments/V2.2/E19_heading_unlock/plan.md) · [配置](../../experiments/V2.2/E19_heading_unlock/config.yaml) · [冻结](../../experiments/V2.2/E19_heading_unlock/freeze.txt) · [汇总](../../experiments/V2.2/E19_heading_unlock/results/summary.json)
+
+零训练对比 `H0_E12`、`H1_zero_unlock`、`H2_command_axis` 并回放 E16 40k/80k/160k × dev50（4/4 单测，450 回合）。三者动力学等价；唯 H2 同过角点与单面北墙脱困探针；E16 160k 触边 56.97% 拆解为单面贴墙 47.32% + 角点锁死 9.65%。本地待推。
+
 ## 2026-12-30 · 未审查 · 251 · V2.2-E18 零中心极坐标零训练诊断
 
 [报告](../../experiments/V2.2/E18_zero_center_polar/report.md) · [方案](../../experiments/V2.2/E18_zero_center_polar/plan.md) · [配置](../../experiments/V2.2/E18_zero_center_polar/config.yaml) · [冻结](../../experiments/V2.2/E18_zero_center_polar/freeze.txt) · [汇总](../../experiments/V2.2/E18_zero_center_polar/results/summary.json)

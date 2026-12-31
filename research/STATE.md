@@ -1,5 +1,13 @@
 # 接手 UAV4000
 
+## 2026-12-31 · 未审查 · 253 · V2.2-E20 极坐标马尔可夫化（H2 + 87 维）160k 验证（G1 FAIL）
+
+[报告](../experiments/V2.2/E20_polar_markov/report.md) · [汇总](../experiments/V2.2/E20_polar_markov/results/summary.json)。Colab T4 本轮 E19+E20 共 0.27 CU（197.95→197.68，Active 0）：8/8 单测、160k/80 更新、294.4s、0 暂停。40k `0.312` → 80k `0.380` → 160k 退化至 `cover450 0.1805`、发现 `3.88`、末段触边 `100.0%`（50/50 终停东南角），G1 未过、G2 停止。证伪全局无锚定指令轴 `H2`（内区相位滑脱）。E19+E20 归档本地待推（回复 `推`）。
+
+## 2026-12-31 · 未审查 · 252 · V2.2-E19 极坐标航向解锁与 E16 冻结诊断
+
+[报告](../experiments/V2.2/E19_heading_unlock/report.md) · [汇总](../experiments/V2.2/E19_heading_unlock/results/summary.json)。零训练 450 回合：三规则动力学等价；东北角与单面北墙探针唯 `H2` 双通；E16 160k 触边 `56.97%` 拆解为单面贴墙 `47.32%` + 角点锁死 `9.65%`。本地待推。
+
 ## 2026-12-30 · 未审查 · 251 · V2.2-E18 零中心极坐标零训练诊断
 
 [报告](../experiments/V2.2/E18_zero_center_polar/report.md) · [汇总](../experiments/V2.2/E18_zero_center_polar/results/summary.json)。7/7 单测、零训练回放 E14 原始动作：M1 消 pinned 外向但全步零速 69%/死区半轴；M2 无死区、pinned 均速 9.57→0.86 但外向仍 1.0。E18 归档本地待推（回复 `推`）。

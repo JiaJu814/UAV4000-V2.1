@@ -1,5 +1,13 @@
 # 无人机研究接续表 · 全部待审查
 
+## 2026-12-31 · 未审查 · 253 · V2.2-E20 极坐标马尔可夫化（H2 + 87 维）160k 验证（G1 FAIL）
+
+[报告](../../experiments/V2.2/E20_polar_markov/report.md) · [汇总](../../experiments/V2.2/E20_polar_markov/results/summary.json)　H2 + 87 维 160k cover450 0.1805、发现 3.88、触边 100%（50/50 角点），G1 未过、G2 停止。本地待推。
+
+## 2026-12-31 · 未审查 · 252 · V2.2-E19 极坐标航向解锁与 E16 冻结诊断
+
+[报告](../../experiments/V2.2/E19_heading_unlock/report.md) · [汇总](../../experiments/V2.2/E19_heading_unlock/results/summary.json)　零训练 450 回合：E16 160k 触边拆解为单面 47.32% + 角点 9.65%；唯 H2 过角点与北墙探针。本地待推。
+
 ## 2026-12-30 · 未审查 · 251 · V2.2-E18 零中心极坐标零训练诊断
 
 [报告](../../experiments/V2.2/E18_zero_center_polar/report.md) · [汇总](../../experiments/V2.2/E18_zero_center_polar/results/summary.json)　三解码动力学等价；M1 pinned 外向 0 但全步零速 69%；M2 pinned 9.57→0.86 m/s 但外向 1.0。本地待推。

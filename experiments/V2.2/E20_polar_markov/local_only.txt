@@ -1,0 +1,8 @@
+# V2.2-E20 本地留存大文件清单（不入 Git，仅记录 SHA-256）
+# 运行时间：2026-12-31 UTC+8（Colab T4，0.27 CU 含 E19+E20）
+
+13c27746a15bf14290b201b43d3933eeb190e7678bcc83ae9fdc66ae6bff0728  report.html
+3f2e0d74431d674ac0a96f44b7e9a9d1f3be01bc502e4d9fde15b3e134e2a751  V2.2-E20_polar_markov.zip
+d3e40f6780e14ae975499c502a9c9fa36a3e36a4f25bb69ec2ef5fe474ab529e  results/dev.json
+db651bcca5d9148d6a30bdc135bfe8f0edd7ad83cca2514d1653d600c0a0ed57  e20_checkpoints.tgz
+3691648a85008e123677b597f99eb75f4746386ee07fdc1aaddaa13f03dd5ff5  e20_results.tgz
