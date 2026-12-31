@@ -1,0 +1,8 @@
+# V2.2-E21 本地留存大文件清单（不入 Git，仅记录 SHA-256）
+# 运行时间：2026-12-31 UTC+8（Colab T4，与 E22 同会话合计 0.78 CU）
+
+176191f31334f1baa47a86f36a342514c58092b42bb423160c4e2b31e82f78ab  report.html
+b14a69bad749bb91a950bf2f39a9a397f65c53edbcd9be15e7e0036c56bcad86  V2.2-E21_polar_h3_boundary.zip
+25925c6df1b977a9611b12b61c1cb95e16072405d00629965f5bb13982960e8e  results/dev.json
+5d53b82e6f9e4b74b560a4bbba1f64c5887fb6b1dbae47430b38d5ab5e7fb4b4  e21_checkpoints.tgz
+5b0f9d0040f4adb42539f1891a8f983364b3d6ff78bc6d6b2a04c8dc7f49fef4  e21_results.tgz

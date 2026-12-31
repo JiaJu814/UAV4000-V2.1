@@ -1,5 +1,13 @@
 # 无人机研究接续表 · 全部待审查
 
+## 2026-12-31 · 未审查 · 255 · V2.2-E22 E16 极坐标短 GAE 320k 单因素对照（G1 FAIL）
+
+[报告](../../experiments/V2.2/E22_e16_320k/report.md) · [汇总](../../experiments/V2.2/E22_e16_320k/results/summary.json)　160k `0.524 / 5.9%`、240k `0.443 / 5.4%`、320k `0.419 / 68.7%`，G1 未过；排除步数不足假说。本地待推。
+
+## 2026-12-31 · 未审查 · 254 · V2.2-E21 混合航向解锁（H3 + 87 维）160k 验证（G1 FAIL）
+
+[报告](../../experiments/V2.2/E21_polar_h3_boundary/report.md) · [汇总](../../experiments/V2.2/E21_polar_h3_boundary/results/summary.json)　H3 治好角点死锁(0/50)且触边 24.05%，但 `cover450 0.4872`，G1 未过。本地待推。
+
 ## 2026-12-31 · 未审查 · 253 · V2.2-E20 极坐标马尔可夫化（H2 + 87 维）160k 验证（G1 FAIL）
 
 [报告](../../experiments/V2.2/E20_polar_markov/report.md) · [汇总](../../experiments/V2.2/E20_polar_markov/results/summary.json)　H2 + 87 维 160k cover450 0.1805、发现 3.88、触边 100%（50/50 角点），G1 未过、G2 停止。本地待推。

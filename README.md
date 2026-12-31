@@ -1,5 +1,17 @@
 # UAV4000-V2.1 · 无人机数据采集实验
 
+## 2026-12-31 · 未审查 · 255 · V2.2-E22 E16 极坐标短 GAE 320k 单因素对照（G1 FAIL）
+
+[报告](experiments/V2.2/E22_e16_320k/report.md) · [方案](experiments/V2.2/E22_e16_320k/plan.md) · [配置](experiments/V2.2/E22_e16_320k/config.yaml) · [冻结](experiments/V2.2/E22_e16_320k/freeze.txt) · [汇总](experiments/V2.2/E22_e16_320k/results/summary.json)
+
+严格继承 E16（`H0_E12` + 85 维 + 短 GAE `0.99/2000`，`seed 42`）仅延长至 `320k`（Colab T4，与 E21 同会话共 0.78 CU，Active 0；240k 命中检查点名白名单后在 `e22.py` 内扩展并从 `230k` `resume.pt` 续跑完成，0 告警暂停）。`dev50` 在 `160k` 达峰值（`cover450 0.5242`、`末段触边 5.92%`、`r_eval -48.6`、均里程 `18.4 km`），`240k` 回落至 `0.4428`（触边 `5.37%`、末段 `94.2%` 内区），`320k` 退化至 `0.4192`（触边 `68.65%`）。证伪“延长步数即可过 G1”，锁定瓶颈为内区避墙兜圈的奖励错配与全局探索规划不足。本地待推。
+
+## 2026-12-31 · 未审查 · 254 · V2.2-E21 混合航向解锁（H3 + 87 维）160k 验证（G1 FAIL）
+
+[报告](experiments/V2.2/E21_polar_h3_boundary/report.md) · [方案](experiments/V2.2/E21_polar_h3_boundary/plan.md) · [配置](experiments/V2.2/E21_polar_h3_boundary/config.yaml) · [冻结](experiments/V2.2/E21_polar_h3_boundary/freeze.txt) · [汇总](experiments/V2.2/E21_polar_h3_boundary/results/summary.json)
+
+先完成 0 CU 预检：`H3_boundary_unlock`（内区 `atan2(v)` + 触边/零速步指令轴）通过动力学等价与东北角/北墙脱困探针；E16 160k 单面贴墙 `5,998` 步中 `79.26%` 仍在发往墙外指令、仅 `4.22%` 往内转。160k 训练（Colab T4，4/4 单测，80 更新，0 暂停）：消除 E20 坍塌并将 160k 末段触边压至 `24.05%`（`0/50` 角点终停、`41/50` 内区终停、`r_eval -461.9` 高于 E16 `-563.9`），但 `cover450 0.4872`（发现 `10.22`）仍低于 E16，G1 未过、G2 停止。本地待推。
+
 ## 2026-12-31 · 未审查 · 253 · V2.2-E20 极坐标马尔可夫化（H2 + 87 维）160k 验证（G1 FAIL）
 
 [报告](experiments/V2.2/E20_polar_markov/report.md) · [方案](experiments/V2.2/E20_polar_markov/plan.md) · [配置](experiments/V2.2/E20_polar_markov/config.yaml) · [冻结](experiments/V2.2/E20_polar_markov/freeze.txt) · [汇总](experiments/V2.2/E20_polar_markov/results/summary.json)

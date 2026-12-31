@@ -1056,3 +1056,11 @@ Codex 单方执行，0 CU，1400 回合。28 图需求末位纠正后补跑 476 
 ## 2026-12-31 · 未审查 · 253 · V2.2-E20 极坐标马尔可夫化（H2 + 87 维）160k 验证（G1 FAIL）
 
 [冻结](../../experiments/V2.2/E20_polar_markov/freeze.txt) · [报告](../../experiments/V2.2/E20_polar_markov/report.md) · [汇总](../../experiments/V2.2/E20_polar_markov/results/summary.json)。Antigravity 编码并在 Colab T4 执行（197.95→197.68 CU 含 E19+E20，Active 0；8/8 单测、1 attempt、160k 步 80 次 PPO 更新、294.4s、0 暂停）。继承 E16 仅改 `H2_command_axis` 与 87 维追加 `[cos h, sin h]`（零填充初始化）。dev50 40k/80k/160k 均 0/50；40k cover450 0.3117 → 80k 0.3797 → 160k 坍塌至 0.1805、发现 3.88、D20 0、末段触边 100.0%（50/50 终停东南角 `(4000,0)`），G1 未过、G2 停止。证伪全局无锚定虚拟指令轴 `H2`（内区相位滑脱与二阶积分失稳）；未续 320k/扩种子。本地待推。
+
+## 2026-12-31 · 未审查 · 254 · V2.2-E21 混合航向解锁（H3 + 87 维）160k 验证（G1 FAIL）
+
+[冻结](../../experiments/V2.2/E21_polar_h3_boundary/freeze.txt) · [报告](../../experiments/V2.2/E21_polar_h3_boundary/report.md) · [汇总](../../experiments/V2.2/E21_polar_h3_boundary/results/summary.json)。Antigravity 编码并在 Colab T4 执行（与 E22 同会话共 0.78 CU，197.68→196.90，Active 0；4/4 单测、80 更新、376.8s、0 暂停）。0 CU 预检验证 `H3_boundary_unlock` 通过动力学等价（2.27e-13 m）与东北角(8步)/单面北墙(6步)探针，并查明 E16 160k 单面贴墙 `5,998` 步中 `79.26%` 仍在往外飞、仅 `4.22%` 往内转。160k 实跑消除 E20 坍塌，将末段触边降至 `24.05%`、`0/50` 角点终停、`41/50` 内区终停、`r_eval -461.9`（高于 E16 `-563.9`），但 `cover450 0.4872`（发现 `10.22`）仍低于 E16，G1 未过、G2 停止。本地待推。
+
+## 2026-12-31 · 未审查 · 255 · V2.2-E22 E16 极坐标短 GAE 320k 单因素对照（G1 FAIL）
+
+[冻结](../../experiments/V2.2/E22_e16_320k/freeze.txt) · [报告](../../experiments/V2.2/E22_e16_320k/report.md) · [汇总](../../experiments/V2.2/E22_e16_320k/results/summary.json)。Antigravity 编码并在 Colab T4 执行（与 E21 同会话共 0.78 CU，Active 0；160 次更新；240k 命中检查点白名单后在 `e22.py` 内扩展并从 `230k` `resume.pt` 续跑完成，0 告警暂停）。`dev50` 五档：40k `0.3682 / 100%`、80k `0.4282 / 96.2%`、160k 峰值 `0.5242 / 5.92% / r_eval -48.6`（均里程 `18.4 km`）、240k `0.4428 / 5.37%`（94.2% 内区飞 `16.0 km`）、320k 退化至 `0.4192 / 68.65% / -717.3`，G1 未过。排除航向锁死与步数不足两大假说，彻底锁定内区避墙兜圈的奖励错配与全局探索规划瓶颈。本地待推。

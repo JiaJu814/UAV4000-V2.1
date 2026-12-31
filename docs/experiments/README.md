@@ -1,5 +1,17 @@
 # 实验索引与交接顺序
 
+## 2026-12-31 · 未审查 · 255 · V2.2-E22 E16 极坐标短 GAE 320k 单因素对照（G1 FAIL）
+
+[报告](../../experiments/V2.2/E22_e16_320k/report.md) · [方案](../../experiments/V2.2/E22_e16_320k/plan.md) · [配置](../../experiments/V2.2/E22_e16_320k/config.yaml) · [冻结](../../experiments/V2.2/E22_e16_320k/freeze.txt) · [汇总](../../experiments/V2.2/E22_e16_320k/results/summary.json)
+
+继承 E16 延长至 `320k`（Colab T4，与 E21 同会话共 0.78 CU，Active 0）：160k `0.5242 / 5.92% / -48.6`、240k `0.4428 / 5.37%`、320k `0.4192 / 68.65%`，G1 FAIL。证伪步数不足假说。本地待推。
+
+## 2026-12-31 · 未审查 · 254 · V2.2-E21 混合航向解锁（H3 + 87 维）160k 验证（G1 FAIL）
+
+[报告](../../experiments/V2.2/E21_polar_h3_boundary/report.md) · [方案](../../experiments/V2.2/E21_polar_h3_boundary/plan.md) · [配置](../../experiments/V2.2/E21_polar_h3_boundary/config.yaml) · [冻结](../../experiments/V2.2/E21_polar_h3_boundary/freeze.txt) · [汇总](../../experiments/V2.2/E21_polar_h3_boundary/results/summary.json)
+
+`H3_boundary_unlock` + 87 维 160k（4/4 单测，0 暂停）：160k 末段触边降至 `24.05%`、`0/50` 角点终停、`r_eval -461.9`，但 `cover450 0.4872`（发现 `10.22`）仍低于 E16，G1 FAIL。本地待推。
+
 ## 2026-12-31 · 未审查 · 253 · V2.2-E20 极坐标马尔可夫化（H2 + 87 维）160k 验证（G1 FAIL）
 
 [报告](../../experiments/V2.2/E20_polar_markov/report.md) · [方案](../../experiments/V2.2/E20_polar_markov/plan.md) · [配置](../../experiments/V2.2/E20_polar_markov/config.yaml) · [冻结](../../experiments/V2.2/E20_polar_markov/freeze.txt) · [汇总](../../experiments/V2.2/E20_polar_markov/results/summary.json)

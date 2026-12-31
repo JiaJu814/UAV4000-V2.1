@@ -1,0 +1,8 @@
+# V2.2-E22 本地留存大文件清单（不入 Git，仅记录 SHA-256）
+# 运行时间：2026-12-31 UTC+8（Colab T4，与 E21 同会话合计 0.78 CU）
+
+e285f072e75936a40684cd6eb35e95fcbf258dc34a31bce6ec6f6d847439292f  report.html
+d4bd9ae0c36729f4e032feeea5b503d51ed2acc8fa1624f56adc98ff2ec2ae8a  V2.2-E22_e16_320k.zip
+23d8edfe01c683cbf20ba0832456b547700db1c4f046a9df38596be42659941f  results/dev.json
+d56478ed11706ce25e32680d85b652ab0d601a07c31a2f0e3bd6a99f850b290a  e22_checkpoints.tgz
+f64269bae50ee94dc31af25d0297b969f4cde63209fa7644d3571a22c2ccf449  e22_results.tgz

@@ -1,5 +1,17 @@
 # 更新日志 (CHANGELOG)
 
+## 2026-12-31 · 未审查 · 255 · V2.2-E22 E16 极坐标短 GAE 320k 单因素对照（G1 FAIL）
+
+[报告](experiments/V2.2/E22_e16_320k/report.md) · [方案](experiments/V2.2/E22_e16_320k/plan.md) · [配置](experiments/V2.2/E22_e16_320k/config.yaml) · [冻结](experiments/V2.2/E22_e16_320k/freeze.txt) · [汇总](experiments/V2.2/E22_e16_320k/results/summary.json)
+
+新增 `v22_fog/e22.py`、`v22_fog/test_e22.py` 与 `experiments/V2.2/E22_e16_320k/`；继承 E16 仅延长至 `320k`（并在 `e22.py` 内兼容 `240000.pt`/`320000.pt` 保存，不改 `replay_checkpoint.py`）。Colab T4 实跑（与 E21 同会话共 0.78 CU，Active 0）：160k 峰值 `0.5242 / 5.92% / -48.6`，240k `0.4428 / 5.37%`，320k 退化至 `0.4192 / 68.65%`，G1 FAIL。本地待推。
+
+## 2026-12-31 · 未审查 · 254 · V2.2-E21 混合航向解锁（H3 + 87 维）160k 验证（G1 FAIL）
+
+[报告](experiments/V2.2/E21_polar_h3_boundary/report.md) · [方案](experiments/V2.2/E21_polar_h3_boundary/plan.md) · [配置](experiments/V2.2/E21_polar_h3_boundary/config.yaml) · [冻结](experiments/V2.2/E21_polar_h3_boundary/freeze.txt) · [汇总](experiments/V2.2/E21_polar_h3_boundary/results/summary.json)
+
+新增 `v22_fog/e21.py`、`v22_fog/test_e21.py` 与 `experiments/V2.2/E21_polar_h3_boundary/`；实现 `H3_boundary_unlock` 混合航向 + 87 维观测及 `precheck` 诊断。0 CU 预检全过；160k 实跑 `cover450 0.4872`、末段触边 `24.05%`、`0/50` 角点终停、`r_eval -461.9`，G1 FAIL。未改既有模块/版本，本地待推。
+
 ## 2026-12-31 · 未审查 · 253 · V2.2-E20 极坐标马尔可夫化（H2 + 87 维）160k 验证（G1 FAIL）
 
 [报告](experiments/V2.2/E20_polar_markov/report.md) · [方案](experiments/V2.2/E20_polar_markov/plan.md) · [配置](experiments/V2.2/E20_polar_markov/config.yaml) · [冻结](experiments/V2.2/E20_polar_markov/freeze.txt) · [汇总](experiments/V2.2/E20_polar_markov/results/summary.json)
