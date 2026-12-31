@@ -1064,3 +1064,11 @@ Codex 单方执行，0 CU，1400 回合。28 图需求末位纠正后补跑 476 
 ## 2026-12-31 · 未审查 · 255 · V2.2-E22 E16 极坐标短 GAE 320k 单因素对照（G1 FAIL）
 
 [冻结](../../experiments/V2.2/E22_e16_320k/freeze.txt) · [报告](../../experiments/V2.2/E22_e16_320k/report.md) · [汇总](../../experiments/V2.2/E22_e16_320k/results/summary.json)。Antigravity 编码并在 Colab T4 执行（与 E21 同会话共 0.78 CU，Active 0；160 次更新；240k 命中检查点白名单后在 `e22.py` 内扩展并从 `230k` `resume.pt` 续跑完成，0 告警暂停）。`dev50` 五档：40k `0.3682 / 100%`、80k `0.4282 / 96.2%`、160k 峰值 `0.5242 / 5.92% / r_eval -48.6`（均里程 `18.4 km`）、240k `0.4428 / 5.37%`（94.2% 内区飞 `16.0 km`）、320k 退化至 `0.4192 / 68.65% / -717.3`，G1 未过。排除航向锁死与步数不足两大假说，彻底锁定内区避墙兜圈的奖励错配与全局探索规划瓶颈。本地待推。
+
+## 2026-12-31 · 未审查 · 256 · V2.2-E23 探索奖励重平衡（85 维 + H0）160k 单因素对照（G1 FAIL）
+
+[冻结](../../experiments/V2.2/E23_reward_rebalance/freeze.txt) · [报告](../../experiments/V2.2/E23_reward_rebalance/report.md) · [汇总](../../experiments/V2.2/E23_reward_rebalance/results/summary.json)。Antigravity 编码并在 Colab T4 执行（与 E24 同会话共 0.33 CU，196.90→196.57，Active 0；4/4 单测、80 更新、0 暂停）。继承 E16 仅改 `r_train` 覆盖/发现权重（`80/1.5/30`，`r_eval` 不变）：40k `0.4351`、80k `0.5224`、160k `0.5451 / 末段触边 85.48% / r_eval -522.3`，G1 未过。本地待推。
+
+## 2026-12-31 · 未审查 · 257 · V2.2-E24 奖励重平衡 + 机体系探索/边界感知（101 维 + H3）160k 突破
+
+[冻结](../../experiments/V2.2/E24_ego_frontier_obs/freeze.txt) · [报告](../../experiments/V2.2/E24_ego_frontier_obs/report.md) · [汇总](../../experiments/V2.2/E24_ego_frontier_obs/results/summary.json)。Antigravity 编码并在 Colab T4 执行（与 E23 同会话共 0.33 CU，Active 0；80 更新、0 circling、0 暂停）。在 E23 基础上仅用公开 `cov40` 与自身位姿追加 16 维机体系探索/边界特征（`85→101` 维）并配 `H3_boundary_unlock`：40k `0.6533 / 0.13% / +53.8`、80k `0.8115 / 0.03% / +102.7`、160k **`cover450 0.8731`、`发现450 17.38`、`末段触边 1.07%`、终局覆盖 `94.8%`、终局采集 `97.5%`（`50/50` 发现 `≥18` 点、`31/50` 全采 20/20 点）、`0/50` 角点终停、`r_eval +107.1`**。G1 四项通过三项，仅 `d20_450 0.08 < 0.20` 与全采后返航（`no_return=31`）待补齐机体系目标/返航方向。本地待推。

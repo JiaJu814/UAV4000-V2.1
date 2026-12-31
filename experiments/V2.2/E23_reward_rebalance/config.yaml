@@ -1,0 +1,66 @@
+{
+  "experiment": "V2.2-E23",
+  "base": "55df9d6",
+  "algorithm": "PPO",
+  "seed": 42,
+  "lanes": 16,
+  "device": "cuda",
+  "max_cu": 2.0,
+  "curriculum": false,
+  "action_space": "polar_body_frame",
+  "decoder": "E12",
+  "initial_heading_rad": 0,
+  "heading_eps_mps": 1e-08,
+  "inherit_cfg": "../E16_polar_short_gae/config.yaml",
+  "inherit_sha256": "eed85cfac0f2a402fabf8f2c3b4243cf3cc8d94f5eca7065682d17c1ff4d184f",
+  "dev_sha256": "910411c0c415e02fb8827a8ca8331a48a9170256c644cd70642c9fcf2585bf6e",
+  "gates": {
+    "at": 160000,
+    "n": 50,
+    "step": 450,
+    "tail": 120,
+    "cover450": 0.8,
+    "mean_found450": 17,
+    "d20_450": 0.2,
+    "tail_wall_pct_lt": 5,
+    "win": [
+      0.1,
+      0.2,
+      0.3,
+      0.6
+    ]
+  },
+  "cfg": {
+    "mode": "bilinear",
+    "radius_m": 600,
+    "drone": "DJI M3E",
+    "horizon": 600,
+    "world": {
+      "obs_dim": 85
+    },
+    "rewards": {
+      "coverage": 80,
+      "discovery": 1.5,
+      "discovery_cap": 30
+    },
+    "network": {
+      "checkpoints": [
+        40000,
+        80000,
+        160000
+      ],
+      "schedule": {
+        "steps": 160000,
+        "eval_every": 40000,
+        "seeds": [
+          42
+        ],
+        "gamma": 0.99,
+        "rollout_size": 2000,
+        "gae_lambda": 0.95,
+        "mini_batch_size": 100,
+        "update_epochs": 5
+      }
+    }
+  }
+}

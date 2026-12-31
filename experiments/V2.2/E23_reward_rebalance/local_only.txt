@@ -1,0 +1,8 @@
+# V2.2-E23 本地留存大文件清单（不入 Git，仅记录 SHA-256）
+# 运行时间：2026-12-31 UTC+8（Colab T4，与 E24 同会话合计 0.33 CU）
+
+03f554f6a57ebd1ab416fc0295daa767d73042c98ebdd7a4bfbfd36ed44818ea  report.html
+ebadacee460da128118a2100270d0592d479cf0207fca62b388eab90fa1f6e43  V2.2-E23_reward_rebalance.zip
+5390be8c628b25ea8de19033c988f447467657188a6021ca6527f1ca3d85ef04  results/dev.json
+ce58b3b6b696dc77003263a54ac0a6bd3cd6ba600a1f5bb7aeacbad59e86eac2  e23_checkpoints.tgz
+59873d871021b4374de740a6a816d91b915593c20c3c5807e77ae1ce361dafb1  e23_results.tgz

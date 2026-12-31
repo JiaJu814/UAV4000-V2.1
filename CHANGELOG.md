@@ -1,5 +1,17 @@
 # 更新日志 (CHANGELOG)
 
+## 2026-12-31 · 未审查 · 257 · V2.2-E24 奖励重平衡 + 机体系探索/边界感知（101 维 + H3）160k 突破
+
+[报告](experiments/V2.2/E24_ego_frontier_obs/report.md) · [方案](experiments/V2.2/E24_ego_frontier_obs/plan.md) · [配置](experiments/V2.2/E24_ego_frontier_obs/config.yaml) · [冻结](experiments/V2.2/E24_ego_frontier_obs/freeze.txt) · [汇总](experiments/V2.2/E24_ego_frontier_obs/results/summary.json)
+
+新增 `v22_fog/e24.py`、`v22_fog/test_e24.py` 与 `experiments/V2.2/E24_ego_frontier_obs/`；在 E23 奖励重平衡基础上追加 16 维公开机体系特征与 `H3_boundary_unlock`。Colab T4 实跑（与 E23 共 0.33 CU，Active 0）：160k `cover450 0.8731`、`发现450 17.38`、`末段触边 1.07%`、终局覆盖 `94.8%`、终局采集 `97.5%`、`31/50` 全采、`r_eval +107.1`。未改既有模块/版本，本地待推。
+
+## 2026-12-31 · 未审查 · 256 · V2.2-E23 探索奖励重平衡（85 维 + H0）160k 单因素对照（G1 FAIL）
+
+[报告](experiments/V2.2/E23_reward_rebalance/report.md) · [方案](experiments/V2.2/E23_reward_rebalance/plan.md) · [配置](experiments/V2.2/E23_reward_rebalance/config.yaml) · [冻结](experiments/V2.2/E23_reward_rebalance/freeze.txt) · [汇总](experiments/V2.2/E23_reward_rebalance/results/summary.json)
+
+新增 `v22_fog/e23.py`、`v22_fog/test_e23.py` 与 `experiments/V2.2/E23_reward_rebalance/`；继承 E16 仅改 `r_train` 探索权重（`cov=80/disc=1.5/cap=30`，`r_eval` 不变）。160k `cover450 0.5451`、`末段触边 85.48%`，G1 FAIL。未改既有模块/版本，本地待推。
+
 ## 2026-12-31 · 未审查 · 255 · V2.2-E22 E16 极坐标短 GAE 320k 单因素对照（G1 FAIL）
 
 [报告](experiments/V2.2/E22_e16_320k/report.md) · [方案](experiments/V2.2/E22_e16_320k/plan.md) · [配置](experiments/V2.2/E22_e16_320k/config.yaml) · [冻结](experiments/V2.2/E22_e16_320k/freeze.txt) · [汇总](experiments/V2.2/E22_e16_320k/results/summary.json)

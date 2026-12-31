@@ -1,5 +1,17 @@
 # 跨设备交接方案书（面向 Antigravity & Codex）
 
+## 2026-12-31 · 未审查 · 257 · V2.2-E24 奖励重平衡 + 机体系探索/边界感知（101 维 + H3）160k 突破
+
+[报告](experiments/V2.2/E24_ego_frontier_obs/report.md) · [方案](experiments/V2.2/E24_ego_frontier_obs/plan.md) · [配置](experiments/V2.2/E24_ego_frontier_obs/config.yaml) · [冻结](experiments/V2.2/E24_ego_frontier_obs/freeze.txt) · [汇总](experiments/V2.2/E24_ego_frontier_obs/results/summary.json)
+
+纯自主 RL 历史性突破！在 E23 奖励重平衡基础上追加 16 维纯公开机体系探索/边界特征并配 `H3`（Colab T4，与 E23 同会话共 0.33 CU，Active 0；0 circling、0 暂停）：160k 实现 `cover450 0.8731`、`发现450 17.38`、`末段触边 1.07%`、终局覆盖 `94.8%`、终局采集 `97.5%`（`31/50` 全采 20/20）、`0/50` 角点终停、`r_eval +107.1`。仅 `d20_450 0.08` 未过 G1，31 张全采图卡在返航（`no_return=31`）。本地待推。
+
+## 2026-12-31 · 未审查 · 256 · V2.2-E23 探索奖励重平衡（85 维 + H0）160k 单因素对照（G1 FAIL）
+
+[报告](experiments/V2.2/E23_reward_rebalance/report.md) · [方案](experiments/V2.2/E23_reward_rebalance/plan.md) · [配置](experiments/V2.2/E23_reward_rebalance/config.yaml) · [冻结](experiments/V2.2/E23_reward_rebalance/freeze.txt) · [汇总](experiments/V2.2/E23_reward_rebalance/results/summary.json)
+
+继承 E16 仅改 `r_train` 覆盖/发现权重（`80/1.5/30`，`r_eval` 不变）：40k `0.4351`、80k `0.5224`、160k `0.5451`（触边 `85.48%`），G1 未过。本地待推。
+
 ## 2026-12-31 · 未审查 · 255 · V2.2-E22 E16 极坐标短 GAE 320k 单因素对照（G1 FAIL）
 
 [报告](experiments/V2.2/E22_e16_320k/report.md) · [方案](experiments/V2.2/E22_e16_320k/plan.md) · [配置](experiments/V2.2/E22_e16_320k/config.yaml) · [冻结](experiments/V2.2/E22_e16_320k/freeze.txt) · [汇总](experiments/V2.2/E22_e16_320k/results/summary.json)

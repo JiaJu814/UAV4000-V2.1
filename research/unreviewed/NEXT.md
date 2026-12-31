@@ -1,5 +1,13 @@
 # 无人机研究接续表 · 全部待审查
 
+## 2026-12-31 · 未审查 · 257 · V2.2-E24 奖励重平衡 + 机体系探索/边界感知（101 维 + H3）160k 突破
+
+[报告](../../experiments/V2.2/E24_ego_frontier_obs/report.md) · [汇总](../../experiments/V2.2/E24_ego_frontier_obs/results/summary.json)　160k `cover450 0.8731`、`发现450 17.38`、`触边 1.07%`、`31/50` 全采、`r_eval +107.1`；G1 过 3/4，下一步补齐机体系目标/返航方向冲全项通关。本地待推。
+
+## 2026-12-31 · 未审查 · 256 · V2.2-E23 探索奖励重平衡（85 维 + H0）160k 单因素对照（G1 FAIL）
+
+[报告](../../experiments/V2.2/E23_reward_rebalance/report.md) · [汇总](../../experiments/V2.2/E23_reward_rebalance/results/summary.json)　仅改探索奖励 160k `0.5451 / 85.48%` 触边，G1 未过。本地待推。
+
 ## 2026-12-31 · 未审查 · 255 · V2.2-E22 E16 极坐标短 GAE 320k 单因素对照（G1 FAIL）
 
 [报告](../../experiments/V2.2/E22_e16_320k/report.md) · [汇总](../../experiments/V2.2/E22_e16_320k/results/summary.json)　160k `0.524 / 5.9%`、240k `0.443 / 5.4%`、320k `0.419 / 68.7%`，G1 未过；排除步数不足假说。本地待推。

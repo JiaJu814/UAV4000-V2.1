@@ -1,0 +1,8 @@
+# V2.2-E24 本地留存大文件清单（不入 Git，仅记录 SHA-256）
+# 运行时间：2026-12-31 UTC+8（Colab T4，与 E23 同会话合计 0.33 CU）
+
+b918f30e2e6faabe06d505abf340cd042ffa0aabf4d13b5fa967f465b78f7d5b  report.html
+63f5f181283557fd723d26f533c789d076de915cf94d47d3740ac8781019a7e6  V2.2-E24_ego_frontier_obs.zip
+7be0df3f688f41cdbbf0b68259e7236260594e0caa1b23e0096b4c7caca85e08  results/dev.json
+ba6f1058283cf1000a269b4b6a882899f87f94f695da9c52f7d9ee9186632b17  e24_checkpoints.tgz
+bcc83ab6edf9ac54aa16e5ada13deb5fd4d6e50c77dab7f3c0e7a37991dc872a  e24_results.tgz

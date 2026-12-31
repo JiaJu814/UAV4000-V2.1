@@ -1,5 +1,17 @@
 # UAV4000-V2.1 · 无人机数据采集实验
 
+## 2026-12-31 · 未审查 · 257 · V2.2-E24 奖励重平衡 + 机体系探索/边界感知（101 维 + H3）160k 突破
+
+[报告](experiments/V2.2/E24_ego_frontier_obs/report.md) · [方案](experiments/V2.2/E24_ego_frontier_obs/plan.md) · [配置](experiments/V2.2/E24_ego_frontier_obs/config.yaml) · [冻结](experiments/V2.2/E24_ego_frontier_obs/freeze.txt) · [汇总](experiments/V2.2/E24_ego_frontier_obs/results/summary.json)
+
+纯自主 RL 历史性突破！在 E23 奖励重平衡基础上仅用公开 `cov40` 与自身位姿追加 16 维机体系特征（`[cos h, sin h]` + 机体系四向到墙射线距离 + 8 扇区未探索密度 + 未探索质心方向）配 `H3_boundary_unlock`，seed42 160k（Colab T4，与 E23 同会话共 0.33 CU，Active 0；0 次 circling、0 暂停）：`cover450 0.8731`（PASS）、`发现450 17.38`（PASS）、`末段触边 1.07%`（PASS）、终局覆盖 `94.8%`、终局采集 `97.5%`（`50/50` 发现 `≥18` 点、`31/50` 全采 20/20 点）、`0/50` 角点终停、`r_eval +107.1`。仅 `d20_450 0.08 < 0.20` 未过 G1，且 `31` 张全采图因尚未将 `goal`/返航点 `(0,0)` 对齐至机体系而停在 `no_return`。本地待推。
+
+## 2026-12-31 · 未审查 · 256 · V2.2-E23 探索奖励重平衡（85 维 + H0）160k 单因素对照（G1 FAIL）
+
+[报告](experiments/V2.2/E23_reward_rebalance/report.md) · [方案](experiments/V2.2/E23_reward_rebalance/plan.md) · [配置](experiments/V2.2/E23_reward_rebalance/config.yaml) · [冻结](experiments/V2.2/E23_reward_rebalance/freeze.txt) · [汇总](experiments/V2.2/E23_reward_rebalance/results/summary.json)
+
+继承 E16 仅将 `r_train` 覆盖满奖从 `8→80`、发现奖 `0.4→1.5`（上限 `30`），`r_eval` 口径不变（Colab T4，与 E24 同会话共 0.33 CU，Active 0；4/4 单测）。前期提速明显（40k `0.4351`、80k `0.5224`），但因 85 维缺机体系未探索方向与边界距离，160k 回落高贴墙（`cover450 0.5451`、`末段触边 85.48%`），G1 未过。与 E24 构成严格消融对照。本地待推。
+
 ## 2026-12-31 · 未审查 · 255 · V2.2-E22 E16 极坐标短 GAE 320k 单因素对照（G1 FAIL）
 
 [报告](experiments/V2.2/E22_e16_320k/report.md) · [方案](experiments/V2.2/E22_e16_320k/plan.md) · [配置](experiments/V2.2/E22_e16_320k/config.yaml) · [冻结](experiments/V2.2/E22_e16_320k/freeze.txt) · [汇总](experiments/V2.2/E22_e16_320k/results/summary.json)

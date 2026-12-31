@@ -1,5 +1,13 @@
 # 接手 UAV4000
 
+## 2026-12-31 · 未审查 · 257 · V2.2-E24 奖励重平衡 + 机体系探索/边界感知（101 维 + H3）160k 突破
+
+[报告](../experiments/V2.2/E24_ego_frontier_obs/report.md) · [汇总](../experiments/V2.2/E24_ego_frontier_obs/results/summary.json)。Colab T4 本轮 E23+E24 共 0.33 CU（196.90→196.57，Active 0；0 circling、0 暂停）：160k 实现 `cover450 0.8731`、`发现450 17.38`、`末段触边 1.07%`、终局覆盖 `94.8%`、采集 `97.5%`、`31/50` 全采、`0/50` 角点终停、`r_eval +107.1`；G1 通过 3/4，仅 `d20_450 0.08` 与全采后返航（`no_return=31`）待补齐机体系目标/返航方向。E23+E24 归档本地待推（回复 `推`）。
+
+## 2026-12-31 · 未审查 · 256 · V2.2-E23 探索奖励重平衡（85 维 + H0）160k 单因素对照（G1 FAIL）
+
+[报告](../experiments/V2.2/E23_reward_rebalance/report.md) · [汇总](../experiments/V2.2/E23_reward_rebalance/results/summary.json)。仅放大 `r_train` 覆盖/发现权重（`80/1.5/30`），160k `cover450 0.5451`、`末段触边 85.48%`，G1 未过。本地待推。
+
 ## 2026-12-31 · 未审查 · 255 · V2.2-E22 E16 极坐标短 GAE 320k 单因素对照（G1 FAIL）
 
 [报告](../experiments/V2.2/E22_e16_320k/report.md) · [汇总](../experiments/V2.2/E22_e16_320k/results/summary.json)。Colab T4 本轮 E21+E22 共 0.78 CU（197.68→196.90，Active 0）：E16 延至 320k 在 160k 达峰值（`0.5242 / 5.92% / -48.6`）、240k `0.4428 / 5.37%`（94.2% 内区飞 16 km）、320k 退化至 `0.4192 / 68.65%`，G1 未过。证伪步数不足，锁定内区避墙兜圈奖励错配与全局探索规划瓶颈。E21+E22 归档本地待推（回复 `推`）。
